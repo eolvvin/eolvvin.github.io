@@ -1,6 +1,11 @@
 // script.js
 // Main controller - navigation, rendering, and canvas animation
 
+const unifiedWaveLatex = "\\Phi(v) = a v + b \\Phi_0 + c \\frac{d^2\\Phi}{dv^2} + d \\pi(v)";
+const thresholdEq = "|\\Phi_i \\Phi_j| > T_{ij}";
+const eigenvalueEq = "\\hat{T}_{ij} c^j = \\lambda c_i";
+const steeringEq = "\\frac{dT_{ij}}{d\\tau} = -\\mu \\nabla_{T} \\mathcal{E}[T]";
+
 function renderLatexInElement(el, latex, display = true) {
     if (window.katex) {
         el.innerHTML = '';
@@ -12,20 +17,20 @@ function renderLatexInElement(el, latex, display = true) {
 
 const pageGenerators = {
     home: generateHome,
-    papers: generatePapersPage,
+    millennium: generateMillenniumPage,
     derivations: generateDerivationsPage,
+	problems: generatePhysicsPage,
+	paradoxes: generateParadoxesPage,
     predictions: generatePredictionsPage,
+	tables: generateTablesPage,
+    series: generateSeriesPage,
     framework: generateFrameworkPage,
-    comparison: generateComparisonPage,
+	comparison: generateComparisonPage,
     about: generateAboutPage
 };
 
-const unifiedWaveLatex = "\\Phi(v) = a v + b \\Phi_0 + c \\frac{d^2\\Phi}{dv^2} + d \\pi(v)";
-const thresholdEq = "|\\Phi_i \\Phi_j| > T_{ij}";
-const eigenvalueEq = "\\hat{T}_{ij} c^j = \\lambda c_i";
-const steeringEq = "\\frac{dR_{ij}}{d\\tau} = \\kappa \\nabla_{\\mathcal{E}} \\mathbb{E}";
-
 function renderLatexOnPage() {
+    // Small delay to ensure DOM is fully updated
     setTimeout(() => {
         const fw = document.getElementById('framework-equation');
         if (fw) renderLatexInElement(fw, unifiedWaveLatex, true);
@@ -52,7 +57,6 @@ function renderLatexOnPage() {
 }
 
 let current = 'home';
-
 function render(pageId) {
     if (pageGenerators[pageId]) {
         window.location.hash = pageId;
@@ -65,35 +69,39 @@ function render(pageId) {
             app.style.animation = '';
         }
         
-        try {
-            app.innerHTML = pageGenerators[pageId]();
-        } catch (err) {
-            app.innerHTML = `<p style="text-align:center;padding:2rem;color:red;">Error rendering page: ${err.message}</p>`;
-        }
-        
+        app.innerHTML = pageGenerators[pageId]();
         current = pageId;
         renderLatexOnPage();
         
-        document.querySelectorAll('nav a').forEach(link => {
-            const linkPage = link.getAttribute('data-page');
-            if (!linkPage) return;
-            
-            if (!link.getAttribute('data-original')) {
-                link.setAttribute('data-original', link.textContent.replace(/^> \s*/, ''));
+        if (pageId === 'about') {
+            const bookSpread = document.getElementById('bookSpread');
+            if (bookSpread) {
+                bookSpread.addEventListener('click', window.handleBookClick);
             }
-            
-            if (linkPage === pageId) {
-                link.classList.add('active');
-                if (document.body.classList.contains('crt-mode')) {
-                    link.textContent = '>  ' + link.getAttribute('data-original');
-                }
-            } else {
-                link.classList.remove('active');
-                if (document.body.classList.contains('crt-mode')) {
-                    link.textContent = link.getAttribute('data-original');
-                }
-            }
-        });
+        }
+        
+		document.querySelectorAll('nav a').forEach(link => {
+			const linkPage = link.getAttribute('data-page');
+			if (!linkPage) return;
+			
+			// Save original text on first encounter
+			if (!link.getAttribute('data-original')) {
+				link.setAttribute('data-original', link.textContent.replace(/^> \s*/, ''));
+			}
+			
+			if (linkPage === pageId) {
+				link.classList.add('active');
+				if (document.body.classList.contains('crt-mode')) {
+					link.textContent = '>  ' + link.getAttribute('data-original');
+				}
+			} else {
+				link.classList.remove('active');
+				// Always restore original text for inactive items in CRT mode
+				if (document.body.classList.contains('crt-mode')) {
+					link.textContent = link.getAttribute('data-original');
+				}
+			}
+		});
         
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -296,13 +304,9 @@ document.getElementById('backToTop').addEventListener('click', (e) => {
 });
 
 // Initial load - check hash or default to home
-if (typeof generateHome !== 'undefined') {
-    const initialHash = window.location.hash.replace('#', '');
-    if (initialHash && pageGenerators[initialHash]) {
-        render(initialHash);
-    } else {
-        render('home');
-    }
+const initialHash = window.location.hash.replace('#', '');
+if (initialHash && pageGenerators[initialHash]) {
+    render(initialHash);
 } else {
-    document.getElementById('app').innerHTML = '<p style="text-align:center;padding:3rem;color:red;">Error: data files not loaded correctly. Check the browser console (F12) for details.</p>';
+    render('home');
 }

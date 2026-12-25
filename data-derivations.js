@@ -1,5 +1,5 @@
 // data-derivations.js
-// Results and proofs of the primary paper (Emergence: 1c15)
+// Results and proofs of the primary paper (Emergence Series: 1c15)
 
 const paperTheorems = [
     { n: "Theorem", name: "Exact trade", status: "Theorem", note: "The metric with ψ = 1 + a/r and χ = 1 − b/r solves Einstein's vacuum equations iff a = b, i.e. ψ + χ = 2; with a = m/2 it is Schwarzschild." },
@@ -79,7 +79,7 @@ function generateDerivationsPage() {
 
     return `
 <h2>${crt ? 'RESULTS AND PROOFS' : 'Results and Proofs'}</h2>
-<p>From the primary paper, <a href="#paper"><em>Waves, the Universe and Everything</em></a> (Emergence: 1c15). The paper contains <strong>7 theorems, 21 propositions and 1 lemma</strong>, with 31 figures and 19 tables. What follows is a map of its strongest results: the theorems, the numbers, and the checks against nature.</p>
+<p>From the primary paper, <a href="#paper"><em>Waves, the Universe and Everything</em></a> (Emergence Series: 1c15). The paper contains <strong>7 theorems, 21 propositions and 1 lemma</strong>, with 31 figures and 19 tables. What follows is a map of its strongest results: the theorems, the numbers, and the checks against nature.</p>
 
 <div class="result-grid">
     <div class="result-card"><div class="result-value">7</div><div class="result-label">Theorems</div></div>

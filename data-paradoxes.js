@@ -169,7 +169,7 @@ function generateParadoxesPage() {
     
     let html = `<h2>${crt ? 'PARADOXES DISSOLVED: COMPLETE COMPENDIUM' : 'Paradoxes Dissolved: Complete Compendium'}</h2>
     <div class="archive-note">
-        <strong>Wider-program archive.</strong> This compendium comes from Canvas Temporal Mathematics, the broader mathematical branch of the Emergence program. It is not part of the current primary paper, <em>Waves, the Universe and Everything</em> (Emergence: 1c15). See the <a href="#paper">Paper</a> page for the current primary work.
+        <strong>Wider-program archive.</strong> This compendium comes from Canvas Temporal Mathematics, the broader mathematical branch of the Emergence program. It is not part of the current primary paper, <em>Waves, the Universe and Everything</em> (Emergence Series: 1c15). See the <a href="#paper">Paper</a> page for the current primary work.
     </div>
     <p>${crt ? '105 classical paradoxes that have resisted resolution in standard mathematics (ZFC) dissolve naturally in Canvas Temporal Mathematics (CTM). Each paradox is traced to one or more of six flawed assumptions.' : '105 classical paradoxes that have resisted resolution in standard mathematics (ZFC) dissolve naturally in Canvas Temporal Mathematics (CTM). Each paradox is traced to one or more of six flawed assumptions.'}</p>
     

@@ -1,5 +1,5 @@
 // data-problems.js
-// Open problems and scope of the primary paper (Emergence: 1c15)
+// Open problems and scope of the primary paper (Emergence Series: 1c15)
 
 const answeredQuestions = [
     { q: "Why are there three generations of charged matter?", a: "A closed family of turning (complex) waves has exactly three members in any dimension. The threefold table of generations also follows from the 15 sets of four dynamic primitives: mass needs Amplitude and Acceleration, and only three sets are left.", w: "Particle Families; Table of Particles" },
@@ -54,7 +54,7 @@ function generatePhysicsPage() {
 
     return `
 <h2>${crt ? 'OPEN PROBLEMS AND SCOPE' : 'Open Problems and Scope'}</h2>
-<p>From the primary paper, <a href="#paper"><em>Waves, the Universe and Everything</em></a> (Emergence: 1c15). This page lists what the paper takes on, what it leaves open, and what it says it has not reached. It is the paper's own accounting, not a victory list.</p>
+<p>From the primary paper, <a href="#paper"><em>Waves, the Universe and Everything</em></a> (Emergence Series: 1c15). This page lists what the paper takes on, what it leaves open, and what it says it has not reached. It is the paper's own accounting, not a victory list.</p>
 
 <div class="result-grid">
     <div class="result-card"><div class="result-value">3</div><div class="result-label">Generations, proved</div></div>

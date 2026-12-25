@@ -2,7 +2,7 @@
 // Emergence Series page content with all paper data
 
 const mainPaper = [
-    { title: "Waves, the Universe and Everything: Space, Time, Light, Gravity and the Periodic Table of Particles (Emergence: 1c15)", doi: "10.5281/zenodo.25536408" }
+    { title: "Waves, the Universe and Everything: Space, Time, Light, Gravity and the Periodic Table of Particles from a Unified Field Guide to the Theory of Waves (Emergence Series: 1c15)", doi: "10.5281/zenodo.25536408" }
 ];
 
 const canvasModelSeries = [

@@ -1,12 +1,13 @@
 // data-paper.js
-// Primary paper showcase: Waves, the Universe and Everything (Emergence: 1c15)
+// Primary paper showcase: Waves, the Universe and Everything (Emergence Series: 1c15)
 
 const PRIMARY_PAPER = {
     title: "Waves, the Universe and Everything",
-    subtitle: "Space, Time, Light, Gravity and the Periodic Table of Particles from a Unified Theory of Waves",
+    subtitle: "Space, Time, Light, Gravity and the Periodic Table of Particles from a Unified Field Guide to the Theory of Waves",
+    subtitleHtml: "Space, Time, Light, Gravity and the Periodic Table of Particles<br>from a Unified Field Guide to the Theory of Waves",
     author: "Edwin Ong",
     date: "25 December 2026",
-    series: "Emergence: 1c15",
+    series: "Emergence Series: 1c15",
     doi: "10.5281/zenodo.25536408",
     url: "https://doi.org/10.5281/zenodo.25536408"
 };
@@ -17,9 +18,9 @@ function generatePaperPage() {
 
     return `
 <div class="paper-hero compact">
-    <div class="paper-kicker">${crt ? 'PRIMARY PAPER :: EMERGENCE 1C15' : 'Primary paper · Emergence: 1c15'}</div>
+    <div class="paper-kicker">${crt ? p.series.toUpperCase() : p.series}</div>
     <h1>${p.title}</h1>
-    <div class="paper-subtitle">${p.subtitle}</div>
+    <div class="paper-subtitle">${p.subtitleHtml}</div>
     <div class="paper-meta">${p.author} &middot; ${p.date} &middot; <a href="${p.url}" target="_blank" rel="noopener noreferrer">doi.org/${p.doi}</a></div>
     <div class="paper-cta-row">
         <a class="paper-cta primary" href="${p.url}" target="_blank" rel="noopener noreferrer">Read the paper on Zenodo &nearr;</a>

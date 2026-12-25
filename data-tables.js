@@ -79,7 +79,7 @@ function generateTablesPage() {
     
     let html = `<h2>${crt ? 'PERIODIC TABLES' : 'Periodic Tables'}</h2>
     <div class="archive-note">
-        <strong>Wider-program archive.</strong> These mathematical classification tables come from the broader Emergence program. They are not part of the current primary paper, <em>Waves, the Universe and Everything</em> (Emergence: 1c15). The physics periodic table of particles is on the <a href="#paper">Paper</a> page.
+        <strong>Wider-program archive.</strong> These mathematical classification tables come from the broader Emergence program. They are not part of the current primary paper, <em>Waves, the Universe and Everything</em> (Emergence Series: 1c15). The physics periodic table of particles is on the <a href="#paper">Paper</a> page.
     </div>
     <p>${crt ? 'Two periodic tables organize all mathematical structures by their primitive configurations. One principle. Eight primitives. Every structure is a configuration.' : 'Two periodic tables organize all mathematical structures by their primitive configurations. One principle. Eight primitives. Every structure is a configuration.'}</p>
     

@@ -27,7 +27,7 @@ function generateMillenniumPage() {
     
     return `<h2>${crt ? 'MILLENNIUM PRIZE PROBLEMS' : 'Seven Millennium Prize Problems'}</h2>
     <div class="archive-note">
-        <strong>Wider-program archive.</strong> This page records claims from the broader Canvas Temporal Mathematics program. The current primary paper, <em>Waves, the Universe and Everything</em> (Emergence: 1c15), focuses on space, time, light, gravity and the particle table, and does not claim the Millennium Prize problems. See the <a href="#paper">Paper</a> page for the current primary work.
+        <strong>Wider-program archive.</strong> This page records claims from the broader Canvas Temporal Mathematics program. The current primary paper, <em>Waves, the Universe and Everything</em> (Emergence Series: 1c15), focuses on space, time, light, gravity and the particle table, and does not claim the Millennium Prize problems. See the <a href="#paper">Paper</a> page for the current primary work.
     </div>
     <p>${crt ? 'All seven Millennium Prize Problems resolved within Canvas Temporal Mathematics.' : 'All seven Millennium Prize Problems have been solved within Canvas Temporal Mathematics.'}</p>
     <table class="data-table">

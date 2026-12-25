@@ -1,5 +1,5 @@
 // data-comparison.js
-// Comparison to other work, following the primary paper (Emergence: 1c15)
+// Comparison to other work, following the primary paper (Emergence Series: 1c15)
 
 const comparisonRows = [
     { area: "Koide, Foot, Brannen", before: "Koide found the relation; Foot read it as an angle of 45°; Brannen tied three generations to three perpendicular spin directions and obtained the levels.", adds: "The rule that selects perpendicular directions, and the proof that the count is three." },
@@ -23,7 +23,7 @@ function generateComparisonPage() {
 
     return `
 <h2>${crt ? 'COMPARISON TO OTHER WORK' : 'Comparison to Other Work'}</h2>
-<p>From the primary paper, <a href="#paper"><em>Waves, the Universe and Everything</em></a> (Emergence: 1c15). The page names what was known before, then says what this paper adds.</p>
+<p>From the primary paper, <a href="#paper"><em>Waves, the Universe and Everything</em></a> (Emergence Series: 1c15). The page names what was known before, then says what this paper adds.</p>
 
 <h2>Known before, and what this paper adds</h2>
 <div class="comparison-scroll">

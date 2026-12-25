@@ -1,5 +1,5 @@
 // data-home.js
-// Home page: showcase of the current primary paper (Emergence: 1c15)
+// Home page: showcase of the current primary paper (Emergence Series: 1c15)
 
 function generateHome() {
     const crt = document.body.classList.contains('crt-mode');
@@ -7,9 +7,9 @@ function generateHome() {
 
     return `
 <div class="paper-hero">
-    <div class="paper-kicker">${crt ? 'PRIMARY PAPER :: EMERGENCE 1C15' : 'Primary paper · Emergence: 1c15'}</div>
+    <div class="paper-kicker">${crt ? p.series.toUpperCase() : p.series}</div>
     <h1>Waves, the Universe<br>and Everything</h1>
-    <div class="paper-subtitle">${p.subtitle}</div>
+    <div class="paper-subtitle">${p.subtitleHtml}</div>
     <div class="paper-meta">${p.author} &middot; ${p.date} &middot; <a href="${p.url}" target="_blank" rel="noopener noreferrer">doi.org/${p.doi}</a></div>
     <div class="paper-cta-row">
         <a class="paper-cta primary" href="${p.url}" target="_blank" rel="noopener noreferrer">Read the paper on Zenodo &nearr;</a>

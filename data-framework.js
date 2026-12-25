@@ -1,5 +1,5 @@
 // data-framework.js
-// Framework / foundations of the primary paper (Emergence: 1c15)
+// Framework / foundations of the primary paper (Emergence Series: 1c15)
 
 function generateFrameworkPage() {
     const crt = document.body.classList.contains('crt-mode');
@@ -30,7 +30,7 @@ function generateFrameworkPage() {
 
     return `
 <div class="paper-hero compact">
-    <div class="paper-kicker">${crt ? 'FOUNDATIONS :: EMERGENCE 1C15' : 'Foundations · Emergence: 1c15'}</div>
+    <div class="paper-kicker">${crt ? 'FOUNDATIONS :: EMERGENCE SERIES: 1C15' : 'Foundations · Emergence Series: 1c15'}</div>
     <h1>Four Pillars.<br>Eight Primitives.<br>Eighteen Postulates.</h1>
     <div class="paper-subtitle">The foundations of <em>Waves, the Universe and Everything</em>, in the paper's own form.</div>
     <div class="paper-cta-row">

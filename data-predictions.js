@@ -1,5 +1,5 @@
 // data-predictions.js
-// Predictions and tests of the primary paper (Emergence: 1c15)
+// Predictions and tests of the primary paper (Emergence Series: 1c15)
 
 const exactNumbers = [
     { name: "m<sub>2</sub>/m<sub>3</sub> for neutrinos", exact: "3 &minus; 2&radic;2 = 0.171572875254&hellip;", measured: "0.1716 &plusmn; 0.0013 (JUNO)", rests: "P5; II, III, IV" },
@@ -100,7 +100,7 @@ function generatePredictionsPage() {
 
     return `
 <h2>${crt ? 'PREDICTIONS :: CANVAS MODEL' : 'Predictions and Tests'}</h2>
-<p>From <a href="#paper"><em>Waves, the Universe and Everything</em></a> (Emergence: 1c15). The paper sorts what follows by what experiments can do with it: numbers with many digits, statements now being tested, consequences out of reach, and agreement with what is already known. Each entry names what it rests on.</p>
+<p>From <a href="#paper"><em>Waves, the Universe and Everything</em></a> (Emergence Series: 1c15). The paper sorts what follows by what experiments can do with it: numbers with many digits, statements now being tested, consequences out of reach, and agreement with what is already known. Each entry names what it rests on.</p>
 
 <div class="callout">
     <strong>The sharpest test.</strong> The neutrino splitting ratio is <span class="math-inline">&Delta;m<sup>2</sup><sub>21</sub>/&Delta;m<sup>2</sup><sub>31</sub> = 17 &minus; 12&radic;2 = 0.029437251523&hellip;</span>, with nothing to adjust. JUNO now gives 0.0295 &plusmn; 0.0004, and after six years it expects about 0.0001 for this ratio.

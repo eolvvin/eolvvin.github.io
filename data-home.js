@@ -23,6 +23,11 @@ function generateHome() {
     <p>Space, time, matter and definite outcomes emerge from a single event: two waves cross on a pre-geometric canvas and pass a threshold. One rule then closes turning (complex) families at exactly <strong>three</strong>, plain (real) families at <strong>two</strong>, and waves at rest together at <strong>four</strong> &mdash; just enough to fix one place in space and time.</p>
 </div>
 
+<h2>The periodic table of matter</h2>
+<p>A row is a family; a column is a generation. All twelve particles of matter have a place, and the table predicts a right hand for the neutrinos.</p>
+${renderParticleTable()}
+<p>The paper also predicts a right-handed W, a second Higgs wave, and right-handed neutrinos. The lightest neutrino has almost no mass, and the three neutrino masses sum to about 0.0587 eV in normal order.</p>
+
 <h2>The numbers that carry the case</h2>
 <div class="result-grid">
     <div class="result-card">
@@ -96,20 +101,6 @@ function generateHome() {
     <div class="theorem-label">Quote from the conclusion</div>
     <p>&ldquo;If it survives, the number of generations would no longer be a free choice of nature: three is the number at which crossing waves close.&rdquo;</p>
 </div>
-
-<h2>The table of matter</h2>
-<div class="paper-table-wrap">
-<table class="data-table">
-    <thead><tr><th>Family</th><th>1st generation</th><th>2nd generation</th><th>3rd generation</th><th>Predicted right hand</th></tr></thead>
-    <tbody>
-        <tr><td>Neutrinos <span class="mini-note">(plain, Majorana)</span></td><td>&nu;<sub>1</sub> &asymp; 0</td><td>&nu;<sub>2</sub> &asymp; 8.60 meV</td><td>&nu;<sub>3</sub> &asymp; 50.1 meV</td><td>&nu;<sub>R</sub> (three)</td></tr>
-        <tr><td>Charged leptons</td><td>e</td><td>&mu;</td><td>&tau;</td><td>&mdash; no fourth</td></tr>
-        <tr><td>Down-type quarks</td><td>d</td><td>s</td><td>b</td><td>&mdash; no fourth</td></tr>
-        <tr><td>Up-type quarks</td><td>u</td><td>c</td><td>t</td><td>&mdash; no fourth</td></tr>
-    </tbody>
-</table>
-</div>
-<p>Below the line stand the open waves: photon, gluon, W, Z and the Higgs filling wave. The paper also predicts a right-handed W, a second Higgs wave, and right-handed neutrinos. The lightest neutrino has almost no mass, and the three neutrino masses sum to about 0.0587 eV in normal order.</p>
 
 <h2>Go deeper</h2>
 <div class="paper-cta-row">

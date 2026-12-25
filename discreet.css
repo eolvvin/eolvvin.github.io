@@ -385,6 +385,26 @@ body.crt-mode .mini-note { font-family: 'Share Tech Mono', monospace; font-size:
 body.crt-mode .paper-table-wrap .data-table { min-width: 640px; }
 body.crt-mode .results-table td { font-size: 0.76rem; line-height: 1.55; }
 body.crt-mode .results-table td:nth-child(2) strong { color: #ffaa00; font-weight: 400; }
+/* Periodic table of matter (CRT) */
+body.crt-mode .ptable-head, body.crt-mode .ptable-corner { font-family: 'Share Tech Mono', monospace; color: #ffaa00; font-size: 0.62rem; letter-spacing: 0.12em; text-shadow: 0 0 6px rgba(255,170,0,0.4); }
+body.crt-mode .ptable-corner { color: #00cc33; text-shadow: none; }
+body.crt-mode .ptable-row-label, body.crt-mode .ptable-cell { background: #030803; border: 1px solid #003310; border-radius: 0; backdrop-filter: none; }
+body.crt-mode .ptable-row-label strong { font-family: 'Share Tech Mono', monospace; color: #ffaa00; font-size: 0.78rem; font-weight: 400; }
+body.crt-mode .ptable-row-label span { font-family: 'Share Tech Mono', monospace; color: #00cc33; font-size: 0.64rem; }
+body.crt-mode .ptable-cell:hover { border-color: #00ff41; background: rgba(0,255,65,0.06); box-shadow: 0 0 12px rgba(0,255,65,0.2); transform: none; }
+body.crt-mode .ptable-cell-pred { border: 1px dashed #00cc33; }
+body.crt-mode .p-symbol { font-family: 'VT323', monospace; font-size: 2.1rem; font-weight: 400; color: #00ff41; text-shadow: 0 0 10px rgba(0,255,65,0.5); }
+body.crt-mode .ptable-cell-pred .p-symbol { color: #ffaa00; }
+body.crt-mode .p-name { font-family: 'Share Tech Mono', monospace; color: #ffaa00; font-size: 0.64rem; font-weight: 400; }
+body.crt-mode .p-mass { font-family: 'Share Tech Mono', monospace; color: #00cc33; font-size: 0.66rem; }
+body.crt-mode .ptable-note { font-family: 'Share Tech Mono', monospace; color: #00cc33; font-size: 0.74rem; line-height: 1.6; }
+body.crt-mode .ptable-divider { font-family: 'Share Tech Mono', monospace; font-size: 0.64rem; letter-spacing: 0.12em; color: #ffaa00; border-top: 1px solid #00cc33; }
+body.crt-mode .ptable-cell-wide { text-align: left; }
+body.crt-mode .ptable-cell-wide .p-symbol { font-size: 1.9rem; }
+body.crt-mode .ptable-cell-wide .p-mass { margin-top: 0; }
+body.crt-mode .ptable-count { font-family: 'Share Tech Mono', monospace; font-size: 0.74rem; color: #00cc33; }
+body.crt-mode .ptable-count strong { color: #ffaa00; font-weight: 400; }
+
 @media (max-width: 780px) {
     body.crt-mode .result-grid, body.crt-mode .feature-grid, body.crt-mode .paper-columns { grid-template-columns: 1fr; }
     body.crt-mode .result-value { font-size: 1.8rem; }

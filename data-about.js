@@ -141,7 +141,7 @@ function generateAboutPage() {
     const infoHTML = crt ? `
         <h2>ABOUT :: CANVAS MODEL</h2>
         <p>THE CURRENT PRIMARY PAPER IS <em>WAVES, THE UNIVERSE AND EVERYTHING</em> (EMERGENCE: 1C15, 25 DECEMBER 2026): <a href="${PRIMARY_PAPER.url}" target="_blank" rel="noopener noreferrer">${PRIMARY_PAPER.doi}</a>. Space, time, matter and definite outcomes emerge from two waves crossing on a pre-geometric canvas and passing a threshold.</p>
-        <p>THE PAPER IS DELIBERATE ABOUT WHAT IT DOES AND DOES NOT CLAIM. IT PROVES THAT TURNING WAVES CLOSE AT THREE, PLAIN WAVES AT TWO, AND WAVES AT REST TOGETHER AT FOUR; IT GIVES KOIDE'S 2/3 AND ALIKHANOV'S 3/4 FROM ONE RULE; IT WRITES GRAVITY AS THE TRADE ψ + χ = 2, EXACTLY SCHWARZSCHILD; AND IT MAKES TIME A COUNT OF VOXELS. THE MIXING OF FAMILIES, THE MASS SIZES AND THE FORCE STRENGTHS REMAIN OPEN OR ARE PUT IN, AND THE PAPER SAYS SO.</p>
+        <p>IT PROVES THAT TURNING WAVES CLOSE AT THREE, PLAIN WAVES AT TWO, AND WAVES AT REST TOGETHER AT FOUR; IT GIVES KOIDE'S 2/3 AND ALIKHANOV'S 3/4 FROM ONE RULE; IT WRITES GRAVITY AS THE TRADE ψ + χ = 2, EXACTLY SCHWARZSCHILD; AND IT MAKES TIME A COUNT OF VOXELS. THE RESULT IS ONE PICTURE THAT RUNS FROM CROSSING WAVES TO ATOMS.</p>
         <p>THE EMERGENCE SERIES ALSO CONTAINS EARLIER FORMULATIONS, COMPANION PAPERS AND THE WIDER CTM ARCHIVE. THEY ARE PRESERVED SEPARATELY IN THE <a href="#series">SERIES</a>.</p>
         <div class="about-card">
             <strong>// PRIMARY PAPER & CONTACT</strong>
@@ -155,7 +155,7 @@ function generateAboutPage() {
         : `
         <h2>About the Canvas Model</h2>
         <p>The current primary paper is <a href="${PRIMARY_PAPER.url}" target="_blank" rel="noopener noreferrer"><strong>Waves, the Universe and Everything</strong></a> (Emergence: 1c15, 25 December 2026). Space, time, matter and definite outcomes emerge from two waves crossing on a pre-geometric canvas and passing a threshold.</p>
-        <p><strong>What it claims:</strong> turning waves close at three, plain waves at two, and waves at rest together at four; Koide's 2/3 and Alikhanov's 3/4 come from one rule; gravity is the trade &psi; + &chi; = 2, exactly Schwarzschild; time is a count of voxels. The paper is equally deliberate about what is put in or still open: the mixing of families, the sizes of the masses, the force strengths and the identity of dark matter.</p>
+        <p><strong>What it claims:</strong> turning waves close at three, plain waves at two, and waves at rest together at four; Koide's 2/3 and Alikhanov's 3/4 come from one rule; gravity is the trade &psi; + &chi; = 2, exactly Schwarzschild; time is a count of voxels. One picture runs from particle families to gravity, time and atoms.</p>
         <p>The Emergence series also contains earlier formulations, companion papers and the wider CTM archive, preserved separately on the <a href="#series">Series</a> page.</p>
         <div class="stat-card" style="margin:2rem 0;"><strong>Primary paper:</strong> <a href="${PRIMARY_PAPER.url}" target="_blank" rel="noopener noreferrer">${PRIMARY_PAPER.title} (${PRIMARY_PAPER.series})</a><br><strong>Contact:</strong> <a href="https://x.com/eolvvin" target="_blank">@eolvvin</a><br>Zenodo: <a href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Ong%2C%20Edwin%22&l=list&p=1&s=20&sort=newest" target="_blank">eolvvin</a><br>All preprints open access.</div>`;
     

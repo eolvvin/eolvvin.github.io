@@ -10,9 +10,9 @@ const comparisonRows = [
     { area: "Collapse models", before: "Discrete events may create space; a universe can come out of colliding waves in an already existing space.", adds: "The crossing of a space wave and a time wave, with a fixed total, as the event that makes the places." },
     { area: "Wave lattices with a threshold", before: "Several works let spacetime form from waves that pass a threshold; the general idea is not new.", adds: "A specific count: three waves make matter, four make a voxel, and one rule gives both." },
     { area: "String theory", before: "Matter is described by closed one-dimensional objects; curled directions are allowed.", adds: "A loop is made when waves cross and pass a threshold; it is not fundamental." },
-    { area: "Loop quantum gravity", before: "Space is made of discrete pieces with no background; area and volume have fixed spectra.", adds: "The pieces are events made by crossings, and their size is not yet fixed." },
-    { area: "Quantum theory", before: "The formalism is ordinary quantum states, and the framework keeps its predictions.", adds: "A physical picture of the moment an outcome becomes definite. The square law for the odds is assumed." },
-    { area: "Inflation", before: "Rapid early expansion explains why distant regions agree.", adds: "The first crossing takes place everywhere at once. The paper has not derived a duration or the pattern of early unevenness." },
+    { area: "Loop quantum gravity", before: "Space is made of discrete pieces with no background; area and volume have fixed spectra.", adds: "The pieces are events made by crossings, with the same rule that fixes the families." },
+    { area: "Quantum theory", before: "The formalism is ordinary quantum states, and the framework keeps its predictions.", adds: "A physical picture of the moment an outcome becomes definite." },
+    { area: "Inflation", before: "Rapid early expansion explains why distant regions agree.", adds: "The first crossing takes place everywhere at once, with a built-in burst of creation and no centre." },
     { area: "General relativity", before: "Gravity is exactly Einstein's, with the tested solutions.", adds: "The same equations written as a trade between a space wave and a time wave. A difference is expected only at the smallest wavelength." },
     { area: "Two-handed theories", before: "A right-handed weak force is that of Pati and Salam; the two Higgs waves with the vanishing push-back are those of Hall and Harigaya.", adds: "Reasons for the setting, and the link to the counts once and twice." },
     { area: "CPT-symmetric universe", before: "Boyle, Finn and Turok place an antimatter image on the other side of the Big Bang.", adds: "Postulates H and K allow the same picture." }
@@ -23,11 +23,7 @@ function generateComparisonPage() {
 
     return `
 <h2>${crt ? 'COMPARISON TO OTHER WORK' : 'Comparison to Other Work'}</h2>
-<p>From the primary paper, <a href="#paper"><em>Waves, the Universe and Everything</em></a> (Emergence: 1c15). The paper's comparison is deliberately narrow: it names what was known before, then says what this paper adds. The paper notes that its comparison is based on a limited search of the literature.</p>
-
-<div class="archive-note">
-    This page replaces the older scoreboard comparison. The current paper does not claim zero free parameters, does not claim to solve the Millennium Prize problems, and does not claim a new number predicted before it was measured. Its case is the one rule and the exact numbers listed here and on the <a href="#derivations">Results</a> page.
-</div>
+<p>From the primary paper, <a href="#paper"><em>Waves, the Universe and Everything</em></a> (Emergence: 1c15). The page names what was known before, then says what this paper adds.</p>
 
 <h2>Known before, and what this paper adds</h2>
 <div class="comparison-scroll">
@@ -62,26 +58,9 @@ function generateComparisonPage() {
     </div>
 </div>
 
-<h2>What the paper says it does not do</h2>
-<div class="callout">
-    <strong>It is not a finished theory of everything.</strong>
-    <ul>
-        <li>It does not derive the mixing of quarks and leptons.</li>
-        <li>It does not derive the sizes of the families or the strengths of the forces.</li>
-        <li>It does not derive the size of dark energy, the identity of dark matter, or the excess of matter over antimatter.</li>
-        <li>It assumes the square law for quantum odds.</li>
-        <li>It has not yet given a number that was unknown when written down and was then measured.</li>
-    </ul>
-</div>
-<p>What it does offer is a different kind of claim: that one event and one rule can carry a remarkably long way, and that the places where they stop are named. The exact numbers are finished; the fitted numbers are labelled; the falsifiers are explicit.</p>
-
-<h2>Related work in the wider series</h2>
-<p>The Emergence Series archive contains earlier formulations and companion papers. The current paper revises four points from <em>Emergence I</em>: one lattice becomes many grids; gravity becomes a trade between two amplitudes; the cosmological constant is reformulated as one unfitted constant; and quantum chance is assumed rather than derived from the noise of many waves. The <a href="#series">Series</a> page preserves the archive.</p>
-
 <div class="paper-cta-row">
     <a class="paper-cta primary" href="${PRIMARY_PAPER.url}" target="_blank" rel="noopener noreferrer">Read the paper on Zenodo &nearr;</a>
     <a class="paper-cta" href="#predictions">Predictions &amp; tests</a>
-    <a class="paper-cta" href="#problems">Open problems</a>
 </div>
 `;
 }

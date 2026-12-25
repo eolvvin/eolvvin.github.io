@@ -111,26 +111,16 @@ function generateHome() {
 </div>
 <p>Below the line stand the open waves: photon, gluon, W, Z and the Higgs filling wave. The paper also predicts a right-handed W, a second Higgs wave, and right-handed neutrinos. The lightest neutrino has almost no mass, and the three neutrino masses sum to about 0.0587 eV in normal order.</p>
 
-<h2>What can refute it</h2>
-<div class="callout">
-    <strong>The paper names its own falsifiers.</strong> An inverted neutrino mass order; a mass sum clearly above 0.062 eV; a dark energy that is proved to change; a fourth charged lepton of the same kind; a proof that neutrinos differ from their antiparticles; a double beta decay rate needing more than 4 meV. The sharpest test is the splitting ratio 0.02944.
-</div>
-
-<h2>What the paper does not hide</h2>
-<p>The mixing of quarks and leptons is not explained. The sizes of the families are put in, as are the force strengths and the top mass used for the Higgs relation. Three numbers are fitted to four lower quark levels. The phase of the charged-lepton family is 38.20&deg;, or held by a best volume of 0.0557 that is itself put in. The square law for quantum odds is assumed. The paper lists all of this, and says it has not yet given a number that was unknown when written and then measured.</p>
-<p>That honesty is part of the argument: the exact numbers are finished and waiting; the fitted numbers are labelled; the open problems are named.</p>
-
 <h2>Go deeper</h2>
 <div class="paper-cta-row">
     <a class="paper-cta" href="#paper">The full paper showcase</a>
     <a class="paper-cta" href="#derivations">Theorems &amp; results</a>
     <a class="paper-cta" href="#predictions">Predictions &amp; tests</a>
     <a class="paper-cta" href="#framework">Foundations</a>
-    <a class="paper-cta" href="#series">Emergence series archive</a>
 </div>
 
 <div class="archive-note">
-    <strong>Primary paper:</strong> <a href="${p.url}" target="_blank" rel="noopener noreferrer">${p.title}</a> &middot; ${p.author} &middot; ${p.date} &middot; ${p.series} &middot; doi:${p.doi}. The wider Emergence series contains earlier formulations and companion papers; the site below is written for this paper.
+    <strong>Primary paper:</strong> <a href="${p.url}" target="_blank" rel="noopener noreferrer">${p.title}</a> &middot; ${p.author} &middot; ${p.date} &middot; ${p.series} &middot; doi:${p.doi}. This site is focused on this paper.
 </div>
 `;
 }

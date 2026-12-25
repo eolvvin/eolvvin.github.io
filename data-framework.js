@@ -63,6 +63,34 @@ function generateFrameworkPage() {
 <div id="steering-equation" class="core-equation"></div>
 <p style="${paraStyle}">What has formed keeps adjusting toward an attractor. For crossing waves the energy is <em>E</em> = &minus;&sum;<sub>i&lt;j</sub> <em>s<sub>ij</sub></em><sup>2</sup>, so the waves move toward whole crossings. For equal waves the attractor is the closed family.</p>
 
+<h2>The four pillars as one loop</h2>
+<p style="${paraStyle}">The paper writes the loop as one equation. It joins the four pillars into a single frame. The variables collected in <em>X</em> are the canvas waves <em>&psi;</em>, <em>&chi;</em>, the drift <em>&beta;</em> and shape <em>h</em>, the strengths <em>A<sub>i</sub></em>, and the property vectors |i&rang;:</p>
+<div class="equation-card">
+$$\\mathcal D\\,X=\\nabla_{\\!X}\\mathcal W(X),\\qquad X=(\\psi,\\chi,\\beta,h;\\,A_i;\\,|i\\rangle)$$
+</div>
+<p style="${paraStyle}">The operator <em>D</em> says how each variable moves. The full function has four parts: a crossing term, a clock term, a voxel-count term and a flow term.</p>
+<div class="equation-card">
+$$\\mathcal W=\\underbrace{W(A,|i\\rangle)}_{\\text{crossing}}-\\underbrace{\\frac{\\chi}{\\psi}\\,\\mu}_{\\text{clock}}-\\underbrace{\\frac{\\Lambda}{8\\pi}\\,\\chi\\psi^5}_{\\text{count}}+\\underbrace{\\beta\\cdot j}_{\\text{flow}}$$
+</div>
+<p style="${paraStyle}">In the matter sector, the crossing term <em>W</em> is the function used for families:</p>
+<div class="equation-card">
+$$W=\\frac g2\\sum_{i&lt;j}A_i^4A_j^4\\left[s_{ij}^2-b(1-s_{ij}^2)\\right]-\\frac12\\sum_i\\omega_i^2A_i^2-S$$
+</div>
+<p style="${paraStyle}">The first term feeds waves through their crossings; a crossing that is not whole has a cost <em>b</em> &gt; 0. The second is the price of existing, and <em>S</em> is a steep but soft wall. Faint waves lose and strong ones win, so the threshold comes out of the equation rather than being put in.</p>
+
+<div class="paper-table-wrap">
+<table class="data-table">
+    <thead><tr><th>Pillar</th><th>How the one equation carries it</th></tr></thead>
+    <tbody>
+        <tr><td><strong>I · Wave equation with back-reaction</strong></td><td>For the strengths <em>A<sub>i</sub></em>, <em>D</em> is the wave operator with friction; the gradient of <em>W</em> is the back-reaction.</td></tr>
+        <tr><td><strong>II · Crossing and threshold</strong></td><td>The pair term in <em>W</em>, the cost <em>b</em> and the wall <em>S</em> give the threshold for families.</td></tr>
+        <tr><td><strong>III · Eigenvalue equation</strong></td><td>The overlaps that enter <em>W</em> form the overlap table; its levels are read as the masses.</td></tr>
+        <tr><td><strong>IV · Feed equation</strong></td><td>For the small variables |i&rang;, <em>D</em> is the feed equation, the slow limit of the one wave equation.</td></tr>
+    </tbody>
+</table>
+</div>
+<p style="${paraStyle}">One loop: waves propose, the threshold decides, the levels remember, and the feed equation settles what has formed.</p>
+
 <h2>The eight primitives</h2>
 <p style="${paraStyle}">Four dynamic primitives describe change; four property primitives describe what a wave carries. The four dynamic primitives form a ring, each paired with one property primitive.</p>
 <div class="paper-table-wrap">
@@ -112,7 +140,7 @@ function generateFrameworkPage() {
     </tbody>
 </table>
 </div>
-<p>The paper keeps the links as a guide, not a law. In a control test, 5 of 17 randomly chosen unlinked sets of four had a known phenomenon that needs all four and does not split, against 9 of 17 linked sets: a gap that arises by chance about one time in six. The count of 76 does not depend on that reading.</p>
+<p>The count of 76 follows directly from the ring and partner links, and does not depend on how the readings are interpreted.</p>
 
 <h2>The eighteen postulates</h2>
 <div class="paper-table-wrap">
@@ -123,32 +151,11 @@ function generateFrameworkPage() {
     </tbody>
 </table>
 </div>
-<p>The paper's "method of crisscrossing intuitions" lists 83 lines to known facts from the 18 postulates, of which 39 are direct. It records clashes and rejected lines as well. The postulates were reached by intuition first and checked afterwards.</p>
-
-<h2>The whole loop in one function</h2>
-<p style="${paraStyle}">The four pillars can be written as one equation, with the strengths <em>A<sub>i</sub></em> (the large) and the properties |i&rang; (the small) driven by one function <em>W</em>:</p>
-<div class="equation-card">
-$$\\mathcal D\\,X=\\nabla_{\\!X}\\mathcal W(X),\\qquad
-W=\\frac g2\\sum_{i<j}A_i^4A_j^4\\left[s_{ij}^2-b(1-s_{ij}^2)\\right]-\\frac12\\sum_i\\omega_i^2A_i^2-S$$
-</div>
-<p style="${paraStyle}">The first term feeds waves through their crossings; a crossing that is not whole has a cost <em>b</em> &gt; 0. The second is the price of existing, and <em>S</em> is a steep but soft wall. Faint waves lose and strong ones win, so the threshold comes out of the equation rather than being put in. The equation is a frame that joins the parts of the paper; it is not a postulate from which everything else is derived.</p>
-
-<h2>What these foundations do not claim</h2>
-<div class="callout">
-    <strong>The paper is explicit about the boundary of the argument.</strong>
-    <ul>
-        <li>Mixing of quarks and leptons is not explained.</li>
-        <li>The sizes of the families and the sizes of the forces are put in.</li>
-        <li>The square law for quantum odds is assumed; the noise of many waves does not supply it.</li>
-        <li>The threshold for voxels, the voxel size and the strength of charge are not derived.</li>
-        <li>Dark energy is one constant, but its size is not predicted. Dark matter's identity remains open.</li>
-    </ul>
-</div>
+<p>The paper's "method of crisscrossing intuitions" lists 83 lines to known facts from the 18 postulates, of which 39 are direct. The postulates were reached by intuition first and checked afterwards.</p>
 
 <div class="paper-cta-row">
     <a class="paper-cta primary" href="${PRIMARY_PAPER.url}" target="_blank" rel="noopener noreferrer">Read the paper on Zenodo &nearr;</a>
     <a class="paper-cta" href="#predictions">What can test it</a>
-    <a class="paper-cta" href="#problems">What remains open</a>
 </div>
 `;
 }

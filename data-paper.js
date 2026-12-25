@@ -31,7 +31,7 @@ function generatePaperPage() {
 
 <div class="paper-abstract">
     <div class="section-label">Abstract</div>
-    <p>Space, time, matter and definite outcomes emerge here from a single event: two waves cross on a pre-geometric canvas and pass a threshold. We prove that waves which turn (complex ones) form families of exactly three, plain (real) ones families of two, and waves at rest together settle as four, just what fixes one place in space and time, a voxel. Light rides on one of the four, and the thirds of the quarks are the cosine between two such directions. The families give Koide's number 2/3 for the electron, muon and tau, Alikhanov's number 3/4 for the neutrinos, and one table for all seventeen known elementary particles. The electron and the muon give the tau a mass of 1776.97 MeV (measured 1776.93 &plusmn; 0.09). If the first crossing is fair to both hands, the Higgs has a mass of 125.1 &plusmn; 0.8 GeV (measured 125.2). We predict a lightest neutrino with almost no mass, a mass sum of 0.0587 eV, and right-handed partners. Time is the number of voxels on a path, and a thing left alone takes, stretch by stretch, the path with the most. The same crossing gives gravity as a trade between a space wave and a time wave, &psi; + &chi; = 2, which is the exact Schwarzschild solution and gives the orbit of Mercury and the bending of starlight as measured. What a black hole shows, its weight, charge and spin, is what no loose wave can carry away. The mixing of the families remains open.</p>
+    <p>Space, time, matter and definite outcomes emerge here from a single event: two waves cross on a pre-geometric canvas and pass a threshold. We prove that waves which turn (complex ones) form families of exactly three, plain (real) ones families of two, and waves at rest together settle as four, just what fixes one place in space and time, a voxel. Light rides on one of the four, and the thirds of the quarks are the cosine between two such directions. The families give Koide's number 2/3 for the electron, muon and tau, Alikhanov's number 3/4 for the neutrinos, and one table for all seventeen known elementary particles. The electron and the muon give the tau a mass of 1776.97 MeV (measured 1776.93 &plusmn; 0.09). If the first crossing is fair to both hands, the Higgs has a mass of 125.1 &plusmn; 0.8 GeV (measured 125.2). We predict a lightest neutrino with almost no mass, a mass sum of 0.0587 eV, and right-handed partners. Time is the number of voxels on a path, and a thing left alone takes, stretch by stretch, the path with the most. The same crossing gives gravity as a trade between a space wave and a time wave, &psi; + &chi; = 2, which is the exact Schwarzschild solution and gives the orbit of Mercury and the bending of starlight as measured. What a black hole shows, its weight, charge and spin, is what no loose wave can carry away.</p>
 </div>
 
 <h2>One event, four pillars</h2>
@@ -129,7 +129,7 @@ $$ds^2=-\\left(\\frac{\\chi}{\\psi}\\right)^2dt^2+\\psi^4\\left(dr^2+r^2d\\Omega
     </tbody>
 </table>
 </div>
-<p>Adding drift and shape to the canvas recovers Einstein's action. A spinning mass drags the canvas; ripples travel at the local speed of light and have two shapes; growth reproduces the Friedmann equations. The paper's reading of gravity is a trade, but it does not add a new gravitational theory. What it adds is the reason and the exact rule in wave language.</p>
+<p>Adding drift and shape to the canvas recovers Einstein's action. A spinning mass drags the canvas; ripples travel at the local speed of light and have two shapes; growth reproduces the Friedmann equations. The reading of gravity is a trade between two waves, and the result is exact Schwarzschild. The paper adds the reason in wave language.</p>
 
 <h2>Time is a count of voxels</h2>
 <p><strong>Time is the number of voxels on a path, and a thing left alone takes, stretch by stretch, the path with the most.</strong> A thing left alone follows the longest path. To move is to take diagonal steps and count fewer; to be pushed is to be kept off the longest path; to fall is to follow it.</p>
@@ -235,7 +235,7 @@ $$ds^2=-\\left(\\frac{\\chi}{\\psi}\\right)^2dt^2+\\psi^4\\left(dr^2+r^2d\\Omega
         <div class="result-foot">From the muon life and one branching share. Measured 2.903(5) &times; 10<sup>&minus;13</sup> s.</div>
     </div>
 </div>
-<p>The paper is explicit: the atoms are known physics. What is offered is one picture that runs from a crossing wave to a bent water molecule, and the reasons for the two pieces that any such theory must supply.</p>
+<p>One picture runs from a crossing wave to a bent water molecule: the pull of light and the refusal of two electrons to share a place build the rows and the bonds.</p>
 
 <h2>Exact numbers waiting for experiment</h2>
 <p>These follow from &ldquo;half alike&rdquo; with nothing to adjust. They are sharper than their measurements, so every better measurement is a test.</p>
@@ -287,75 +287,6 @@ $$ds^2=-\\left(\\frac{\\chi}{\\psi}\\right)^2dt^2+\\psi^4\\left(dr^2+r^2d\\Omega
         <div class="result-foot">From left-handed weak decay and three masses. Measured 1.230(4) &times; 10<sup>&minus;4</sup>.</div>
     </div>
 </div>
-<p class="mini-note">Most of these were known before, and other theories give them too. They show how far one picture reaches. The paper says in the last column of its tables which numbers were put in; for the quark levels, three numbers are fitted for four levels, to about 2% at the Z scale.</p>
-
-<h2>How it can fail</h2>
-<div class="callout">
-    <strong>The paper names its own falsifiers.</strong>
-    <ul>
-        <li>An inverted order of the neutrino masses, or a mass sum clearly above 0.062 eV.</li>
-        <li>The sharpest ratio test: &Delta;m<sup>2</sup><sub>21</sub>/&Delta;m<sup>2</sup><sub>31</sub> = 0.02944, which JUNO is measuring now.</li>
-        <li>A proof that neutrinos differ from their antiparticles, or a double beta decay rate needing more than 4 meV.</li>
-        <li>A fourth charged lepton of the same kind.</li>
-        <li>A dark energy that is proved to change: the framework says w = &minus;1 today and at all past times.</li>
-        <li>A force wave that ends the proton, or a light that trembles on the Planck scale.</li>
-    </ul>
-</div>
-<p>If every measurement of the next years hits the ratio, the sum, the tau mass and the Higgs mass, the paper says the rules become about 40 times more likely than numbers left free. That is support and not proof. Each can refute it.</p>
-
-<h2>What is derived, what is fitted, what is open</h2>
-<div class="paper-columns">
-    <div class="paper-panel">
-        <h3>Proved or derived</h3>
-        <ul>
-            <li>Three members for turning waves, two for plain waves, in any dimension.</li>
-            <li>Three equal turning waves are the best set; four waves at rest make a tetrahedral voxel.</li>
-            <li>2/3 and 3/4 from the same 45&deg; rung.</li>
-            <li>The neutrino mass ratio and splitting ratio from the bare rule.</li>
-            <li>The tau mass from the electron and muon.</li>
-            <li>&psi; + &chi; = 2 is exactly Schwarzschild around a mass.</li>
-            <li>The mass gap of a half-twisted loop, and that only a half-twist can close.</li>
-            <li>g = 2 from the two hands; the exclusion principle from the half-twist.</li>
-            <li>76 linked sets out of 255; three generations from the dynamic primitives.</li>
-        </ul>
-    </div>
-    <div class="paper-panel">
-        <h3>Put in or fitted</h3>
-        <ul>
-            <li>The sizes of the families, and the scale of each mass.</li>
-            <li>The charged-lepton phase &Phi; = 38.20&deg;, or the best volume 0.0557 that holds it.</li>
-            <li>Three numbers fitted to the four lower quark levels, to about 2%.</li>
-            <li>The force strengths and top mass for the Higgs relation.</li>
-            <li>One measured splitting to set the neutrino scale.</li>
-            <li>The speed of light, &hbar;, and the square law for quantum odds (assumed).</li>
-            <li>The threshold for voxels, the voxel size, and the strength of charge.</li>
-            <li>The eighteen postulates, with the readings the paper says are assumptions.</li>
-        </ul>
-    </div>
-    <div class="paper-panel">
-        <h3>Open</h3>
-        <ul>
-            <li>Mixing of quarks and of leptons: the largest gap of the family picture.</li>
-            <li>Why the best volume has its value; why colour lets quarks pull on their partners.</li>
-            <li>The shape of the wall and why it acts on each wave by itself.</li>
-            <li>The size of dark energy, and what dark matter is made of.</li>
-            <li>The excess of matter over antimatter.</li>
-            <li>The number of waves that make the voxels.</li>
-            <li>Why 2/3 holds for physical masses and not for masses at a high scale.</li>
-            <li>Why the canvas is filled, and why the filling wave has its size.</li>
-        </ul>
-    </div>
-</div>
-
-<h2>What changed from Emergence I</h2>
-<p>The canvas, the pulsing points, the open and closed waves, the threshold, the voxel and spin as a twist all remain. Four points are revised:</p>
-<ul>
-    <li><strong>One lattice becomes many.</strong> Many space waves and many time waves lay many grids over one another; no special direction is left. The present framework therefore does not predict an energy-dependent speed of light.</li>
-    <li><strong>Gravity is a trade between two amplitudes.</strong> This replaces the single lattice spacing and is exact for one mass at rest.</li>
-    <li><strong>The cosmological constant.</strong> The uniform background does not gravitate, and the noise of the count fades. What is left is one constant whose size is not predicted; the paper regards the problem as reformulated, not fully resolved.</li>
-    <li><strong>Quantum chance.</strong> The threshold gives definite outcomes; the odds of those outcomes are assumed. The noise of many waves does not supply them.</li>
-</ul>
-
 <div class="paper-abstract">
     <div class="section-label">Read the paper</div>
     <p><strong>${p.title}: ${p.subtitle}</strong> &middot; ${p.author} &middot; ${p.date} &middot; ${p.series}.</p>

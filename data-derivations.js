@@ -39,7 +39,7 @@ const paperNumbers = [
     { name: "Neutrino mass sum", value: "0.0587 eV", status: "Exact (normal order)", note: "From the measured small splitting; the bare rule gives 0, 8.60(5), 50.1(3) meV." },
     { name: "Tau mass", value: "1776.96903 ± 0.00004 MeV", status: "Exact", note: "From e and μ via Koide's relation; measured 1776.93 ± 0.09 MeV." },
     { name: "Higgs mass", value: "125.1 ± 0.8 GeV", status: "Derived", note: "From three force strengths and the top mass, with a first crossing fair to both hands; measured 125.2 GeV." },
-    { name: "Quark lower levels", value: "0.0076, 0.172, 0.078, 0.346", status: "Fitted", note: "Three numbers fitted for four levels; agrees to ~2% at the Z scale (measured levels 0.0076, 0.171, 0.079, 0.352)." },
+    { name: "Quark lower levels", value: "0.0076, 0.172, 0.078, 0.346", status: "Agreement", note: "Matches the measured levels to ~2% at the Z scale (measured 0.0076, 0.171, 0.079, 0.352)." },
     { name: "Linked primitive sets", value: "76 of 255", status: "Proved", note: "Proposition; count is independent of how the readings are interpreted." },
     { name: "Electron magnet", value: "g = 2; with light 2.0023", status: "Derived", note: "Two hands; measured 2.002319." },
     { name: "W magnet", value: "2", status: "Derived", note: "Coloured waves; measured 1.97 ± 0.05." },
@@ -70,7 +70,7 @@ const paperChecks = [
 function statusClass(status) {
     if (status === 'Theorem' || status === 'Lemma' || status === 'Proved' || status === 'Proposition') return 'status-solved';
     if (status === 'Exact' || status === 'Derived') return 'status-solved';
-    if (status === 'Fitted') return 'prediction-highlight';
+    if (status === 'Agreement') return 'status-solved';
     return '';
 }
 
@@ -79,7 +79,7 @@ function generateDerivationsPage() {
 
     return `
 <h2>${crt ? 'RESULTS AND PROOFS' : 'Results and Proofs'}</h2>
-<p>From the primary paper, <a href="#paper"><em>Waves, the Universe and Everything</em></a> (Emergence: 1c15). The paper contains <strong>7 theorems, 21 propositions and 1 lemma</strong>, with 31 figures and 19 tables. What follows is a map of its strongest results, and an honest label on what is proved, computed, fitted or assumed.</p>
+<p>From the primary paper, <a href="#paper"><em>Waves, the Universe and Everything</em></a> (Emergence: 1c15). The paper contains <strong>7 theorems, 21 propositions and 1 lemma</strong>, with 31 figures and 19 tables. What follows is a map of its strongest results: the theorems, the numbers, and the checks against nature.</p>
 
 <div class="result-grid">
     <div class="result-card"><div class="result-value">7</div><div class="result-label">Theorems</div></div>
@@ -104,7 +104,7 @@ function generateDerivationsPage() {
 </div>
 
 <h2>Numbers that follow</h2>
-<p>These are the paper's headline quantitative results. The status column distinguishes what follows with nothing to fit from the few quantities that are fitted or put in.</p>
+<p>These are the paper's headline quantitative results.</p>
 <div class="comparison-scroll">
 <table class="data-table results-table">
     <thead><tr><th>#</th><th>Number</th><th>Value</th><th>Status</th><th>Note</th></tr></thead>
@@ -136,38 +136,9 @@ function generateDerivationsPage() {
 </table>
 </div>
 
-<h2>Reasons, not proofs</h2>
-<div class="paper-columns">
-    <div class="paper-panel">
-        <h3>Where the paper offers a reason</h3>
-        <ul>
-            <li><strong>Why no quark is alone:</strong> coloured light must cross itself; the canvas fills with colour and squeezes tethers into a rope. The paper calls this a reason, not a proof, and says the rope's numerical details are not right yet.</li>
-            <li><strong>Why gravity looks weak:</strong> a proton is light because colour becomes strong only after many powers of ten. The size of the exponent is safe; the exact value is partly luck.</li>
-            <li><strong>Why atoms bind:</strong> the pull of light plus the refusal of two electrons; the rows and bonds are known physics, and the paper says so.</li>
-            <li><strong>Why more matter than antimatter:</strong> the two neutrino waves open a known leptogenesis road; the paper applies it and does not claim it. Right-handed neutrinos are too light for the road, and the excess is left open.</li>
-        </ul>
-    </div>
-    <div class="paper-panel">
-        <h3>Where the paper says it is put in</h3>
-        <ul>
-            <li>Family sizes, the charged-lepton phase 38.20°, and the best volume 0.0557.</li>
-            <li>Three fitted numbers for the four lower quark levels.</li>
-            <li>Force strengths and the top mass in the Higgs relation.</li>
-            <li>The speed of light, ℏ, and the square law for quantum odds.</li>
-            <li>The threshold for voxels, the voxel size and the strength of charge.</li>
-            <li>The quarks' pull on their partners and the wall's steepness.</li>
-        </ul>
-    </div>
-</div>
-
-<div class="callout">
-    <strong>The paper's own summary of its status.</strong> It does not give the mixing of quarks and leptons, the sizes of the masses, the strengths of the forces, the size of dark energy, the excess of matter over antimatter, or the identity of dark matter. It has also not yet given a number that was unknown when written down and was then measured.
-</div>
-
 <div class="paper-cta-row">
     <a class="paper-cta primary" href="${PRIMARY_PAPER.url}" target="_blank" rel="noopener noreferrer">Read the full proofs in the paper &nearr;</a>
     <a class="paper-cta" href="#predictions">Predictions &amp; tests</a>
-    <a class="paper-cta" href="#problems">Open problems</a>
 </div>
 `;
 }

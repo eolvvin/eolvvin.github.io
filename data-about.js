@@ -149,7 +149,7 @@ function generateAboutPage() {
                 > PRIMARY PAPER: <a href="${PRIMARY_PAPER.url}" target="_blank" rel="noopener noreferrer">${PRIMARY_PAPER.title} (EMERGENCE: 1C15)</a><br>
                 > X/TWITTER: <a href="https://x.com/eolvvin" target="_blank">@EOLVVIN</a><br>
                 > ZENODO: <a href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Ong%2C%20Edwin%22&l=list&p=1&s=20&sort=newest" target="_blank">EOLVVIN</a><br>
-                > ALL PREPRINTS OPEN ACCESS.
+                > ALL PREPRINTS OPEN ACCESS ON ZENODO UNDER <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. WEBSITE CONTENT: © 2026 EDWIN ONG, ALL RIGHTS RESERVED.
             </p>
         </div>`
         : `
@@ -157,7 +157,7 @@ function generateAboutPage() {
         <p>The current primary paper is <a href="${PRIMARY_PAPER.url}" target="_blank" rel="noopener noreferrer"><strong>Waves, the Universe and Everything</strong></a> (Emergence: 1c15, 25 December 2026). Space, time, matter and definite outcomes emerge from two waves crossing on a pre-geometric canvas and passing a threshold.</p>
         <p><strong>What it claims:</strong> turning waves close at three, plain waves at two, and waves at rest together at four; Koide's 2/3 and Alikhanov's 3/4 come from one rule; gravity is the trade &psi; + &chi; = 2, exactly Schwarzschild; time is a count of voxels. One picture runs from particle families to gravity, time and atoms.</p>
         <p>The Emergence series also contains earlier formulations, companion papers and the wider CTM archive, preserved separately on the <a href="#series">Series</a> page.</p>
-        <div class="stat-card" style="margin:2rem 0;"><strong>Primary paper:</strong> <a href="${PRIMARY_PAPER.url}" target="_blank" rel="noopener noreferrer">${PRIMARY_PAPER.title} (${PRIMARY_PAPER.series})</a><br><strong>Contact:</strong> <a href="https://x.com/eolvvin" target="_blank">@eolvvin</a><br>Zenodo: <a href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Ong%2C%20Edwin%22&l=list&p=1&s=20&sort=newest" target="_blank">eolvvin</a><br>All preprints open access.</div>`;
+        <div class="stat-card" style="margin:2rem 0;"><strong>Primary paper:</strong> <a href="${PRIMARY_PAPER.url}" target="_blank" rel="noopener noreferrer">${PRIMARY_PAPER.title} (${PRIMARY_PAPER.series})</a><br><strong>Contact:</strong> <a href="https://x.com/eolvvin" target="_blank">@eolvvin</a><br>Zenodo: <a href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Ong%2C%20Edwin%22&l=list&p=1&s=20&sort=newest" target="_blank">eolvvin</a><br>All preprints are open access on Zenodo under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Website content © 2026 Edwin Ong, all rights reserved.</div>`;
     
     // return infoHTML;
 	return infoHTML + bookHTML

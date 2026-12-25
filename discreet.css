@@ -291,7 +291,7 @@ body.crt-mode .book-page {
 }
 
 /* FOOTER */
-body.crt-mode .footer { color: #00cc33; border-top: 1px solid #00cc33; font-family: 'Share Tech Mono', monospace; text-transform: uppercase; font-weight: 400; font-size: 0.80rem; margin-top: 4rem; padding: 1.5rem 0; text-align: center; }
+body.crt-mode .footer { color: #00cc33; border-top: 1px solid #00cc33; font-family: 'Share Tech Mono', monospace; text-transform: uppercase; font-weight: 400; font-size: 0.80rem; margin-top: 4rem; padding: 1.5rem 0 5rem; text-align: center; }
 body.crt-mode .footer-continuum { display: none; }
 body.crt-mode .footer-discreet { display: block; }
 body.crt-mode .footer a { color: #ffaa00; text-decoration: none; }

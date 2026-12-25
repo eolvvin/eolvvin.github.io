@@ -269,7 +269,7 @@ nav a:hover, nav a.active {
 .paper-link { color: var(--text-dim); text-decoration: none; font-size: 0.92rem; display: flex; align-items: center; gap: 8px; font-weight: 500; transition: 0.1s; border-bottom: 1px dotted transparent; }
 .paper-link:hover { color: white; border-bottom-color: var(--accent-cyan); }
 
-.footer { margin-top: 5rem; padding: 2rem 0; border-top: 1px solid rgba(136,204,255,0.2); text-align: center; font-size: 0.85rem; }
+.footer { margin-top: 5rem; padding: 2rem 0 6rem; border-top: 1px solid rgba(136,204,255,0.2); text-align: center; font-size: 0.85rem; }
 .footer-discreet { display: none; }
 
 .back-to-top { position: fixed; bottom: 2rem; right: 2rem; background: rgba(60, 50, 130, 0.8); backdrop-filter: blur(8px); padding: 0.7rem 1.1rem; border-radius: 60px; color: white; text-decoration: none; font-size: 0.8rem; border: 1px solid var(--accent-cyan); font-weight: 600; }

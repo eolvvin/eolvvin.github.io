@@ -1,228 +1,126 @@
 // data-problems.js
-// Physics Problems page content
+// Open problems and scope of the primary paper (Emergence: 1c15)
 
-const physicsProblemsList = [
-    { name: "The Measurement Problem", since: "1920s", yearsOpen: "100+", status: "resolved" },
-    { name: "The Cosmological Constant Problem", since: "1920s", yearsOpen: "100+", status: "derived" },
-    { name: "The Cosmological Constant Coefficient (Ω_Λ)", since: "1920s", yearsOpen: "100+", status: "derived" },
-    { name: "The Hierarchy Problem", since: "1970s", yearsOpen: "50+", status: "solved" },
-    { name: "The Strong CP Problem", since: "1970s", yearsOpen: "50+", status: "dissolved" },
-    { name: "The Singularity Problem", since: "1960s", yearsOpen: "60+", status: "dissolved" },
-    { name: "The Black Hole Information Paradox", since: "1970s", yearsOpen: "50+", status: "resolved" },
-    { name: "The Origin of the Born Rule", since: "1920s", yearsOpen: "100+", status: "derived" },
-    { name: "The Flatness Problem", since: "1970s", yearsOpen: "50+", status: "solved" },
-    { name: "The Low-Entropy Initial Condition Problem", since: "1880s", yearsOpen: "140+", status: "resolved" },
-    { name: "The Arrow of Time Problem", since: "1880s", yearsOpen: "140+", status: "explained" },
-    { name: "The Initial Entropy Problem (Penrose)", since: "1980s", yearsOpen: "40+", status: "resolved" },
-    { name: "The Hubble Tension", since: "1990s", yearsOpen: "25+", status: "resolved" },
-    { name: "The Fine-Structure Constant Problem", since: "1910s", yearsOpen: "100+", status: "derived" },
-    { name: "The Fundamental Coupling Problem (α₀)", since: "1910s", yearsOpen: "100+", status: "derived" },
-    { name: "Number of Spacetime Dimensions (Why 3+1)", since: "1910s", yearsOpen: "100+", status: "derived" },
-    { name: "Why Spatial Axes Are Perpendicular", since: "1910s", yearsOpen: "100+", status: "derived" },
-    { name: "Number of Fermion Generations (Why 3)", since: "1970s", yearsOpen: "50+", status: "derived" },
-    { name: "Gauge Group Problem (Why SU(3)×SU(2)×U(1))", since: "1970s", yearsOpen: "50+", status: "derived" },
-    { name: "CKM Mixing Angle Problem (Why λ ≈ 0.22)", since: "1960s", yearsOpen: "60+", status: "derived" },
-    { name: "CKM Wolfenstein Parameter (λ = 1/5)", since: "1980s", yearsOpen: "40+", status: "derived" },
-    { name: "Jarlskog Invariant (J ∼ α⁷)", since: "1980s", yearsOpen: "40+", status: "derived" },
-    { name: "PMNS Mixing Angle Problem (θ₁₂, θ₂₃, θ₁₃)", since: "1990s", yearsOpen: "30+", status: "derived" },
-    { name: "Neutrino Mass Hierarchy Problem (Inverted: m₁ > m₃ > m₂)", since: "1990s", yearsOpen: "30+", status: "predicted" },
-    { name: "Baryon Asymmetry Problem", since: "1960s", yearsOpen: "60+", status: "derived" },
-    { name: "Baryogenesis Threshold Ratio (T₀/T_rh = 12)", since: "1960s", yearsOpen: "60+", status: "derived" },
-    { name: "Dark Matter Problem", since: "1930s", yearsOpen: "90+", status: "solved" },
-    { name: "Dark Matter Candidate (Planck remnants)", since: "1930s", yearsOpen: "90+", status: "predicted" },
-    { name: "Axion Problem (Why no axion needed)", since: "1970s", yearsOpen: "50+", status: "dissolved" },
-    { name: "Supersymmetry Problem (Why no SUSY at LHC)", since: "1980s", yearsOpen: "40+", status: "dissolved" },
-    { name: "Extra Dimensions Problem (Why none observed)", since: "1920s", yearsOpen: "100+", status: "dissolved" },
-    { name: "Proton Decay Problem (Why stable)", since: "1970s", yearsOpen: "50+", status: "solved" },
-    { name: "Magnetic Monopole Problem (Why none observed)", since: "1970s", yearsOpen: "50+", status: "resolved" },
-    { name: "Horizon Problem", since: "1970s", yearsOpen: "50+", status: "solved" },
-    { name: "Monopole Problem (Inflation)", since: "1970s", yearsOpen: "50+", status: "resolved" },
-    { name: "Curvature Problem", since: "1970s", yearsOpen: "50+", status: "solved" },
-    { name: "Initial Singularity Problem", since: "1920s", yearsOpen: "100+", status: "dissolved" },
-    { name: "EPR Paradox", since: "1930s", yearsOpen: "90+", status: "resolved" },
-    { name: "Bell Inequality Violation", since: "1960s", yearsOpen: "60+", status: "resolved" },
-    { name: "Gibbs Paradox", since: "1870s", yearsOpen: "150+", status: "resolved" },
-    { name: "Loschmidt Paradox", since: "1870s", yearsOpen: "150+", status: "explained" },
-    { name: "Maxwell Demon Paradox", since: "1860s", yearsOpen: "160+", status: "resolved" },
-    { name: "Ultraviolet Catastrophe", since: "1900", yearsOpen: "120+", status: "dissolved" },
-    { name: "Landau Pole Problem", since: "1950s", yearsOpen: "70+", status: "dissolved" },
-    { name: "Vacuum Catastrophe", since: "1920s", yearsOpen: "100+", status: "resolved" },
-    { name: "Coincidence Problem (Why Λ ∼ ρ_m today)", since: "1990s", yearsOpen: "30+", status: "explained" },
-    { name: "Why Now Problem", since: "1990s", yearsOpen: "30+", status: "explained" },
-    { name: "Boltzmann Brain Problem", since: "1890s", yearsOpen: "130+", status: "dissolved" },
-    { name: "Fermi Paradox", since: "1950s", yearsOpen: "70+", status: "explained" },
-    { name: "Fine-Tuning Problem", since: "1970s", yearsOpen: "50+", status: "explained" },
-    { name: "Naturalness Problem", since: "1970s", yearsOpen: "50+", status: "resolved" },
-    { name: "Infinity Problem (Actual infinity impossible)", since: "Antiquity", yearsOpen: "2300+", status: "dissolved" },
-    { name: "Set Theory Paradox Problem (Russell, etc.)", since: "1900s", yearsOpen: "120+", status: "dissolved" },
-    { name: "Continuum Hypothesis Problem", since: "1870s", yearsOpen: "150+", status: "dissolved" },
-    { name: "Axiom of Choice Problem", since: "1900s", yearsOpen: "120+", status: "dissolved" },
-    { name: "Gödel Incompleteness Problem", since: "1930s", yearsOpen: "90+", status: "explained" },
-    { name: "Turing Halting Problem", since: "1930s", yearsOpen: "90+", status: "explained" },
-    { name: "Quantum Gravity Problem", since: "1930s", yearsOpen: "90+", status: "solved" },
-    { name: "Problem of Time", since: "1930s", yearsOpen: "90+", status: "derived" },
-    { name: "Problem of Gauge Symmetry Origin", since: "1970s", yearsOpen: "50+", status: "derived" },
-    { name: "Problem of CP Violation Origin", since: "1960s", yearsOpen: "60+", status: "derived" },
-    { name: "Unitarity Problem", since: "1930s", yearsOpen: "90+", status: "solved" },
-    { name: "Renormalization Problem", since: "1940s", yearsOpen: "80+", status: "dissolved" },
-    { name: "Triviality Problem (φ⁴ theory)", since: "1970s", yearsOpen: "50+", status: "dissolved" },
-    { name: "Vacuum Instability Problem", since: "1970s", yearsOpen: "50+", status: "solved" },
-    { name: "Meta-Stability Problem", since: "1970s", yearsOpen: "50+", status: "solved" },
-    { name: "Initial Conditions Problem (Cosmology)", since: "1970s", yearsOpen: "50+", status: "explained" },
-    { name: "Arrow of Cosmological Time", since: "1970s", yearsOpen: "50+", status: "explained" },
-    { name: "Quantum-to-Classical Transition", since: "1920s", yearsOpen: "100+", status: "explained" },
-    { name: "Two-Slit Problem", since: "1920s", yearsOpen: "100+", status: "explained" },
-    { name: "Which-Way Problem", since: "1920s", yearsOpen: "100+", status: "explained" },
-    { name: "Entanglement Problem", since: "1930s", yearsOpen: "90+", status: "resolved" },
-    { name: "Qubit Problem", since: "1980s", yearsOpen: "40+", status: "derived" },
-    { name: "Decoherence Problem", since: "1970s", yearsOpen: "50+", status: "explained" },
-    { name: "Pointer Basis Problem", since: "1970s", yearsOpen: "50+", status: "explained" },
-    { name: "Preferred Basis Problem", since: "1970s", yearsOpen: "50+", status: "explained" },
-    { name: "Wigner's Friend Problem", since: "1960s", yearsOpen: "60+", status: "resolved" },
-    { name: "Simulation Argument", since: "2000s", yearsOpen: "20+", status: "dissolved" },
-    { name: "Measure Problem (Cosmology)", since: "1990s", yearsOpen: "30+", status: "resolved" },
-    { name: "Probability Problem (Origin of probability in QM)", since: "1920s", yearsOpen: "100+", status: "derived" },
-    { name: "Counterfactual Problem", since: "1920s", yearsOpen: "100+", status: "explained" },
-    { name: "Retrocausality Problem", since: "1980s", yearsOpen: "40+", status: "resolved" },
-    { name: "Non-Locality Problem", since: "1930s", yearsOpen: "90+", status: "resolved" },
-    { name: "Superdeterminism Problem", since: "1970s", yearsOpen: "50+", status: "dissolved" },
-    { name: "Conspiracy Problem", since: "1970s", yearsOpen: "50+", status: "dissolved" },
-    { name: "Freedom of Choice Problem", since: "1970s", yearsOpen: "50+", status: "resolved" },
-    { name: "Completeness Problem (Is QM complete?)", since: "1930s", yearsOpen: "90+", status: "solved" },
-    { name: "Hidden Variables Problem", since: "1930s", yearsOpen: "90+", status: "dissolved" },
-    { name: "Reality Problem (What is the wave function?)", since: "1920s", yearsOpen: "100+", status: "solved" },
-    { name: "Ontology Problem (What exists fundamentally?)", since: "1920s", yearsOpen: "100+", status: "solved" },
-    { name: "Epistemology Problem (Intuition, Feeling as proof)", since: "Antiquity", yearsOpen: "2500+", status: "solved" },
-    { name: "Quantum Zeno Effect", since: "1970s", yearsOpen: "50+", status: "explained" },
-    { name: "Casimir Effect", since: "1940s", yearsOpen: "80+", status: "derived" },
-    { name: "Unruh Effect", since: "1970s", yearsOpen: "50+", status: "derived" },
-    { name: "Aharonov-Bohm Effect", since: "1950s", yearsOpen: "70+", status: "derived" },
-    { name: "Hardy Paradox", since: "1990s", yearsOpen: "30+", status: "resolved" },
-    { name: "GHZ Paradox", since: "1980s", yearsOpen: "40+", status: "resolved" },
-    { name: "Elitzur-Vaidman Bomb Tester", since: "1990s", yearsOpen: "30+", status: "derived" },
-    { name: "Quantum Eraser", since: "1980s", yearsOpen: "40+", status: "explained" },
-    { name: "Delayed Choice Quantum Eraser", since: "1990s", yearsOpen: "30+", status: "explained" },
-    { name: "Schizophrenic Photon Problem", since: "1920s", yearsOpen: "100+", status: "explained" },
-    { name: "Quantum Immortality Problem", since: "1980s", yearsOpen: "40+", status: "dissolved" },
-    { name: "Quantum Suicide Problem", since: "1980s", yearsOpen: "40+", status: "dissolved" },
-    { name: "Matter-Antimatter Asymmetry Problem", since: "1960s", yearsOpen: "60+", status: "explained" },
-    { name: "Why Anything Exists Problem", since: "Antiquity", yearsOpen: "2500+", status: "solved" },
-    { name: "Unification Problem (Unify all forces)", since: "1920s", yearsOpen: "100+", status: "solved" },
-    { name: "Problem of Everything (Complete unification)", since: "1920s", yearsOpen: "100+", status: "solved" },
-    { name: "Inflation Duration (N = e⁴ ≈ 55 e-folds)", since: "1980s", yearsOpen: "40+", status: "derived" },
-    { name: "Spacetime Threshold (R_ST = 4)", since: "1980s", yearsOpen: "40+", status: "derived" },
-    { name: "Horizon Information Bound (I_max ∼ 10¹²²)", since: "1990s", yearsOpen: "30+", status: "derived" },
-    { name: "Gauge Threshold Hierarchy", since: "1970s", yearsOpen: "50+", status: "derived" },
-    { name: "UWE Weight Determination (a,b,c,d)", since: "2020s", yearsOpen: "New", status: "derived" },
-    { name: "Internal Lattice Parameter (β = 0.167 ± 0.005)", since: "2020s", yearsOpen: "New", status: "derived" },
-    { name: "π/2 Waveform Asymmetry", since: "2020s", yearsOpen: "New", status: "predicted" },
-    { name: "First Harmonic Phase Shift", since: "2020s", yearsOpen: "New", status: "predicted" },
-    { name: "Second Harmonic Suppression", since: "2020s", yearsOpen: "New", status: "predicted" },
-    { name: "Spectral Gap of Prime Lattice (λ₁ ≥ 1/8)", since: "2020s", yearsOpen: "New", status: "derived" },
-    { name: "Cheeger Constant of Prime Lattice (h = 1/2)", since: "2020s", yearsOpen: "New", status: "derived" },
-    { name: "Plank Threshold Equals Cheeger Constant", since: "2020s", yearsOpen: "New", status: "derived" },
-    { name: "Three-Body Escape Time Distribution", since: "2020s", yearsOpen: "New", status: "derived" },
-    { name: "Critical Exponent for Three-Body Escape (ν = 1/2)", since: "2020s", yearsOpen: "New", status: "derived" },
-    { name: "Lyapunov Exponent Scaling (λ ∝ √(e-e_c))", since: "2020s", yearsOpen: "New", status: "derived" },
-    { name: "Cheeger Constant of Three-Body Phase Space", since: "2020s", yearsOpen: "New", status: "derived" },
-    { name: "Cycloid Ratio (γ/(h²/2) ≈ 50)", since: "2020s", yearsOpen: "New", status: "derived" },
-    { name: "Spectral Gap Closing at Chaos Threshold", since: "2020s", yearsOpen: "New", status: "derived" },
-    { name: "Tensor-to-Scalar Ratio (r ≪ 0.01)", since: "2020s", yearsOpen: "New", status: "predicted" },
-    { name: "CMB Spectral Index Running (α_s ≈ -6.6 × 10⁻⁴)", since: "2020s", yearsOpen: "New", status: "derived" },
-    { name: "Non-Gaussianity (f_NL ∼ 0.02)", since: "2020s", yearsOpen: "New", status: "predicted" },
-    { name: "Dark Energy Equation of State (w+1 ∼ 10⁻²)", since: "2020s", yearsOpen: "New", status: "predicted" },
-    { name: "Time Variation of α (α̇/α ∼ 10⁻¹⁷ yr⁻¹)", since: "2020s", yearsOpen: "New", status: "predicted" },
-    { name: "Black Hole Remnant Mass (M_rem ≈ M_P)", since: "2020s", yearsOpen: "New", status: "predicted" },
-    { name: "Primordial Black Hole Formation Fraction (β ∼ 0.085)", since: "2020s", yearsOpen: "New", status: "derived" },
-    { name: "No Fourth Generation of Fermions", since: "2020s", yearsOpen: "New", status: "predicted" },
-    { name: "No Proton Decay", since: "2020s", yearsOpen: "New", status: "predicted" },
-    { name: "No Magnetic Monopoles", since: "2020s", yearsOpen: "New", status: "predicted" },
-    { name: "Right-Handed Neutrinos Completely Sterile", since: "2020s", yearsOpen: "New", status: "predicted" },
-    { name: "Neutrino Mass Ordering (Inverted: m₁ > m₃ > m₂)", since: "2020s", yearsOpen: "New", status: "predicted" },
-    { name: "Exact CKM Unitarity", since: "2020s", yearsOpen: "New", status: "derived" },
-    { name: "Automatic Anomaly Cancellation", since: "2020s", yearsOpen: "New", status: "derived" },
-    { name: "Flavor Encoding Provably Minimal", since: "2020s", yearsOpen: "New", status: "derived" },
-    { name: "1/ln Universality Across Physics and Number Theory", since: "2020s", yearsOpen: "New", status: "structural" },
-    { name: "Ten Structural Dimensions", since: "2020s", yearsOpen: "New", status: "structural" },
-    { name: "No Tachyon in Physical Spectrum", since: "2020s", yearsOpen: "New", status: "predicted" },
-    { name: "No Worldsheet Supersymmetry Required", since: "2020s", yearsOpen: "New", status: "predicted" },
-    { name: "No Exotic Gauge Representations", since: "2020s", yearsOpen: "New", status: "predicted" },
-    { name: "Time Evolution of Λ (dΛ/dt ∝ -3H)", since: "2020s", yearsOpen: "New", status: "derived" },
-    { name: "Actual Infinity Impossible", since: "Antiquity", yearsOpen: "2300+", status: "dissolved" },
-    { name: "Instantaneous ≠ Infinite Speed", since: "2020s", yearsOpen: "New", status: "resolved" },
-    { name: "Truth Is Spectral, Not Boolean", since: "2020s", yearsOpen: "New", status: "methodological" },
-    { name: "Structural Resonance as Proof Method", since: "2020s", yearsOpen: "New", status: "methodological" },
-    { name: "Value Coherence as Proof Method", since: "2020s", yearsOpen: "New", status: "methodological" },
-    { name: "Eight Primitives Unify Everything", since: "2020s", yearsOpen: "New", status: "structural" }
+const answeredQuestions = [
+    { q: "Why are there three generations of charged matter?", a: "A closed family of turning (complex) waves has exactly three members in any dimension. The threefold table of generations also follows from the 15 sets of four dynamic primitives: mass needs Amplitude and Acceleration, and only three sets are left.", w: "Particle Families; Table of Particles" },
+    { q: "Why Koide's 2/3 and Alikhanov's 3/4?", a: "They are the same 45° rung of the angle ladder: Q_N = (N+1)/2N, with N = 3 for turning waves and N = 2 for plain waves. The paper gives the reason for the count.", w: "Particle Families" },
+    { q: "Why four waves for one place in space and time?", a: "The same crossing rule gives D+1 equal waves at rest together, with mutual cosines −1/D. In three directions they are the four corners of a regular tetrahedron. Emergence I postulated it; here it is a theorem.", w: "The whole loop; Four at rest together" },
+    { q: "Why no fourth charged lepton of the same kind?", a: "A table in three internal directions has at most three levels, the primitive sets are used up, and a turning family closes at three.", w: "Three members; Table of Particles" },
+    { q: "Why does light have two polarisations and no mass?", a: "Light rides on one of the four waves of a place. Its three crossings with the others cancel, leaving two ways. No flip of its own wave passes it, so a clock built from counts gives zero.", w: "Light and the four waves" },
+    { q: "Why are quark charges in thirds?", a: "Three of the four primitive pairs are alike. With m alike pairs on and f = 0 or 1 for the fourth, q = m/3 − f. The thirds are the cosine between two directions of a tetrahedron; B − L is −1 for the lepton and +1/3 for each quark.", w: "Four pairs, sixteen kinds" },
+    { q: "Why is gravity exact Schwarzschild around a mass?", a: "The space wave gains exactly what the time wave gives up. The metric with lengths ψ² and clocks χ/ψ solves Einstein's vacuum equations iff a = b, i.e. ψ + χ = 2; then it is Schwarzschild with a = m/2.", w: "Gravity as a Trade; Exact trade" },
+    { q: "Why Mercury's orbit and the bending of starlight?", a: "The trade plus the longest path gives 42.98″ per century and 1.7512″ at the Sun's edge. A clocks-only rule gives only 14.33″ and 0.8756″.", w: "Gravity; Time as a count" },
+    { q: "Why do moving clocks slow, and why is the traveller never older?", a: "Time is the number of voxels on a path. The longest-path inequality n(a,b)+n(b,c) ≤ n(a,c) proves the twin effect for every pattern of voxels. On many crossing wave sets a clock at 0.6c gives 0.998 ± 0.007 of relativity.", w: "Time as a Count" },
+    { q: "Why does matter have mass?", a: "A closed wave with a half-twist is the lightest state that is not empty: E_n = (n+1/2)hc/L, so the lowest energy is hc/2L. Closing the two hands is mass; the loop is a way, not a size, so the electron can look like a point.", w: "Matter, Charge and Spin; Mass gap of a half-twisted loop" },
+    { q: "Why spin one half?", a: "A wave with a half-twist returns to itself after two full turns. Only a half-twist can close when the two hands are turned into one another; light and a gravity ripple cannot.", w: "Spin; Only a half-twist can close" },
+    { q: "Why is the electron's magnetic strength 2?", a: "The two hands turn into one another on every voxel. On the grid, cos E = cos m cos E0, and the electron keeps E = m in a field, so g = 2. The field of light adds the measured 2.0023.", w: "The electron as a magnet" },
+    { q: "Why do two electrons refuse one place?", a: "A swap of two equal matter waves is one full turn. The half-twist gives the sign −1, so the exchanged picture is the old one with a minus sign; only zero equals its own negative.", w: "Why two electrons refuse one place" },
+    { q: "Why rows of 2, 8, 8, 18 and why do atoms bind?", a: "The pull of the nucleus and the refusal of two electrons to share a place. With the strength of light, the electron mass and Z put in, the rows close at the noble gases. Hydrogen binds at 0.748 Å (measured 0.741 Å) and water bends to 104.0° (measured 104.5°).", w: "From Particles to Atoms" },
+    { q: "Why is no quark ever alone?", a: "Coloured light must cross itself, and the canvas fills itself with colour. A tether then becomes a rope of fixed thickness. The paper is explicit: this is a reason, not a proof, and the rope's quantitative details are still off.", w: "Crossing Light" },
+    { q: "Why is the proton safe from force waves?", a: "A force wave that destroys a proton would switch only some of the four primitive pairs, turning matter into antimatter without a full polarity flip. Postulate K excludes that; the forces share a strength at the start and need not form one group.", w: "Four pairs, sixteen kinds" }
 ];
 
-function getStatusClass(status) {
-    switch(status) {
-        case "solved": return "status-solved";
-        case "resolved": return "status-solved";
-        case "derived": return "status-solved";
-        case "explained": return "status-solved";
-        case "predicted": return "prediction-highlight";
-        case "dissolved": return "question-mark";
-        case "structural": return "status-solved";
-        case "methodological": return "status-solved";
-        default: return "status-solved";
-    }
-}
+const openQuestions = [
+    { item: "Mixing of quarks and leptons", status: "Not explained. The paper calls this the largest gap of the family picture. A shared-axes picture for neutrinos is in tension with measured angles and CP phase; the masses themselves are untouched if that picture fails.", where: "Mixing is not explained" },
+    { item: "The phase of the charged leptons", status: "A best volume holds it at 38.20°. Why the volume has that value is open. The phase, or the volume 0.0557, is put in.", where: "What holds the scar" },
+    { item: "The pull between quarks", status: "Why only families with colour pull on their partners, why the up family's own crossings are about four times weaker, and why mixed triples are left out.", where: "Quarks" },
+    { item: "The wall of the strengths", status: "Why the limit grows so steeply, and why part of it acts on each wave by itself. The counts allow a wide range, but not a gentle wall.", where: "The threshold keeps a family" },
+    { item: "Mass scales", status: "The rule gives mass ratios, not sizes. Both lepton families sit at 45° with sizes differing by about 10^10; the neutrino scale is set by a heavy scale that is not explained.", where: "Open Problems" },
+    { item: "One function", status: "The equation joins its parts by hand. Open and closed waves share the pair term but not the wall. Is there one reason for both walls?", where: "Body or field; Open Problems" },
+    { item: "No preferred state of rest", status: "The cloud voxel avoids a preferred frame, at the price of a rhythm without chance. What keeps the rhythm exact is open.", where: "Waves on the crossings" },
+    { item: "Dark energy", status: "One constant is left; its size is not predicted. The paper regards the cosmological constant as reformulated, not fully resolved, and says w = −1 today and at all past times.", where: "Cosmology" },
+    { item: "Dark matter", status: "Gravity is Einstein's at every distance, so the evidence stands as in the standard picture. What dark matter is made of remains open.", where: "How Far the Picture Reaches" },
+    { item: "Matter over antimatter", status: "The two neutrino waves open a known leptogenesis road, applied but not claimed. The heavy partners are too light and not nearly equal, so the excess is left open.", where: "Why there is more matter than antimatter" },
+    { item: "Scale dependence of 2/3", status: "2/3 holds for the physical masses, not for masses at one high energy. The paper calls this the most serious condition of the family picture.", where: "Conditions on a filled canvas" },
+    { item: "Why the canvas is filled", status: "Why matter waves turn hand to hand at all, and why the filling wave has its size. A small left Higgs wave needs the known fine tuning.", where: "Open Problems" },
+    { item: "The number of waves", status: "Not known. The longest-path clock asks for very many; the matter wave asks for few. One rhythm of crossing waves gives both right clocks and quiet matter.", where: "Time as a Count" },
+    { item: "The rope's numbers", status: "The reason for colour confinement is given; its thickness, the depth of the filling and the heat at which it melts are not right yet.", where: "The rope in the data" },
+    { item: "Why one outcome only", status: "The threshold gives definite outcomes, but why a closed wave is caught at one place only is open. The square law for quantum odds is assumed.", where: "The odds of one outcome" }
+];
 
-function generatePhysicsTable() {
-    const crt = document.body.classList.contains('crt-mode');
-    let rows = '';
-    physicsProblemsList.forEach((problem, index) => {
-        const num = crt ? String(index + 1).padStart(3, '0') : index + 1;
-        const statusText = crt ? '[' + problem.status.toUpperCase() + ']' : problem.status.charAt(0).toUpperCase() + problem.status.slice(1);
-        rows += `<tr>
-            <td style="${crt ? 'color:#00cc33;font-size:0.78rem;' : ''}">${num}</td>
-            <td>${problem.name}</td>
-            <td>${problem.yearsOpen}</td>
-            <td>${problem.since}</td>
-            <td class="${getStatusClass(problem.status)}">${crt ? statusText : '✅ ' + statusText}</td>
-        </tr>`;
-    });
-    return `<div class="comparison-scroll"><table class="data-table"><thead><tr><th>${crt ? '#' : '#'}</th><th>${crt ? 'PROBLEM' : 'Problem'}</th><th>${crt ? 'YRS OPEN' : 'Years Open'}</th><th>${crt ? 'SINCE' : 'Since'}</th><th>${crt ? 'STATUS' : 'Status'}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-}
+const notReached = [
+    "the mixing of quarks and of leptons",
+    "the sizes of the masses",
+    "the strengths of the forces",
+    "the size of dark energy",
+    "the excess of matter over antimatter",
+    "why the strong force treats left and right alike",
+    "what dark matter is made of",
+    "a number that was unknown when written down and was then measured"
+];
 
 function generatePhysicsPage() {
     const crt = document.body.classList.contains('crt-mode');
-    
-    const statusDefsHTML = `
-    <h3>${crt ? 'STATUS DEFINITIONS' : 'Status Definitions'}</h3>
-    <table class="data-table">
-        <thead><tr><th style="text-align:left;">${crt ? 'STATUS' : 'Status'}</th><th>${crt ? 'MEANING' : 'Meaning'}</th></tr></thead>
-        <tbody>
-            <tr><td class="status-solved" style="text-align:left;">${crt ? '[SOLVED]' : '✅ Solved'}</td><td>${crt ? 'THE PROBLEM HAS A DEFINITE, QUANTITATIVE SOLUTION WITHIN THE FRAMEWORK.' : 'The problem has a definite, quantitative solution within the framework.'}</td></tr>
-            <tr><td class="status-solved" style="text-align:left;">${crt ? '[RESOLVED]' : '✅ Resolved'}</td><td>${crt ? 'A LONG-STANDING PARADOX IS REMOVED; THE PHYSICS IS CLARIFIED.' : 'A long-standing paradox is removed; the physics is clarified.'}</td></tr>
-            <tr><td class="question-mark" style="text-align:left;">${crt ? '[DISSOLVED]' : '💠 Dissolved'}</td><td>${crt ? 'THE PROBLEM DISAPPEARS BECAUSE ITS ASSUMPTIONS ARE INCOMPATIBLE WITH THE FRAMEWORK.' : 'The problem disappears because its assumptions are incompatible with the framework.'}</td></tr>
-            <tr><td class="status-solved" style="text-align:left;">${crt ? '[DERIVED]' : '✅ Derived'}</td><td>${crt ? 'THE PHENOMENON IS DERIVED FROM FIRST PRINCIPLES WITH NO FREE PARAMETERS.' : 'The phenomenon is derived from first principles with no free parameters.'}</td></tr>
-            <tr><td class="status-solved" style="text-align:left;">${crt ? '[EXPLAINED]' : '✅ Explained'}</td><td>${crt ? 'A CLEAR MECHANISM IS PROVIDED.' : 'A clear mechanism is provided.'}</td></tr>
-            <tr><td class="prediction-highlight" style="text-align:left;">${crt ? '[PREDICTED]' : '🔮 Predicted'}</td><td>${crt ? 'THE FRAMEWORK MAKES A NOVEL, TESTABLE PREDICTION NOT PREVIOUSLY RECOGNIZED AS A PROBLEM.' : 'The framework makes a novel, testable prediction not previously recognized as a problem.'}</td></tr>
-            <tr><td class="status-solved" style="text-align:left;">${crt ? '[STRUCTURAL]' : '✅ Structural'}</td><td>${crt ? 'A DEEP STRUCTURAL FEATURE OF THE FRAMEWORK THAT UNIFIES MULTIPLE PHENOMENA.' : 'A deep structural feature of the framework that unifies multiple phenomena.'}</td></tr>
-            <tr><td class="status-solved" style="text-align:left;">${crt ? '[METHODOLOGICAL]' : '✅ Methodological'}</td><td>${crt ? 'A NEW METHOD OF PROOF OR REASONING INTRODUCED BY THE FRAMEWORK.' : 'A new method of proof or reasoning introduced by the framework.'}</td></tr>
-        </tbody>
-    </table>`;
-    
-    return `<h2>${crt ? '143+ PROBLEMS SOLVED' : '143+ Problems Solved by the Canvas Model'}</h2>
-    <p>${crt ? 'Status definitions and complete list of solved problems.' : 'Status definitions and complete list of solved problems.'}</p>
-    ${statusDefsHTML}
-    <h3>${crt ? 'COMPLETE LIST OF SOLVED PROBLEMS' : 'Complete List of Solved Problems'}</h3>
-    ${generatePhysicsTable()}
-    <h3>${crt ? 'SUMMARY' : 'Summary'}</h3>
-    <table class="data-table">
-        <thead><tr><th style="text-align:left;">${crt ? 'CATEGORY' : 'Category'}</th><th>${crt ? 'COUNT' : 'Count'}</th></tr></thead>
-        <tbody>
-            <tr>
-				<td>
-				${crt ? 'TOTAL PROBLEMS SOLVED / RESOLVED / DISSOLVED / <DERIVED / EXPLAINED / PREDICTED' : 'Total problems solved / resolved / dissolved / derived / explained / predicted'}
-				</td>
-				<td>143</td>
-			</tr>
-        </tbody>
-    </table>`;
+
+    return `
+<h2>${crt ? 'OPEN PROBLEMS AND SCOPE' : 'Open Problems and Scope'}</h2>
+<p>From the primary paper, <a href="#paper"><em>Waves, the Universe and Everything</em></a> (Emergence: 1c15). This page lists what the paper takes on, what it leaves open, and what it says it has not reached. It is the paper's own accounting, not a victory list.</p>
+
+<div class="result-grid">
+    <div class="result-card"><div class="result-value">3</div><div class="result-label">Generations, proved</div></div>
+    <div class="result-card"><div class="result-value">4</div><div class="result-label">Waves per voxel, proved</div></div>
+    <div class="result-card"><div class="result-value">17</div><div class="result-label">Particles in one table</div></div>
+    <div class="result-card"><div class="result-value">24</div><div class="result-label">Open problems named in the paper</div></div>
+</div>
+
+<h2>What the paper answers</h2>
+<div class="comparison-scroll">
+<table class="data-table results-table">
+    <thead><tr><th>#</th><th>Question</th><th>What the paper says</th><th>Where</th></tr></thead>
+    <tbody>
+        ${answeredQuestions.map((item, i) => `<tr>
+            <td${crt ? ' style="color:#00cc33;font-size:0.78rem;"' : ''}>${crt ? String(i + 1).padStart(2, '0') : i + 1}</td>
+            <td><strong>${item.q}</strong></td>
+            <td>${item.a}</td>
+            <td><span class="mini-note">${item.w}</span></td>
+        </tr>`).join('')}
+    </tbody>
+</table>
+</div>
+
+<h2>What remains open</h2>
+<p>These are the open points the paper itself names. They are not small print; they are the boundary of the result.</p>
+<div class="comparison-scroll">
+<table class="data-table results-table">
+    <thead><tr><th>#</th><th>Open problem</th><th>What the paper says</th><th>Where</th></tr></thead>
+    <tbody>
+        ${openQuestions.map((item, i) => `<tr>
+            <td${crt ? ' style="color:#00cc33;font-size:0.78rem;"' : ''}>${crt ? String(i + 1).padStart(2, '0') : i + 1}</td>
+            <td><strong>${item.item}</strong></td>
+            <td>${item.status}</td>
+            <td><span class="mini-note">${item.where}</span></td>
+        </tr>`).join('')}
+    </tbody>
+</table>
+</div>
+
+<h2>What the picture does not reach</h2>
+<div class="callout">
+    <strong>The paper's own list.</strong> It does not give:
+    <ul>
+        ${notReached.map(x => `<li>${x}</li>`).join('')}
+    </ul>
+</div>
+<p>What it does claim is a reach: one picture running from crossing waves to a bent water molecule, with the known physics at each step and the reasons given by the picture. The paper says the result in most rows was known before, often for a long time, and other theories give it more exactly. A row therefore says that the picture agrees with nature at that place; it does not prove the picture.</p>
+
+<h2>How the paper thinks it can fail</h2>
+<div class="callout">
+    <ul>
+        <li>An inverted neutrino mass order; a mass sum clearly above 0.062 eV.</li>
+        <li>A splitting ratio away from 0.02944; JUNO is measuring it now.</li>
+        <li>A double beta decay rate needing more than 4 meV; a proof that neutrinos differ from their antiparticles.</li>
+        <li>A fourth charged lepton of the same kind.</li>
+        <li>A dark energy proved to change; the framework says w = −1 today and at all past times.</li>
+        <li>A force wave that ends the proton.</li>
+    </ul>
+</div>
+
+<div class="paper-cta-row">
+    <a class="paper-cta primary" href="${PRIMARY_PAPER.url}" target="_blank" rel="noopener noreferrer">Read the paper on Zenodo &nearr;</a>
+    <a class="paper-cta" href="#predictions">Predictions &amp; tests</a>
+    <a class="paper-cta" href="#derivations">Results &amp; proofs</a>
+</div>
+`;
 }
 
 window.generatePhysicsPage = generatePhysicsPage;

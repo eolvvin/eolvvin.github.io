@@ -1,143 +1,89 @@
 // data-comparison.js
-// Comparison page content
+// Comparison to other work, following the primary paper (Emergence: 1c15)
+
+const comparisonRows = [
+    { area: "Koide, Foot, Brannen", before: "Koide found the relation; Foot read it as an angle of 45°; Brannen tied three generations to three perpendicular spin directions and obtained the levels.", adds: "The rule that selects perpendicular directions, and the proof that the count is three." },
+    { area: "Alikhanov, Strumia", before: "The number 3/4 and the common form (N+1)/2N are theirs. Saad catalogued mass textures that satisfy both relations.", adds: "A reason why N is two in one case and three in the other." },
+    { area: "Yu and Ma", before: "Associates three generations with three quaternion units, one the product of the other two.", adds: "The closure rule for waves and its proof in any dimension." },
+    { area: "Quantum information", before: "Commutators and triple products of spin states are known measures of handedness.", adds: "The reading of a crossing as the order-dependent commutator, and its use for the number and masses of families." },
+    { area: "Causal sets", before: "Spacetime is a count of events with no special direction; the count in the past varies by its square root.", adds: "An event is the crossing of two waves, nothing is strewn by chance, and the noise fades within a few beats." },
+    { area: "Collapse models", before: "Discrete events may create space; a universe can come out of colliding waves in an already existing space.", adds: "The crossing of a space wave and a time wave, with a fixed total, as the event that makes the places." },
+    { area: "Wave lattices with a threshold", before: "Several works let spacetime form from waves that pass a threshold; the general idea is not new.", adds: "A specific count: three waves make matter, four make a voxel, and one rule gives both." },
+    { area: "String theory", before: "Matter is described by closed one-dimensional objects; curled directions are allowed.", adds: "A loop is made when waves cross and pass a threshold; it is not fundamental." },
+    { area: "Loop quantum gravity", before: "Space is made of discrete pieces with no background; area and volume have fixed spectra.", adds: "The pieces are events made by crossings, and their size is not yet fixed." },
+    { area: "Quantum theory", before: "The formalism is ordinary quantum states, and the framework keeps its predictions.", adds: "A physical picture of the moment an outcome becomes definite. The square law for the odds is assumed." },
+    { area: "Inflation", before: "Rapid early expansion explains why distant regions agree.", adds: "The first crossing takes place everywhere at once. The paper has not derived a duration or the pattern of early unevenness." },
+    { area: "General relativity", before: "Gravity is exactly Einstein's, with the tested solutions.", adds: "The same equations written as a trade between a space wave and a time wave. A difference is expected only at the smallest wavelength." },
+    { area: "Two-handed theories", before: "A right-handed weak force is that of Pati and Salam; the two Higgs waves with the vanishing push-back are those of Hall and Harigaya.", adds: "Reasons for the setting, and the link to the counts once and twice." },
+    { area: "CPT-symmetric universe", before: "Boyle, Finn and Turok place an antimatter image on the other side of the Big Bang.", adds: "Postulates H and K allow the same picture." }
+];
 
 function generateComparisonPage() {
     const crt = document.body.classList.contains('crt-mode');
-    
-    return `<h2>${crt ? 'COMPARISON: CANVAS MODEL VS. OTHER FRAMEWORKS' : 'Comparison: Canvas Model vs. Other Frameworks'}</h2>
-    <p>${crt ? 'This page compares the Canvas Model with the major frameworks of fundamental physics. The comparison is structured in three sections: structural features, framework reproduction, and explanatory power.' : 'This page compares the Canvas Model with the major frameworks of fundamental physics. The comparison is structured in three sections: structural features, framework reproduction, and explanatory power.'}</p>
 
-    <h3>${crt ? 'TABLE 1: STRUCTURAL FEATURES' : 'Table 1: Structural Features'}</h3>
-    <p>${crt ? 'What the framework IS. Binary yes/no comparison of fundamental structural properties.' : 'What the framework is. Binary yes/no comparison of fundamental structural properties.'}</p>
-    <div class="comparison-scroll">
-    <table class="comparison-table">
-        <thead><tr><th>${crt ? 'FEATURE' : 'Feature'}</th><th>Canvas</th><th>QFT</th><th>QM</th><th>GR</th><th>String</th><th>LQG</th><th>Causal</th></tr></thead>
-        <tbody>
-            <tr><td>${crt ? 'STATES EXPLICIT AXIOMS' : 'States explicit axioms'}</td><td class="check-mark">✓</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td></tr>
-            <tr><td>${crt ? 'ZERO FREE PARAMETERS' : 'Zero free parameters'}</td><td class="check-mark">✓</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td></tr>
-            <tr><td>${crt ? 'SINGLE UNDERLYING MECHANISM' : 'Single underlying mechanism'}</td><td class="check-mark">✓</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td></tr>
-            <tr><td>${crt ? 'DISCRETE SPACETIME' : 'Discrete spacetime'}</td><td class="check-mark">✓</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="check-mark">✓</td><td class="check-mark">✓</td></tr>
-            <tr><td>${crt ? 'BACKGROUND INDEPENDENT' : 'Background independent'}</td><td class="check-mark">✓</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="check-mark">✓</td><td class="cross-mark">✗</td><td class="check-mark">✓</td><td class="check-mark">✓</td></tr>
-            <tr><td>${crt ? 'EMERGENT SPACETIME' : 'Emergent spacetime'}</td><td class="check-mark">✓</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="check-mark">✓</td><td class="check-mark">✓</td><td class="check-mark">✓</td></tr>
-            <tr><td>${crt ? 'UNIFIES ALL FORCES' : 'Unifies all forces'}</td><td class="check-mark">✓</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="check-mark">✓</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td></tr>
-            <tr><td>${crt ? 'QUANTUM + GRAVITY UNIFIED' : 'Quantum + Gravity unified'}</td><td class="check-mark">✓</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="check-mark">✓</td><td class="check-mark">✓</td><td class="cross-mark">✗</td></tr>
-            <tr><td>${crt ? 'DARK MATTER CANDIDATE INCLUDED' : 'Dark matter candidate included'}</td><td class="check-mark">✓</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="check-mark">✓</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td></tr>
-            <tr><td>${crt ? 'FALSIFIABLE PREDICTION AT ACCESSIBLE ENERGY' : 'Falsifiable prediction at accessible energy'}</td><td class="check-mark">✓</td><td class="check-mark">✓</td><td class="check-mark">✓</td><td class="check-mark">✓</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td></tr>
-            <tr><td>${crt ? 'NUMERICAL VERIFICATION OF PREDICTIONS' : 'Numerical verification of predictions'}</td><td class="check-mark">✓</td><td class="check-mark">✓</td><td class="check-mark">✓</td><td class="check-mark">✓</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td></tr>
-            <tr><td>${crt ? 'FINITE INFORMATION BOUND' : 'Finite information bound'}</td><td class="check-mark">✓</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td></tr>
-            <tr><td>${crt ? 'META-TIME DYNAMICS (ATTRACTOR)' : 'Meta-time dynamics (attractor)'}</td><td class="check-mark">✓</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td></tr>
-            <tr><td>${crt ? 'DETERMINISTIC MEASUREMENT RESOLUTION' : 'Deterministic measurement resolution'}</td><td class="check-mark">✓</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td></tr>
-            <tr><td>${crt ? 'NO NEW PARTICLES REQUIRED' : 'No new particles required'}</td><td class="check-mark">✓</td><td class="check-mark">✓</td><td class="check-mark">✓</td><td class="check-mark">✓</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td></tr>
-            <tr><td>${crt ? 'DEPENDENCY NOTATION FOR AUDITING' : 'Dependency notation for auditing'}</td><td class="check-mark">✓</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td></tr>
-            <tr><td>${crt ? 'COMPLETE SPECTRAL CLASSIFICATION (PST)' : 'Complete spectral classification (PST)'}</td><td class="check-mark">✓</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td></tr>
-            <tr><td>${crt ? 'BRIDGES PHYSICS AND NUMBER THEORY' : 'Bridges physics and number theory'}</td><td class="check-mark">✓</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td></tr>
-            <tr><td>${crt ? 'SOLVES CENTURY-SCALE OPEN PROBLEMS' : 'Solves century-scale open problems'}</td><td class="check-mark">✓</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td><td class="cross-mark">✗</td></tr>
-            <tr style="font-weight:bold;background:rgba(100, 140, 255, 0.15);"><td>${crt ? 'TOTAL' : 'Total'}</td><td>19</td><td>3</td><td>2</td><td>3</td><td>4</td><td>4</td><td>3</td></tr>
-        </tbody>
-    </table>
+    return `
+<h2>${crt ? 'COMPARISON TO OTHER WORK' : 'Comparison to Other Work'}</h2>
+<p>From the primary paper, <a href="#paper"><em>Waves, the Universe and Everything</em></a> (Emergence: 1c15). The paper's comparison is deliberately narrow: it names what was known before, then says what this paper adds. The paper notes that its comparison is based on a limited search of the literature.</p>
+
+<div class="archive-note">
+    This page replaces the older scoreboard comparison. The current paper does not claim zero free parameters, does not claim to solve the Millennium Prize problems, and does not claim a new number predicted before it was measured. Its case is the one rule and the exact numbers listed here and on the <a href="#derivations">Results</a> page.
+</div>
+
+<h2>Known before, and what this paper adds</h2>
+<div class="comparison-scroll">
+<table class="data-table comparison-paper-table">
+    <thead><tr><th>Area</th><th>Known before</th><th>What this paper adds</th></tr></thead>
+    <tbody>
+        ${comparisonRows.map(row => `<tr>
+            <td><strong>${row.area}</strong></td>
+            <td>${row.before}</td>
+            <td>${row.adds}</td>
+        </tr>`).join('')}
+    </tbody>
+</table>
+</div>
+
+<h2>The three contributions the paper puts first</h2>
+<div class="feature-grid">
+    <div class="feature-card">
+        <div class="feature-index">01</div>
+        <h3>One rule for two, three and four</h3>
+        <p>A crossing makes a third wave with odds one half to both parents. Turning waves close into a family of three; plain waves stop at two; waves at rest together settle as four. Three makes matter, four makes a voxel, and both come from the same pair term.</p>
     </div>
-
-    <h3>${crt ? 'TABLE 2: FRAMEWORK REPRODUCTION' : 'Table 2: Framework Reproduction'}</h3>
-    <p>${crt ? 'Does the framework recover established physics? A fundamental theory must reproduce the successful frameworks it aims to replace.' : 'Does the framework recover established physics? A fundamental theory must reproduce the successful frameworks it aims to replace.'}</p>
-    <div class="comparison-scroll">
-    <table class="comparison-table">
-        <thead><tr><th>${crt ? 'FRAMEWORK' : 'Framework'}</th><th>Canvas</th><th>QFT</th><th>QM</th><th>GR</th><th>String</th><th>LQG</th><th>Causal</th></tr></thead>
-        <tbody>
-            <tr><td>${crt ? 'GENERAL RELATIVITY' : 'General Relativity'}</td><td>✓</td><td>✗</td><td>✗</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
-            <tr><td>${crt ? 'QUANTUM MECHANICS' : 'Quantum Mechanics'}</td><td>✓</td><td>✗</td><td>✓</td><td>✗</td><td>✓</td><td>✗</td><td>✗</td></tr>
-            <tr><td>${crt ? 'QUANTUM FIELD THEORY' : 'Quantum Field Theory'}</td><td>✓</td><td>✓</td><td>✗</td><td>✗</td><td>✓</td><td>✗</td><td>✗</td></tr>
-            <tr><td>${crt ? 'STANDARD MODEL' : 'Standard Model'}</td><td>✓</td><td>✓</td><td>✗</td><td>✗</td><td>✓</td><td>✗</td><td>✗</td></tr>
-            <tr><td>${crt ? 'THERMODYNAMICS' : 'Thermodynamics'}</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✗</td></tr>
-            <tr><td>${crt ? 'CLASSICAL MECHANICS' : 'Classical Mechanics'}</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
-            <tr><td>${crt ? 'ELECTROMAGNETISM' : 'Electromagnetism'}</td><td>✓</td><td>✓</td><td>✓</td><td>✗</td><td>✓</td><td>✗</td><td>✗</td></tr>
-            <tr><td>${crt ? 'REGGE CALCULUS' : 'Regge Calculus'}</td><td>✓</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td><td>✓</td><td>✗</td></tr>
-            <tr><td>${crt ? 'SPECTRAL ANALYSIS (PST)' : 'Spectral Analysis (PST)'}</td><td>✓</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td></tr>
-            <tr><td>${crt ? 'NUMBER THEORY (RIEMANN)' : 'Number Theory (Riemann)'}</td><td>✓</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td></tr>
-            <tr style="font-weight:bold;background:rgba(100, 140, 255, 0.15);"><td>${crt ? 'TOTAL' : 'Total'}</td><td>10</td><td>4</td><td>2</td><td>2</td><td>6</td><td>3</td><td>2</td></tr>
-        </tbody>
-    </table>
+    <div class="feature-card">
+        <div class="feature-index">02</div>
+        <h3>One rule for 2/3 and 3/4</h3>
+        <p>Koide's 2/3 for charged leptons and Alikhanov's 3/4 for neutrinos are the same 45° rung, Q_N = (N+1)/2N. The count N is three for turning waves and two for plain waves. The paper gives the reason for the count.</p>
     </div>
-
-    <h3>${crt ? 'SCORING METHODOLOGY (TABLE 3)' : 'Scoring Methodology (Table 3)'}</h3>
-    <table class="data-table">
-        <thead><tr><th>${crt ? 'SCORE' : 'Score'}</th><th>${crt ? 'MEANING' : 'Meaning'}</th></tr></thead>
-        <tbody>
-            <tr><td>4</td><td>${crt ? 'DERIVED FROM AXIOMS: FOLLOWS MATHEMATICALLY FROM THE FRAMEWORK\'S STATED PRIMITIVES WITH NO ADDITIONAL INPUTS.' : 'Derived from axioms: Follows mathematically from the framework\'s stated primitives with no additional inputs.'}</td></tr>
-            <tr><td>3</td><td>${crt ? 'FROM FIRST PRINCIPLES: FOLLOWS FROM GENERAL PRINCIPLES THE FRAMEWORK EXPLAINS, BUT NOT DIRECTLY FROM AXIOMS.' : 'From first principles: Follows from general principles the framework explains, but not directly from axioms.'}</td></tr>
-            <tr><td>2</td><td>${crt ? 'MECHANISM EXPLAINED: FRAMEWORK PROVIDES A QUALITATIVE OR SEMI-QUANTITATIVE MECHANISM.' : 'Mechanism explained: Framework provides a qualitative or semi-quantitative mechanism.'}</td></tr>
-            <tr><td>1</td><td>${crt ? 'CONSISTENT WITH: FRAMEWORK\'S RESULTS AGREE WITH OBSERVATION, BUT THE PHENOMENON IS AN INPUT OR EMERGES FROM STANDARD PHYSICS.' : 'Consistent with: Framework\'s results agree with observation, but the phenomenon is an input or emerges from standard physics.'}</td></tr>
-            <tr><td>0</td><td>${crt ? 'NOT ADDRESSED: FRAMEWORK DOES NOT ADDRESS THIS PHENOMENON.' : 'Not addressed: Framework does not address this phenomenon.'}</td></tr>
-        </tbody>
-    </table>
-
-    <h3>${crt ? 'TABLE 3: EXPLANATORY POWER (WEIGHTED)' : 'Table 3: Explanatory Power (Weighted)'}</h3>
-    <p>${crt ? 'How deeply does each framework derive phenomena? Scoring: 4 = From axioms, 3 = First principles, 2 = Mechanism, 1 = Consistent, 0 = Not addressed.' : 'How deeply does each framework derive phenomena? Scoring: 4 = From axioms, 3 = First principles, 2 = Mechanism, 1 = Consistent, 0 = Not addressed.'}</p>
-    <div class="comparison-scroll">
-    <table class="comparison-table">
-        <thead><tr><th>${crt ? 'PHENOMENON' : 'Phenomenon'}</th><th>Canvas</th><th>QFT</th><th>QM</th><th>GR</th><th>String</th><th>LQG</th><th>Causal</th></tr></thead>
-        <tbody>
-            <tr><td>${crt ? 'DIMENSIONALITY OF SPACE' : 'Dimensionality of space'}</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
-            <tr><td>${crt ? 'GAUGE GROUP U(1)×SU(2)×SU(3)' : 'Gauge group U(1)×SU(2)×SU(3)'}</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'THREE FERMION GENERATIONS' : 'Three fermion generations'}</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'FINE-STRUCTURE CONSTANT' : 'Fine-structure constant'}</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'COSMOLOGICAL CONSTANT' : 'Cosmological constant'}</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'CKM AND PMNS PARAMETERS' : 'CKM and PMNS parameters'}</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'JARLSKOG INVARIANT' : 'Jarlskog invariant'}</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'BARYON ASYMMETRY' : 'Baryon asymmetry'}</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'WAVEFORM ASYMMETRY (π/2)' : 'Waveform asymmetry (π/2)'}</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'UWE WEIGHTS (A,B,C,D)' : 'UWE weights (a,b,c,d)'}</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'HORIZON INFORMATION BOUND' : 'Horizon information bound'}</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'FUNDAMENTAL COUPLING α₀' : 'Fundamental coupling α₀'}</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'FLATNESS OF THE UNIVERSE' : 'Flatness of the universe'}</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'GAUGE THRESHOLD HIERARCHY' : 'Gauge threshold hierarchy'}</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'EINSTEIN FIELD EQUATIONS' : 'Einstein field equations'}</td><td>3</td><td>0</td><td>0</td><td>4</td><td>0</td><td>3</td><td>3</td></tr>
-            <tr><td>${crt ? 'SCHRÖDINGER EQUATION' : 'Schrödinger equation'}</td><td>3</td><td>0</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'SPIN-STATISTICS THEOREM' : 'Spin-statistics theorem'}</td><td>3</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'QUARK CONFINEMENT' : 'Quark confinement'}</td><td>3</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'FEYNMAN PATH INTEGRAL' : 'Feynman path integral'}</td><td>3</td><td>4</td><td>3</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'BORN RULE' : 'Born rule'}</td><td>3</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'INFLATION MECHANISM' : 'Inflation mechanism'}</td><td>2</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'DARK MATTER CANDIDATE' : 'Dark matter candidate'}</td><td>2</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'HIERARCHY PROBLEM' : 'Hierarchy problem'}</td><td>2</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'STRONG CP PROBLEM' : 'Strong CP problem'}</td><td>2</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'MEASUREMENT PROBLEM' : 'Measurement problem'}</td><td>2</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'ARROW OF TIME' : 'Arrow of time'}</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'INITIAL ENTROPY PROBLEM' : 'Initial entropy problem'}</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'NEUTRINO MASSES' : 'Neutrino masses'}</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td>${crt ? 'HYDROGEN SPECTRUM' : 'Hydrogen spectrum'}</td><td>1</td><td>4</td><td>4</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
-            <tr><td>${crt ? 'LAMB SHIFT' : 'Lamb shift'}</td><td>1</td><td>4</td><td>4</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
-            <tr><td>${crt ? 'CASIMIR EFFECT' : 'Casimir effect'}</td><td>1</td><td>4</td><td>4</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
-            <tr><td>${crt ? 'BLACK HOLE THERMODYNAMICS' : 'Black hole thermodynamics'}</td><td>1</td><td>2</td><td>1</td><td>4</td><td>2</td><td>2</td><td>1</td></tr>
-            <tr><td>${crt ? 'CMB POWER SPECTRUM' : 'CMB power spectrum'}</td><td>1</td><td>2</td><td>0</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
-            <tr><td>${crt ? 'BIG BANG NUCLEOSYNTHESIS' : 'Big Bang nucleosynthesis'}</td><td>1</td><td>4</td><td>0</td><td>2</td><td>1</td><td>1</td><td>1</td></tr>
-            <tr><td>${crt ? 'LARGE-SCALE STRUCTURE' : 'Large-scale structure'}</td><td>1</td><td>2</td><td>0</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
-            <tr><td>${crt ? 'GALAXY ROTATION CURVES' : 'Galaxy rotation curves'}</td><td>1</td><td>1</td><td>0</td><td>2</td><td>1</td><td>1</td><td>1</td></tr>
-            <tr><td>${crt ? 'NEUTRINO OSCILLATIONS' : 'Neutrino oscillations'}</td><td>1</td><td>4</td><td>2</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
-            <tr style="font-weight:bold;background:rgba(100, 140, 255, 0.15);"><td>${crt ? 'WEIGHTED TOTAL' : 'Weighted Total'}</td><td>100</td><td>36</td><td>24</td><td>16</td><td>18</td><td>18</td><td>11</td></tr>
-        </tbody>
-    </table>
+    <div class="feature-card">
+        <div class="feature-index">03</div>
+        <h3>One trade for gravity and time</h3>
+        <p>ψ + χ = 2 is exactly Schwarzschild around a mass. The same longest-path rule gives Mercury's shift, moving clocks, the twin effect, and the fall of a ball on crossings of waves. Time is a count of voxels.</p>
     </div>
+</div>
 
-    <h3>${crt ? 'SUMMARY' : 'Summary'}</h3>
-    <div class="comparison-scroll">
-    <table class="comparison-table">
-        <thead><tr><th>${crt ? 'FRAMEWORK' : 'Framework'}</th><th>${crt ? 'STRUCTURAL' : 'Structural'}</th><th>${crt ? 'REPRODUCED' : 'Reproduced'}</th><th>${crt ? 'EXPLANATORY' : 'Explanatory'}</th></tr></thead>
-        <tbody>
-            <tr><td><strong>Canvas Model</strong></td><td><strong>19/19</strong></td><td><strong>10/10</strong></td><td><strong>100/148 (68%)</strong></td></tr>
-            <tr><td>Quantum Field Theory</td><td>3/19</td><td>4/10</td><td>36/148 (24%)</td></tr>
-            <tr><td>Quantum Mechanics</td><td>2/19</td><td>2/10</td><td>24/148 (16%)</td></tr>
-            <tr><td>General Relativity</td><td>3/19</td><td>2/10</td><td>16/148 (11%)</td></tr>
-            <tr><td>String Theory</td><td>4/19</td><td>6/10</td><td>18/148 (12%)</td></tr>
-            <tr><td>Loop Quantum Gravity</td><td>4/19</td><td>3/10</td><td>18/148 (12%)</td></tr>
-            <tr><td>Causal Set Theory</td><td>3/19</td><td>2/10</td><td>11/148 (7%)</td></tr>
-        </tbody>
-    </table>
-    </div>
-    <p>${crt ? 'The Canvas Model leads in all three categories. It has more structural features, reproduces more established frameworks, and derives more phenomena from fewer assumptions than any competing framework.' : 'The Canvas Model leads in all three categories. It has more structural features, reproduces more established frameworks, and derives more phenomena from fewer assumptions than any competing framework.'}</p>
+<h2>What the paper says it does not do</h2>
+<div class="callout">
+    <strong>It is not a finished theory of everything.</strong>
+    <ul>
+        <li>It does not derive the mixing of quarks and leptons.</li>
+        <li>It does not derive the sizes of the families or the strengths of the forces.</li>
+        <li>It does not derive the size of dark energy, the identity of dark matter, or the excess of matter over antimatter.</li>
+        <li>It assumes the square law for quantum odds.</li>
+        <li>It has not yet given a number that was unknown when written down and was then measured.</li>
+    </ul>
+</div>
+<p>What it does offer is a different kind of claim: that one event and one rule can carry a remarkably long way, and that the places where they stop are named. The exact numbers are finished; the fitted numbers are labelled; the falsifiers are explicit.</p>
 
-    <h3>${crt ? 'METHODOLOGY AND UPDATES' : 'Methodology and Updates'}</h3>
-    <p>${crt ? 'This comparison is based on the published literature for each framework as of 2026. Scoring for the Canvas Model is based on the Unified Framework paper (doi:10.5281/zenodo.20392265) and its appendices, which contain complete step-by-step derivations for every result claimed. Gauge coupling unification is scored as absent in the Canvas Model (non-unification with fixed ratios 1 : 2/3 : 2/π is the prediction). Neutrino mass ordering is inverted (m₁ > m₃ > m₂). The internal lattice parameter is β = 0.167 ± 0.005.' : 'This comparison is based on the published literature for each framework as of 2026. Scoring for the Canvas Model is based on the Unified Framework paper and its appendices, which contain complete step-by-step derivations for every result claimed. Gauge coupling unification is scored as absent in the Canvas Model. Neutrino mass ordering is inverted. The internal lattice parameter is β = 0.167 ± 0.005.'}</p>
-    <p>${crt ? 'The comparison is a living document. Corrections, updates, and challenges to specific scores are welcome. Submit them with references to the relevant literature.' : 'The comparison is a living document. Corrections, updates, and challenges to specific scores are welcome. Submit them with references to the relevant literature.'}</p>`;
+<h2>Related work in the wider series</h2>
+<p>The Emergence Series archive contains earlier formulations and companion papers. The current paper revises four points from <em>Emergence I</em>: one lattice becomes many grids; gravity becomes a trade between two amplitudes; the cosmological constant is reformulated as one unfitted constant; and quantum chance is assumed rather than derived from the noise of many waves. The <a href="#series">Series</a> page preserves the archive.</p>
+
+<div class="paper-cta-row">
+    <a class="paper-cta primary" href="${PRIMARY_PAPER.url}" target="_blank" rel="noopener noreferrer">Read the paper on Zenodo &nearr;</a>
+    <a class="paper-cta" href="#predictions">Predictions &amp; tests</a>
+    <a class="paper-cta" href="#problems">Open problems</a>
+</div>
+`;
 }
 
 window.generateComparisonPage = generateComparisonPage;

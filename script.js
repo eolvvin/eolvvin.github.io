@@ -1,10 +1,11 @@
 // script.js
 // Main controller - navigation, rendering, and canvas animation
 
-const unifiedWaveLatex = "\\Phi(v) = a v + b \\Phi_0 + c \\frac{d^2\\Phi}{dv^2} + d \\pi(v)";
-const thresholdEq = "|\\Phi_i \\Phi_j| > T_{ij}";
-const eigenvalueEq = "\\hat{T}_{ij} c^j = \\lambda c_i";
-const steeringEq = "\\frac{dT_{ij}}{d\\tau} = -\\mu \\nabla_{T} \\mathcal{E}[T]";
+// Core equations of the primary paper, Emergence: 1c15 (December 2026)
+const unifiedWaveLatex = "\\frac{\\partial^2\\Phi_i}{\\partial v^2}-\\nabla_u^2\\Phi_i+\\omega_i^2\\Phi_i=J_i+\\sum_{j,k}h_{ijk}\\Phi_j\\Phi_k";
+const thresholdEq = "|\\Phi_i\\Phi_j|>T_{ij}\\;\\Rightarrow\\;\\text{a closed wave forms}";
+const eigenvalueEq = "\\hat{T}_{ij}c_j=\\lambda c_i";
+const steeringEq = "\\frac{dx}{d\\tau}=-\\kappa\\,\\nabla E";
 
 function renderLatexInElement(el, latex, display = true) {
     if (window.katex) {
@@ -17,6 +18,7 @@ function renderLatexInElement(el, latex, display = true) {
 
 const pageGenerators = {
     home: generateHome,
+    paper: generatePaperPage,
     millennium: generateMillenniumPage,
     derivations: generateDerivationsPage,
 	problems: generatePhysicsPage,

@@ -1,141 +1,138 @@
 // data-home.js
-// Home page content
-
-const frameworksList = [
-    { name: "General Relativity", crtName: "GENERAL RELATIVITY" },
-    { name: "Quantum Mechanics", crtName: "QUANTUM MECHANICS" },
-    { name: "String Theory", crtName: "STRING THEORY" },
-    { name: "QFT", crtName: "QFT" },
-    { name: "LQG", crtName: "LQG" },
-    { name: "Causal Sets", crtName: "CAUSAL SETS" }
-];
-
-const millenniumShort = [
-    { name: "Riemann", crtName: "RIEMANN" },
-    { name: "Yang-Mills", crtName: "YANG-MILLS" },
-    { name: "Birch SD", crtName: "BIRCH SD" },
-    { name: "Navier-Stokes", crtName: "NAVIER-STOKES" },
-    { name: "P vs NP", crtName: "P VS NP" },
-    { name: "Hodge", crtName: "HODGE" },
-    { name: "Poincaré", crtName: "POINCARÉ" }
-];
-
-const centuryProblems = [
-    "The Measurement", "The Cosmological Constant", "The Origin of the Born Rule",
-    "The Low-Entropy Initial Condition", "The Fine-Structure Constant",
-    "Number of Spacetime Dimensions", "Extra Dimensions", "Initial Singularity",
-    "Arrow of Time", "Gibbs Paradox", "Loschmidt Paradox", "Ultraviolet Catastrophe",
-    "Vacuum Catastrophe", "Infinity", "Set Theory Paradox", "Continuum Hypothesis",
-    "Axiom of Choice", "Quantum-to-Classical Transition", "Two-Slit", "Which-Way",
-    "Probability", "Counterfactual", "Reality", "Ontology", "Epistemology",
-    "Schizophrenic Photon", "Why Anything Exists", "Unification", "Everything"
-];
-
-function isCrtMode() {
-    return document.body.classList.contains('crt-mode');
-}
+// Home page: showcase of the current primary paper (Emergence: 1c15)
 
 function generateHome() {
-    const crt = isCrtMode();
+    const crt = document.body.classList.contains('crt-mode');
+    const p = PRIMARY_PAPER;
 
-    if (crt) {
-        // DISCREET (CRT) HOME PAGE
-        return `<div style="padding:3rem 0 2rem;">
-        <div style="font-family:'Share Tech Mono',monospace;font-size:0.7rem;color:#00cc33;letter-spacing:0.1em;text-align:center;margin-bottom:1rem;font-weight:400;">
-            SYSTEM BOOT v4.2.0 :: INITIALIZING UNIFIED FIELD ENGINE...
-        </div>
-        <h1>EMERGENCE<br>CANVAS MODEL</h1>
-        <div class="hero-sub">&gt;&gt; ASSORTED PHYSICS AND MATH IDEAS &lt;&lt;</div>
-        <div style="font-family:'Share Tech Mono',monospace;font-size:0.75rem;color:#003310;text-align:center;letter-spacing:0.1em;margin:1rem 0;overflow:hidden;white-space:nowrap;">
-            ══════════════════════════════════════════════════════════════════════════════
-        </div>
-        
-        <div style="max-width:800px;margin:1.5rem auto 2.5rem;padding:1.2rem 1.5rem;background:#030803;border:1px solid #00cc33;text-align:center;">
-            <div style="font-family:'VT323',monospace;font-size:1.2rem;color:#ffaa00;text-shadow:0 0 8px rgba(255,170,0,0.7);margin-bottom:0.5rem;">NEW TO THE FRAMEWORK?</div>
-            <div style="font-family:'Share Tech Mono',monospace;font-size:0.82rem;color:#00cc33;line-height:1.8;">
-                &gt; <a href="https://doi.org/10.5281/zenodo.21025040" target="_blank" rel="noopener noreferrer" style="color:#00ff41;text-decoration:none;border-bottom:1px solid rgba(0,255,65,0.3);">① GENESIS</a> — Scientific paper (origin of theory)<br>
-                &gt; <a href="https://doi.org/10.5281/zenodo.21061365" target="_blank" rel="noopener noreferrer" style="color:#00ff41;text-decoration:none;border-bottom:1px solid rgba(0,255,65,0.3);">② HEP</a> — Scientific paper (particle physics focus)<br>
-                &gt; <a href="https://doi.org/10.5281/zenodo.20392265" target="_blank" rel="noopener noreferrer" style="color:#00ff41;text-decoration:none;border-bottom:1px solid rgba(0,255,65,0.3);">③ COSMO</a> — Scientific paper (cosmology focus)<br>
-                &gt; <a href="https://doi.org/10.5281/zenodo.20795774" target="_blank" rel="noopener noreferrer" style="color:#00ff41;text-decoration:none;border-bottom:1px solid rgba(0,255,65,0.3);">④ TECHNICAL MANUAL</a> — Complete reference (The Machine and the State)
-            </div>
-            <div style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:#003310;margin-top:0.75rem;">[ CLICK ANY TO OPEN THE PAPER ON ZENODO ]</div>
-        </div>
-
-        <h2 class="centered">[ FRAMEWORKS UNIFIED ]</h2>
-        <div class="flex-grid">
-            ${frameworksList.map(f => `
-                <div class="unif-card">
-                    <strong>${f.crtName}</strong>
-                    <div class="check-green">[OK] UNIFIED</div>
-                </div>
-            `).join('')}
-        </div>
-
-        <h2 class="centered">[ MILLENNIUM PRIZE PROBLEMS ]</h2>
-        <div class="flex-grid">
-            ${millenniumShort.map(p => `
-                <div class="prize-card">
-                    <strong>${p.crtName}</strong>
-                    <div class="check-green">[SOLVED]</div>
-                </div>
-            `).join('')}
-        </div>
-
-        <h2 class="centered">[ CENTURY-OLD PROBLEMS :: STATUS = RESOLVED ]</h2>
-        <div class="problems-grid">
-            ${centuryProblems.map(prob => `
-                <div class="problem-mini-card"><span>${prob.toUpperCase()}</span><span class="ok">[✓]</span></div>
-            `).join('')}
-        </div>
-
-        <div class="stat-row">
-            <a href="#problems" class="stat-card-link"><div class="stat-card"><span class="stat-number">100+</span><div>PHYSICS PROBLEMS RESOLVED</div></div></a>
-            <a href="#derivations" class="stat-card-link"><div class="stat-card"><span class="stat-number">100+</span><div>PHENOMENA DERIVED</div></div></a>
-            <a href="#series" class="stat-card-link"><div class="stat-card"><span class="stat-number">100+</span><div>PAPERS WRITTEN</div></div></a>
-            <a href="#tables" class="stat-card-link"><div class="stat-card"><span class="stat-number">100+</span><div>MATH CONCEPTS CATEGORIZED</div></div></a>
-            <a href="#tables" class="stat-card-link"><div class="stat-card"><span class="stat-number">100+</span><div>NEW MATH DISCOVERED</div></div></a>
-            <a href="#paradoxes" class="stat-card-link"><div class="stat-card"><span class="stat-number">100+</span><div>PARADOXES DISSOLVED</div></div></a>
-            <a href="#predictions" class="stat-card-link"><div class="stat-card"><span class="stat-number">100+</span><div>PREDICTIONS MADE</div></div></a>
-        </div>
-
-        <div style="font-family:'Share Tech Mono',monospace;font-size:0.75rem;color:#003310;text-align:center;letter-spacing:0.1em;margin:1rem 0;overflow:hidden;white-space:nowrap;">
-            ──────────────────────────────────────────────────────────────────────────────
-        </div>
-        <div class="quote">FROM WAVE TO WORLD — A PRE-GEOMETRIC CANVAS,<br>EIGHT PRIMITIVES, ONE UNIFIED THEORY.</div>
-        </div>`;
-    }
-
-    // CONTINUUM (ORIGINAL) HOME PAGE
-    return `<div class="hero"><h1>Emergence<br>Canvas Model</h1><div class="hero-sub">Assorted Physics and Math Ideas</div>
-    
-    <div style="max-width:800px;margin:1.5rem auto 2.5rem;padding:1.5rem 2rem;background:rgba(8,8,22,0.65);border-radius:18px;border:1px solid rgba(136,204,255,0.4);text-align:center;backdrop-filter:blur(8px);">
-        <div style="font-family:'Manrope',sans-serif;font-size:1.3rem;font-weight:700;color:var(--accent-cyan);margin-bottom:0.6rem;">New to the framework?</div>
-        <div style="font-size:0.95rem;color:var(--text-dim);line-height:2;">
-            <a href="https://doi.org/10.5281/zenodo.21025040" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);text-decoration:none;border-bottom:1px dotted rgba(136,204,255,0.4);">① Genesis</a> — Scientific paper (origin of theory)<br>
-            <a href="https://doi.org/10.5281/zenodo.21061365" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);text-decoration:none;border-bottom:1px dotted rgba(136,204,255,0.4);">② HEP</a> — Scientific paper (particle physics focus)<br>
-            <a href="https://doi.org/10.5281/zenodo.20392265" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);text-decoration:none;border-bottom:1px dotted rgba(136,204,255,0.4);">③ COSMO</a> — Scientific paper (cosmology focus)<br>
-            <a href="https://doi.org/10.5281/zenodo.20795774" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);text-decoration:none;border-bottom:1px dotted rgba(136,204,255,0.4);">④ Technical Manual</a> — Complete reference (The Machine and the State)
-        </div>
-        <div style="font-size:0.8rem;color:var(--text-dim);margin-top:0.75rem;opacity:0.7;">Click any to open the paper on Zenodo</div>
+    return `
+<div class="paper-hero">
+    <div class="paper-kicker">${crt ? 'PRIMARY PAPER :: EMERGENCE 1C15' : 'Primary paper · Emergence: 1c15'}</div>
+    <h1>Waves, the Universe<br>and Everything</h1>
+    <div class="paper-subtitle">${p.subtitle}</div>
+    <div class="paper-meta">${p.author} &middot; ${p.date} &middot; <a href="${p.url}" target="_blank" rel="noopener noreferrer">doi.org/${p.doi}</a></div>
+    <div class="paper-cta-row">
+        <a class="paper-cta primary" href="${p.url}" target="_blank" rel="noopener noreferrer">Read the paper on Zenodo &nearr;</a>
+        <a class="paper-cta" href="#paper">Explore the paper</a>
+        <a class="paper-cta" href="#predictions">Testable predictions</a>
     </div>
-    
-    <div class="flex-grid">${frameworksList.map(f => `<div class="unif-card"><strong>${f.name}</strong><div class="check-green"> ✓ Unified</div></div>`).join('')}</div>
-    <h2 style="font-size:1.9rem; text-align:center; border:none;">🏆 Millennium Prize Problems Proven in CTM</h2>
-    <div class="flex-grid">${millenniumShort.map(p => `<div class="prize-card"><strong>${p.name}</strong><div class="check-green"> ✓ Proven</div></div>`).join('')}</div>
-    <h2 style="font-size:1.9rem; text-align:center; border:none;">Century-Old Problems Solved</h2>
-    <div style="display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; padding: 1rem; background: rgba(0,0,0,0.25); border-radius: 48px; margin: 1rem 0;">
-        ${centuryProblems.map(prob => `<div class="problem-mini-card"><span>${prob}</span> <span class="check-green" style="margin-top:0;">✓</span></div>`).join('')}
+</div>
+
+<div class="paper-abstract">
+    <div class="section-label">The one event</div>
+    <p>Space, time, matter and definite outcomes emerge from a single event: two waves cross on a pre-geometric canvas and pass a threshold. One rule then closes turning (complex) families at exactly <strong>three</strong>, plain (real) families at <strong>two</strong>, and waves at rest together at <strong>four</strong> &mdash; just enough to fix one place in space and time.</p>
+</div>
+
+<h2>The numbers that carry the case</h2>
+<div class="result-grid">
+    <div class="result-card">
+        <div class="result-value">1776.969 MeV</div>
+        <div class="result-label">Tau mass from e and &mu;</div>
+        <div class="result-foot">Measured 1776.93 &plusmn; 0.09 MeV. The formula is Koide's; the paper offers the reason for it.</div>
     </div>
-    <div class="stat-row">
-        <a href="#problems" class="stat-card-link"><div class="stat-card"><div class="stat-number">100+</div><div>Physics Problems Resolved</div></div></a>
-        <a href="#derivations" class="stat-card-link"><div class="stat-card"><div class="stat-number">100+</div><div>Phenomena Derived</div></div></a>
-        <a href="#series" class="stat-card-link"><div class="stat-card"><div class="stat-number">100+</div><div>Papers Written</div></div></a>
-        <a href="#tables" class="stat-card-link"><div class="stat-card"><div class="stat-number">100+</div><div>Math Concepts Categorized</div></div></a>
-        <a href="#tables" class="stat-card-link"><div class="stat-card"><div class="stat-number">100+</div><div>New Math Discovered</div></div></a>
-        <a href="#paradoxes" class="stat-card-link"><div class="stat-card"><div class="stat-number">100+</div><div>Paradoxes Dissolved</div></div></a>
-        <a href="#predictions" class="stat-card-link"><div class="stat-card"><div class="stat-number">100+</div><div>Predictions Made</div></div></a>
+    <div class="result-card">
+        <div class="result-value">0.171572875&hellip;</div>
+        <div class="result-label">Neutrino mass ratio m<sub>2</sub>/m<sub>3</sub></div>
+        <div class="result-foot">Measured 0.1716 &plusmn; 0.0013. From plain waves that close at two.</div>
     </div>
-    <div class="quote">"From wave to world — a pre‑geometric canvas, eight primitives, one unified theory."</div></div>`;
+    <div class="result-card">
+        <div class="result-value">0.029437252&hellip;</div>
+        <div class="result-label">Neutrino splitting ratio</div>
+        <div class="result-foot">Measured 0.0295 &plusmn; 0.0004. The sharpest test: JUNO is measuring it now.</div>
+    </div>
+    <div class="result-card">
+        <div class="result-value">125.1 &plusmn; 0.8 GeV</div>
+        <div class="result-label">Higgs mass</div>
+        <div class="result-foot">From the three force strengths and the top mass, with a first crossing fair to both hands. Measured 125.2 GeV.</div>
+    </div>
+    <div class="result-card">
+        <div class="result-value">42.98&Prime;</div>
+        <div class="result-label">Mercury&rsquo;s shift per century</div>
+        <div class="result-foot">From the exact trade &psi; + &chi; = 2 and the path with the most voxels. Measured 42.98&Prime;.</div>
+    </div>
+    <div class="result-card">
+        <div class="result-value">0.998 &plusmn; 0.007</div>
+        <div class="result-label">Moving clock at 0.6c</div>
+        <div class="result-foot">Count on crossing wave sets, divided by relativity. Time is a count of voxels.</div>
+    </div>
+</div>
+<p class="mini-note">The tau, neutrino and Higgs relations were known before, through Koide, Alikhanov, and Hall and Harigaya. Here they stand in one picture: one crossing rule, one angle ladder, one table of matter.</p>
+
+<h2>Why this paper is different</h2>
+<div class="feature-grid">
+    <div class="feature-card">
+        <div class="feature-index">01</div>
+        <h3>Three is not a choice</h3>
+        <p>A closed family of turning waves has exactly three members, in any dimension. Any two distinct waves lead to the three at right angles, with nothing fine-tuned. Plain waves cannot take the made wave, so their family stops at two.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-index">02</div>
+        <h3>2/3 and 3/4 from one rule</h3>
+        <p>Koide's 2/3 and Alikhanov's 3/4 are the same 45&deg; rung of an angle ladder: <span class="math-inline">Q<sub>N</sub> = (N+1)/2N</span>, with N = 3 for turning waves and N = 2 for plain ones.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-index">03</div>
+        <h3>Three make matter, four make a voxel</h3>
+        <p>The same crossing rule that closes a family at three settles waves at rest together as four, along the corners of a tetrahedron. Four fronts are what one place in space and time needs.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-index">04</div>
+        <h3>Gravity as a trade</h3>
+        <p>Around a mass the space wave gains exactly what the time wave gives up: &psi; + &chi; = 2. That is the exact Schwarzschild solution, and it gives Mercury, starlight bending and radar delay as measured.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-index">05</div>
+        <h3>Time is a count</h3>
+        <p>A thing left alone takes, stretch by stretch, the path with the most voxels. Moving clocks, a thrown ball, the twin effect and the orbit of Mercury all follow from that one sentence.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-index">06</div>
+        <h3>One table for all 17 particles</h3>
+        <p>A row is a family, a column is a generation. Light rides on one of four waves, the half-twist is spin, closing is mass, and the quark thirds are the cosine between two directions of a tetrahedron.</p>
+    </div>
+</div>
+
+<div class="theorem-card">
+    <div class="theorem-label">Quote from the conclusion</div>
+    <p>&ldquo;If it survives, the number of generations would no longer be a free choice of nature: three is the number at which crossing waves close.&rdquo;</p>
+</div>
+
+<h2>The table of matter</h2>
+<div class="paper-table-wrap">
+<table class="data-table">
+    <thead><tr><th>Family</th><th>1st generation</th><th>2nd generation</th><th>3rd generation</th><th>Predicted right hand</th></tr></thead>
+    <tbody>
+        <tr><td>Neutrinos <span class="mini-note">(plain, Majorana)</span></td><td>&nu;<sub>1</sub> &asymp; 0</td><td>&nu;<sub>2</sub> &asymp; 8.60 meV</td><td>&nu;<sub>3</sub> &asymp; 50.1 meV</td><td>&nu;<sub>R</sub> (three)</td></tr>
+        <tr><td>Charged leptons</td><td>e</td><td>&mu;</td><td>&tau;</td><td>&mdash; no fourth</td></tr>
+        <tr><td>Down-type quarks</td><td>d</td><td>s</td><td>b</td><td>&mdash; no fourth</td></tr>
+        <tr><td>Up-type quarks</td><td>u</td><td>c</td><td>t</td><td>&mdash; no fourth</td></tr>
+    </tbody>
+</table>
+</div>
+<p>Below the line stand the open waves: photon, gluon, W, Z and the Higgs filling wave. The paper also predicts a right-handed W, a second Higgs wave, and right-handed neutrinos. The lightest neutrino has almost no mass, and the three neutrino masses sum to about 0.0587 eV in normal order.</p>
+
+<h2>What can refute it</h2>
+<div class="callout">
+    <strong>The paper names its own falsifiers.</strong> An inverted neutrino mass order; a mass sum clearly above 0.062 eV; a dark energy that is proved to change; a fourth charged lepton of the same kind; a proof that neutrinos differ from their antiparticles; a double beta decay rate needing more than 4 meV. The sharpest test is the splitting ratio 0.02944.
+</div>
+
+<h2>What the paper does not hide</h2>
+<p>The mixing of quarks and leptons is not explained. The sizes of the families are put in, as are the force strengths and the top mass used for the Higgs relation. Three numbers are fitted to four lower quark levels. The phase of the charged-lepton family is 38.20&deg;, or held by a best volume of 0.0557 that is itself put in. The square law for quantum odds is assumed. The paper lists all of this, and says it has not yet given a number that was unknown when written and then measured.</p>
+<p>That honesty is part of the argument: the exact numbers are finished and waiting; the fitted numbers are labelled; the open problems are named.</p>
+
+<h2>Go deeper</h2>
+<div class="paper-cta-row">
+    <a class="paper-cta" href="#paper">The full paper showcase</a>
+    <a class="paper-cta" href="#derivations">Theorems &amp; results</a>
+    <a class="paper-cta" href="#predictions">Predictions &amp; tests</a>
+    <a class="paper-cta" href="#framework">Foundations</a>
+    <a class="paper-cta" href="#series">Emergence series archive</a>
+</div>
+
+<div class="archive-note">
+    <strong>Primary paper:</strong> <a href="${p.url}" target="_blank" rel="noopener noreferrer">${p.title}</a> &middot; ${p.author} &middot; ${p.date} &middot; ${p.series} &middot; doi:${p.doi}. The wider Emergence series contains earlier formulations and companion papers; the site below is written for this paper.
+</div>
+`;
 }
 
 window.generateHome = generateHome;

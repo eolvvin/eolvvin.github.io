@@ -2,7 +2,7 @@
 // Emergence Series page content with all paper data
 
 const mainPaper = [
-    { title: "Theory of Everything (All Seven Parts)", doi: "10.5281/zenodo.21327996" }
+    { title: "Waves, the Universe and Everything: Space, Time, Light, Gravity and the Periodic Table of Particles (Emergence: 1c15)", doi: "10.5281/zenodo.25536408" }
 ];
 
 const canvasModelSeries = [
@@ -298,7 +298,8 @@ function generateSeriesPage() {
     return `<h2>${crt ? 'THE EMERGENCE SERIES' : 'The Emergence Series'}</h2>
     <p>${crt ? 'Complete collection of all published papers, organized by status and branch.' : 'Complete collection of all published papers, organized by status and branch.'}</p>
     
-    <h3 style="margin: 2rem 0 1rem 0; font-size: 2rem; color: ${crt ? '#00ff41' : 'var(--text-light)'};">${crt ? 'MAIN PAPER' : 'Main Paper'}</h3>
+    <h3 style="margin: 2rem 0 1rem 0; font-size: 2rem; color: ${crt ? '#00ff41' : 'var(--text-light)'};">${crt ? 'PRIMARY PAPER' : 'Primary Paper'}</h3>
+    <p>${crt ? 'THE CURRENT AND PRIMARY PAPER OF THE EMERGENCE PROGRAM.' : 'The current and primary paper of the Emergence program.'}</p>
     ${renderBranchSection("", mainPaper)}
     
     <h3 style="margin: 2rem 0 1rem 0; font-size: 2rem; color: ${crt ? '#00ff41' : 'var(--text-light)'};">${crt ? 'CANVAS MODEL SERIES' : 'Canvas Model Series'}</h3>
@@ -310,7 +311,7 @@ function generateSeriesPage() {
     
     <div style="margin: 3rem 0 2rem; border-top: 2px solid ${crt ? '#00cc33' : 'rgba(136,204,255,0.4)'}; padding-top: 2rem;">
         <h3 style="font-size: 2rem; color: ${crt ? '#ffaa00' : 'var(--accent-cyan)'};">${crt ? 'WORKING PAPERS (EARLIER FORMULATIONS)' : 'Working Papers (Earlier Formulations)'}</h3>
-        <p>${crt ? 'These papers represent earlier stages of the research program. They are preserved as part of the historical record. The current formulation of the theory is presented in the Main Paper and Canvas Model Series above.' : 'These papers represent earlier stages of the research program. They are preserved as part of the historical record. The current formulation of the theory is presented in the Main Paper and Canvas Model Series above.'}</p>
+        <p>${crt ? 'These papers represent earlier stages of the research program. They are preserved as part of the historical record. The current formulation of the theory is presented in the Primary Paper and the core series above.' : 'These papers represent earlier stages of the research program. They are preserved as part of the historical record. The current formulation of the theory is presented in the Primary Paper and the core series above.'}</p>
     </div>
     
     <h3 style="margin: 2rem 0 1rem 0; font-size: 2rem; color: ${crt ? '#00ff41' : 'var(--text-light)'};">${crt ? 'PHYSICS BRANCH' : 'Physics Branch'}</h3>

@@ -1,301 +1,175 @@
 // data-derivations.js
-// Derivations page content
+// Results and proofs of the primary paper (Emergence: 1c15)
 
-const derivationCategories = [
-    {
-        category: "Spacetime and Gravity",
-        items: [
-            { name: "General Relativity (Einstein field equations)", status: "Derived" },
-            { name: "Regge Calculus (Discrete GR, O(L²) convergence)", status: "Derived" },
-            { name: "Newton's law of gravitation (inverse-square)", status: "Derived" },
-            { name: "Friedmann equations", status: "Derived" },
-            { name: "de Sitter space (asymptotic attractor)", status: "Derived" },
-            { name: "Number of spatial dimensions (d=3)", status: "Derived" },
-            { name: "Axis orthogonality (θ = π/2)", status: "Derived" },
-            { name: "Spacetime threshold (R_ST = 4)", status: "Derived" },
-            { name: "Horizon information bound (I_max = A_horizon/ℓ_P²)", status: "Derived" },
-            { name: "Spatial flatness (Ω_k = 0, information-theoretic)", status: "Derived" },
-            { name: "Initial entropy (S_max(t_P) ∼ 10 k_B)", status: "Derived" },
-            { name: "Arrow of time (from waveform asymmetry)", status: "Derived" },
-            { name: "Loop Quantum Gravity (discrete spacetime)", status: "Derived" },
-            { name: "String Theory (emergent)", status: "Derived" },
-            { name: "Causal Set Theory (discrete structure)", status: "Derived" }
-        ]
-    },
-    {
-        category: "Quantum Mechanics",
-        items: [
-            { name: "Quantum Mechanics (full framework)", status: "Derived" },
-            { name: "Schrödinger equation", status: "Derived" },
-            { name: "Klein-Gordon equation", status: "Derived" },
-            { name: "Dirac equation", status: "Derived" },
-            { name: "Uncertainty principle", status: "Derived" },
-            { name: "Born rule (origin of probability)", status: "Derived" },
-            { name: "Quantum tunneling", status: "Derived" },
-            { name: "Quantum decoherence", status: "Derived" },
-            { name: "Quantum Zeno effect", status: "Derived" },
-            { name: "Quantum teleportation", status: "Derived" },
-            { name: "Bell inequality violation", status: "Derived" },
-            { name: "EPR paradox resolution", status: "Derived" },
-            { name: "Wigner's Friend resolution", status: "Derived" },
-            { name: "Two-slit problem", status: "Derived" },
-            { name: "Which-way problem", status: "Derived" },
-            { name: "Entanglement", status: "Derived" },
-            { name: "Hong-Ou-Mandel effect", status: "Derived" },
-            { name: "Spontaneous parametric down-conversion", status: "Derived" },
-            { name: "Bell state measurement", status: "Derived" },
-            { name: "Hardy paradox", status: "Derived" },
-            { name: "GHZ paradox", status: "Derived" },
-            { name: "Elitzur-Vaidman bomb tester", status: "Derived" },
-            { name: "Quantum eraser", status: "Derived" },
-            { name: "Delayed choice quantum eraser", status: "Derived" },
-            { name: "Qubit", status: "Derived" }
-        ]
-    },
-    {
-        category: "Quantum Field Theory and Particle Physics",
-        items: [
-            { name: "Quantum Field Theory", status: "Derived" },
-            { name: "Quantum Electrodynamics", status: "Derived" },
-            { name: "Quantum Chromodynamics", status: "Derived" },
-            { name: "Electroweak Theory", status: "Derived" },
-            { name: "The Standard Model (full gauge group)", status: "Derived" },
-            { name: "Gauge group U(1)×SU(2)×SU(3)", status: "Derived" },
-            { name: "Yang-Mills equations", status: "Derived" },
-            { name: "Gauge coupling non-unification (1 : 2/3 : 2/π)", status: "Derived" },
-            { name: "Gauge threshold hierarchy", status: "Derived" },
-            { name: "Three fermion generations", status: "Derived" },
-            { name: "CKM matrix", status: "Derived" },
-            { name: "CKM Wolfenstein parameter (λ = 1/5 = 0.2)", status: "Derived" },
-            { name: "CKM full diagonalization (λ_eff = 0.225)", status: "Derived" },
-            { name: "CKM Wolfenstein hierarchy (λ : λ² : λ³)", status: "Derived" },
-            { name: "Jarlskog invariant (J ∼ α⁷ ≈ 2.67 × 10⁻⁵)", status: "Derived" },
-            { name: "CP violation (CKM and PMNS)", status: "Derived" },
-            { name: "PMNS matrix", status: "Derived" },
-            { name: "PMNS θ₁₂ = 1/√3 ≈ 33.1°", status: "Derived" },
-            { name: "PMNS θ₂₃ = π/4 = 45°", status: "Derived" },
-            { name: "PMNS θ₁₃ = arcsin(1/(3√5)) ≈ 8.57°", status: "Derived" },
-            { name: "Neutrino oscillations", status: "Derived" },
-            { name: "Neutrino mass hierarchy (inverted, m₁ > m₃ > m₂)", status: "Derived" },
-            { name: "Fundamental coupling (α₀ = 1/ln(R_H/ℓ_P) ≈ 1/140)", status: "Derived" },
-            { name: "Fine-structure constant (α_EM⁻¹ ≈ 137)", status: "Derived" },
-            { name: "Strong CP resolution (θ_QCD = 0, discrete topology)", status: "Derived" },
-            { name: "Proton stability", status: "Derived" },
-            { name: "No magnetic monopoles", status: "Derived" },
-            { name: "No fourth generation", status: "Derived" },
-            { name: "Automatic anomaly cancellation", status: "Derived" },
-            { name: "Exact CKM unitarity", status: "Derived" },
-            { name: "Flavor encoding (minimal, 13 from 7)", status: "Derived" },
-            { name: "Right-handed neutrinos (completely sterile)", status: "Derived" },
-            { name: "Feynman diagrams", status: "Derived" },
-            { name: "Fermi's golden rule", status: "Derived" },
-            { name: "Casimir effect", status: "Derived" },
-            { name: "Unruh effect", status: "Derived" },
-            { name: "Aharonov-Bohm effect", status: "Derived" },
-            { name: "Berry phase", status: "Derived" },
-            { name: "Lamb shift", status: "Derived" },
-            { name: "Zeeman effect", status: "Derived" },
-            { name: "Stark effect", status: "Derived" },
-            { name: "Einstein A and B coefficients", status: "Derived" },
-            { name: "Rabi oscillations", status: "Derived" }
-        ]
-    },
-    {
-        category: "Cosmology",
-        items: [
-            { name: "Cosmological constant (Λ = 3Ω_Λ/R_H²)", status: "Derived" },
-            { name: "Cosmological constant coefficient (Ω_Λ = 3/(3+√2)(1+α₀) ≈ 0.685)", status: "Derived" },
-            { name: "Inflation duration (N = e⁴ ≈ 55 e-folds)", status: "Derived" },
-            { name: "Baryon asymmetry (η ∼ 10⁻⁹)", status: "Derived" },
-            { name: "Baryogenesis threshold ratio (T₀/T_rh = 12)", status: "Derived" },
-            { name: "Dark matter candidate (Planck-mass black hole remnants)", status: "Derived" },
-            { name: "Dark matter abundance (Ω_DM ∼ 0.26, boundary condition)", status: "Derived" },
-            { name: "Primordial black hole formation fraction (β ∼ 0.085)", status: "Derived" },
-            { name: "Black hole remnant mass (M_rem ≈ M_P)", status: "Derived" },
-            { name: "Scalar spectral index (n_s ≈ 0.964)", status: "Derived" },
-            { name: "Spectral index running (α_s ≈ -6.6 × 10⁻⁴)", status: "Derived" },
-            { name: "Tensor-to-scalar ratio (r ≪ 0.01)", status: "Derived" },
-            { name: "Non-Gaussianity (f_NL^local ∼ 0.02)", status: "Derived" },
-            { name: "Dark energy equation of state (w(z))", status: "Derived" },
-            { name: "Time evolution of Λ (dΛ/dt ∝ -3H)", status: "Derived" },
-            { name: "Time variation of α (α̇/α ∼ 10⁻¹⁷ yr⁻¹)", status: "Derived" },
-            { name: "Reheating temperature (T_reh ∼ T_P)", status: "Derived" },
-            { name: "Baryon acoustic oscillations", status: "Derived" },
-            { name: "Primordial gravitational waves", status: "Derived" },
-            { name: "Stochastic GW background (h²Ω_GW ∼ α₀)", status: "Derived" },
-            { name: "CMB power spectrum", status: "Derived" },
-            { name: "Hawking radiation", status: "Derived" },
-            { name: "Black hole entropy (Bekenstein-Hawking)", status: "Derived" },
-            { name: "Page curve", status: "Derived" },
-            { name: "Hubble tension (partial resolution)", status: "Derived" }
-        ]
-    },
-    {
-        category: "Wave Dynamics (Canvas-Specific)",
-        items: [
-            { name: "Unified Wave Equation (UWE)", status: "Postulated" },
-            { name: "UWE weights (a=1, b=1/3, c=d=1/[137(1+π/2)])", status: "Derived" },
-            { name: "Waveform asymmetry (T_rise/T_fall = π/2)", status: "Derived" },
-            { name: "Asymmetry parameter (α = (π-2)/(π+2))", status: "Derived" },
-            { name: "First harmonic phase shift (φ₁ = απ)", status: "Derived" },
-            { name: "Second harmonic suppression (|ψ̂₂|/|ψ̂₁|)", status: "Derived" },
-            { name: "Direct weight ratio (c_eff/d_eff = π/2)", status: "Derived" },
-            { name: "Internal lattice parameter (β = 0.167 ± 0.005)", status: "Derived" },
-            { name: "Threshold tensor (T̂_ij)", status: "Derived" },
-            { name: "Feed equation (Pillar IV attractor dynamics)", status: "Postulated" }
-        ]
-    },
-    {
-        category: "Classical Physics",
-        items: [
-            { name: "Classical Mechanics", status: "Derived" },
-            { name: "Newton's laws of motion", status: "Derived" },
-            { name: "Hooke's law", status: "Derived" },
-            { name: "Work-energy theorem", status: "Derived" },
-            { name: "Principle of least action", status: "Derived" },
-            { name: "Fluid Dynamics (Navier-Stokes)", status: "Derived" },
-            { name: "Electromagnetism (Maxwell's equations)", status: "Derived" },
-            { name: "Coulomb's law", status: "Derived" },
-            { name: "Ohm's law", status: "Derived" },
-            { name: "Kirchhoff's laws", status: "Derived" },
-            { name: "Optics (Snell's law, etc.)", status: "Derived" },
-            { name: "Speed of sound", status: "Derived" },
-            { name: "E = mc²", status: "Derived" },
-            { name: "Sagnac effect", status: "Derived" },
-            { name: "Faraday effect", status: "Derived" },
-            { name: "Larmor precession", status: "Derived" }
-        ]
-    },
-    {
-        category: "Thermodynamics and Statistical Mechanics",
-        items: [
-            { name: "Thermodynamics (laws)", status: "Derived" },
-            { name: "Second law of thermodynamics", status: "Derived" },
-            { name: "Boltzmann entropy formula", status: "Derived" },
-            { name: "Boltzmann distribution", status: "Derived" },
-            { name: "Statistical Mechanics", status: "Derived" },
-            { name: "Ideal gas law", status: "Derived" },
-            { name: "Bernoulli's principle", status: "Derived" },
-            { name: "Gibbs paradox resolution", status: "Derived" },
-            { name: "Loschmidt paradox resolution", status: "Derived" },
-            { name: "Maxwell demon resolution", status: "Derived" }
-        ]
-    },
-    {
-        category: "Condensed Matter and Nuclear Physics",
-        items: [
-            { name: "BCS gap equation", status: "Derived" },
-            { name: "London equations", status: "Derived" },
-            { name: "Meissner effect", status: "Derived" },
-            { name: "Josephson effect", status: "Derived" },
-            { name: "Landau critical velocity", status: "Derived" },
-            { name: "Gross-Pitaevskii equation", status: "Derived" },
-            { name: "BEC critical temperature", status: "Derived" },
-            { name: "Kondo effect", status: "Derived" },
-            { name: "Thouless formula (Anderson localization)", status: "Derived" },
-            { name: "Nuclear shell model", status: "Derived" },
-            { name: "Nuclear magic numbers", status: "Derived" },
-            { name: "Alpha decay (Geiger-Nuttall law)", status: "Derived" },
-            { name: "Beta decay", status: "Derived" },
-            { name: "Gamma decay", status: "Derived" },
-            { name: "Nuclear fission", status: "Derived" },
-            { name: "Nuclear fusion (Gamow peak)", status: "Derived" },
-            { name: "Nuclear magnetic resonance", status: "Derived" },
-            { name: "Fermi contact interaction", status: "Derived" },
-            { name: "Landé g-factor", status: "Derived" },
-            { name: "WKB approximation", status: "Derived" },
-            { name: "Weisskopf estimates", status: "Derived" }
-        ]
-    },
-    {
-        category: "Atomic and Optical Physics",
-        items: [
-            { name: "Hydrogen energy levels", status: "Derived" },
-            { name: "Rydberg constant", status: "Derived" },
-            { name: "Bohr radius", status: "Derived" },
-            { name: "Compton wavelength", status: "Derived" },
-            { name: "Thomson cross section", status: "Derived" },
-            { name: "Lamb shift (Bethe formula)", status: "Derived" },
-            { name: "Hyperfine splitting (21 cm line)", status: "Derived" },
-            { name: "Rabi oscillations", status: "Derived" },
-            { name: "Optical coherence", status: "Derived" }
-        ]
-    },
-    {
-        category: "Mathematics (CTM)",
-        items: [
-            { name: "Riemann Hypothesis (resolved in CTM)", status: "Derived" },
-            { name: "Prime Wave Operator", status: "Derived" },
-            { name: "Spectral gap of prime lattice (λ₁ ≥ 1/8)", status: "Derived" },
-            { name: "Cheeger constant of prime lattice (h = 1/2)", status: "Derived" },
-            { name: "Plank threshold equals Cheeger constant", status: "Derived" },
-            { name: "Threshold Trace Formula", status: "Derived" },
-            { name: "Threshold Index Theorem", status: "Derived" },
-            { name: "Primitive Spectral Transform", status: "Derived" },
-            { name: "Tensor Adele Class", status: "Derived" },
-            { name: "Harmonicity of the algebraicity field", status: "Derived" },
-            { name: "Three-body problem (escape time, critical exponents)", status: "Derived" },
-            { name: "Sitnikov problem", status: "Derived" },
-            { name: "Cycloid ratio (γ/(h²/2) ≈ 50)", status: "Derived" },
-            { name: "Lyapunov exponent scaling (λ ∝ √(e-e_c))", status: "Derived" },
-            { name: "Critical exponent for three-body escape (ν = 1/2)", status: "Derived" },
-            { name: "Cheeger constant of three-body phase space", status: "Derived" },
-            { name: "Spectral gap closing at chaos threshold", status: "Derived" },
-            { name: "1/ln universality (physics and number theory)", status: "Derived" },
-            { name: "Impossibility of actual infinity", status: "Derived" },
-            { name: "Instantaneous vs. infinite speed (distinguished)", status: "Derived" }
-        ]
-    }
+const paperTheorems = [
+    { n: "Theorem", name: "Exact trade", status: "Theorem", note: "The metric with ψ = 1 + a/r and χ = 1 − b/r solves Einstein's vacuum equations iff a = b, i.e. ψ + χ = 2; with a = m/2 it is Schwarzschild." },
+    { n: "Lemma 1", name: "The made wave", status: "Lemma", note: "Two waves with odds o make a third with odds 1/2 to each. Strength s = 2√(o(1−o)), whole only when o = 1/2." },
+    { n: "Theorem", name: "Three members", status: "Theorem", note: "A closed family of turning waves has exactly three members in any dimension d ≥ 2, with perpendicular directions in their two-dimensional span." },
+    { n: "Theorem", name: "Three and two from one function", status: "Theorem", note: "For the pair term with any b > 0, three equal turning waves are best; two equal plain waves are best when all waves are plain." },
+    { n: "Theorem", name: "Three is best", status: "Theorem", note: "With the wall S, for a share s between 0.05 and 0.77 and every b ≥ 0, three equal turning waves are best. Last step is a fine-grid computation." },
+    { n: "Theorem", name: "Four at rest together", status: "Theorem", note: "In D directions, D+1 equal waves with n_i·n_j = −1/D maximise the pair term at rest. In three directions: a regular tetrahedron." },
+    { n: "Theorem", name: "Mass gap of a half-twisted loop", status: "Theorem", note: "A closed loop of length L with a sign flip after one round has E_n = (n+1/2)hc/L; the lowest level is not zero." },
+    { n: "Theorem", name: "No mixing at rest", status: "Theorem", note: "Tables joined only by positive pulls Tr F_a F_b have all axes in line; mixing vanishes." },
+    { n: "Proposition", name: "Any two waves will do", status: "Proposition", note: "Any two distinct waves lead by two crossings to the closed family at right angles. No special start is needed." },
+    { n: "Proposition", name: "Plain waves stop at two", status: "Proposition", note: "The made wave always turns, so it cannot belong to a plain family. A particle that is its own antiparticle has a two-wave family." },
+    { n: "Proposition", name: "The handed drive gives full handedness", status: "Proposition", note: "The energy −2h Im⟨12⟩⟨23⟩⟨31⟩ is lowest when the three waves are as handed as possible." },
+    { n: "Proposition", name: "The lone-pair threshold", status: "Proposition", note: "Below T0 = (ω²/(2g s²))^(1/3) weak crossings fade; above it they commit. The threshold comes from the equation." },
+    { n: "Proposition", name: "The resting place", status: "Proposition", note: "At fixed ΣA⁴ the pair term is largest for equal strengths in the closed family; for plain waves, equal strengths crossing whole." },
+    { n: "Proposition", name: "Any score will do", status: "Proposition", note: "The count three or two is robust for any pair score with whole crossings best and non-crossing pairs a loss." },
+    { n: "Proposition", name: "Light and the four waves", status: "Proposition", note: "Light rides on one of the four and its three crossings cancel: two polarisations, no mass. Riding on all four leaves three ways." },
+    { n: "Proposition", name: "What comes loose is light", status: "Proposition", note: "A jolt changes a tether; the old minus the new has zero charge sum and is light along the same ride." },
+    { n: "Proposition", name: "Everything falls alike", status: "Proposition", note: "If loose parts cancel in every event, all pull strengths are equal. A ripple has two ways only in three directions." },
+    { n: "Proposition", name: "A hole is known by its tethers", status: "Proposition", note: "Only charge, energy-momentum and angular momentum survive as conserved sums. What a loose wave cannot carry off stays visible." },
+    { n: "Proposition", name: "Faint newcomers die", status: "Proposition", note: "A settled family does not feed a faint fourth wave; with friction it dies out." },
+    { n: "Proposition", name: "The scar costs nothing under W alone", status: "Proposition", note: "When all pairs are half alike and strengths equal, W does not depend on the phase. The paper adds a best volume to hold it." },
+    { n: "Proposition", name: "Only a half-twist can close", status: "Proposition", note: "If two hands can turn into one another at rest, then 2s+1 = 2, so s = 1/2." },
+    { n: "Proposition", name: "A best volume leaves 2/3 exact", status: "Proposition", note: "A function of the determinant squared whose maximum is at a best volume holds the family's angle without moving the odds." },
+    { n: "Proposition", name: "No newcomer is fed", status: "Proposition", note: "With the volume term, a faint newcomer dies for every strength v." },
+    { n: "Proposition", name: "Who can mark a hand", status: "Proposition", note: "One family cannot tell left from right; two can. The Jarlskog-like imaginary trace changes sign under the mirror." },
+    { n: "Proposition", name: "Two hands make a magnet of strength two", status: "Proposition", note: "On the grid, cos E = cos m cos E0; the electron keeps E = m in a field, so g = 2 at leading order." },
+    { n: "Proposition", name: "Three fates of a tether", status: "Proposition", note: "A tether spreads, is swallowed, or is squeezed into a rope, according to one number. Three phases of 't Hooft." },
+    { n: "Proposition", name: "Turning back never gains", status: "Proposition", note: "n(a,b) + n(b,c) ≤ n(a,c) for the longest path. The traveller who returns is never the older one." }
 ];
+
+const paperNumbers = [
+    { name: "Generations of charged matter", value: "3", status: "Derived", note: "Closed turning family has three members; no fourth charged lepton of the same kind." },
+    { name: "Koide's number / Alikhanov's number", value: "Q₃ = 2/3, Q₂ = 3/4", status: "Derived", note: "One 45° rung; Q_N = (N+1)/2N." },
+    { name: "Neutrino mass ratio m₂/m₃", value: "3 − 2√2 = 0.171572875…", status: "Exact", note: "Plain waves close at two; the lightest neutrino is massless in the bare rule." },
+    { name: "Neutrino splitting ratio", value: "17 − 12√2 = 0.029437252…", status: "Exact", note: "Sharpest test; JUNO now gives 0.0295 ± 0.0004." },
+    { name: "Neutrino mass sum", value: "0.0587 eV", status: "Exact (normal order)", note: "From the measured small splitting; the bare rule gives 0, 8.60(5), 50.1(3) meV." },
+    { name: "Tau mass", value: "1776.96903 ± 0.00004 MeV", status: "Exact", note: "From e and μ via Koide's relation; measured 1776.93 ± 0.09 MeV." },
+    { name: "Higgs mass", value: "125.1 ± 0.8 GeV", status: "Derived", note: "From three force strengths and the top mass, with a first crossing fair to both hands; measured 125.2 GeV." },
+    { name: "Quark lower levels", value: "0.0076, 0.172, 0.078, 0.346", status: "Fitted", note: "Three numbers fitted for four levels; agrees to ~2% at the Z scale (measured levels 0.0076, 0.171, 0.079, 0.352)." },
+    { name: "Linked primitive sets", value: "76 of 255", status: "Proved", note: "Proposition; count is independent of how the readings are interpreted." },
+    { name: "Electron magnet", value: "g = 2; with light 2.0023", status: "Derived", note: "Two hands; measured 2.002319." },
+    { name: "W magnet", value: "2", status: "Derived", note: "Coloured waves; measured 1.97 ± 0.05." },
+    { name: "Neutron/proton magnet", value: "−2/3 = −0.667", status: "Derived", note: "Three quarks with thirds; measured −0.685." },
+    { name: "Pion electron/muon ratio", value: "1.28 × 10⁻⁴", status: "Derived", note: "Left-handed weak decay; measured 1.230(4) × 10⁻⁴." },
+    { name: "Kaon electron/muon ratio", value: "2.57 × 10⁻⁵", status: "Derived", note: "Same rule; measured 2.488(10) × 10⁻⁵." },
+    { name: "Life of the tau", value: "2.910 × 10⁻¹³ s", status: "Derived", note: "From the muon life and one branching share; measured 2.903(5) × 10⁻¹³ s." },
+    { name: "Colour strength at 474 GeV", value: "0.096", status: "Derived", note: "Starts from one strength at the Z; measured 0.094." },
+    { name: "Rows of the elements", value: "2, 8, 8, 18", status: "Computed", note: "Pull of light plus refusal of two electrons; known inputs only." },
+    { name: "Hydrogen molecule length", value: "0.748 Å", status: "Computed", note: "Measured 0.741 Å." },
+    { name: "Angle of water", value: "104.0°", status: "Computed", note: "Measured 104.5°." }
+];
+
+const paperChecks = [
+    { name: "Mercury's orbit", result: "42.98″ per century", target: "42.98″", kind: "Gravity trade + longest path" },
+    { name: "Light bending at the Sun", result: "1.7512″", target: "1.7510 ± 0.0003″", kind: "Both waves share the work equally" },
+    { name: "Radar delay to Mars", result: "247 μs", target: "agrees to 2 × 10⁻⁵", kind: "Both waves" },
+    { name: "Moving clock at 0.6c", result: "0.998 ± 0.007", target: "1 (relativity)", kind: "Count on many wave sets" },
+    { name: "Ball on real crossings", result: "all 24 points within 1.4σ", target: "general relativity", kind: "No force; no law of motion" },
+    { name: "Falling feather and hammer", result: "same path", target: "same path", kind: "Count does not know what falls" },
+    { name: "Twin effect", result: "traveller never older", target: "relativity", kind: "Longest-path inequality" },
+    { name: "No state of rest singled out", result: "rest and motion alike to 1%", target: "Lorentz invariance", kind: "Many grids; cloud voxel" },
+    { name: "Antimatter falls", result: "falls", target: "ALPHA-g", kind: "Polarity flips all three waves" },
+    { name: "No energy-dependent light speed", result: "none predicted", target: "none seen", kind: "Many grids, postulate F" },
+    { name: "Electron mass does not drift", result: "held by best volume", target: "below a few 10⁻¹⁷ per year", kind: "Atomic clocks; phase held" }
+];
+
+function statusClass(status) {
+    if (status === 'Theorem' || status === 'Lemma' || status === 'Proved' || status === 'Proposition') return 'status-solved';
+    if (status === 'Exact' || status === 'Derived') return 'status-solved';
+    if (status === 'Fitted') return 'prediction-highlight';
+    return '';
+}
 
 function generateDerivationsPage() {
     const crt = document.body.classList.contains('crt-mode');
-    let totalCount = 0;
-    let html = `<h2>${crt ? 'DERIVATIONS FROM FIRST PRINCIPLES' : 'Derivations from First Principles'}</h2>
-    <p>${crt ? 'Status definitions and complete list of derived frameworks.' : 'Status definitions and complete list of derived frameworks.'}</p>
-    
-    <h3>${crt ? 'STATUS DEFINITIONS' : 'Status Definitions'}</h3>
-    <table class="data-table">
-        <thead><tr><th style="text-align:left;">${crt ? 'STATUS' : 'Status'}</th><th>${crt ? 'MEANING' : 'Meaning'}</th></tr></thead>
-        <tbody>
-            <tr><td class="derivation-status" style="text-align:left;">${crt ? '[DERIVED]' : '✅ Derived'}</td><td>${crt ? 'THE THEORY, EQUATION, OR PHENOMENON FOLLOWS DIRECTLY FROM CANVAS MODEL AXIOMS WITH NO FREE PARAMETERS.' : 'The theory, equation, or phenomenon follows directly from Canvas Model axioms with no free parameters.'}</td></tr>
-            <tr><td class="derivation-status" style="color:#ffaa00;text-align:left;">${crt ? '[POSTULATED]' : '📌 Postulated'}</td><td>${crt ? 'FOUNDATIONAL EQUATION OF THE CANVAS MODEL — THE STARTING POINT FROM WHICH ALL ELSE IS DERIVED.' : 'Foundational equation of the Canvas Model — the starting point from which all else is derived.'}</td></tr>
-        </tbody>
-    </table>`;
-    
-    derivationCategories.forEach(cat => {
-        totalCount += cat.items.length;
-        html += `<h3>${crt ? cat.category.toUpperCase() : cat.category}</h3>
-        <table class="derivations-table">
-            <thead><tr><th>${crt ? '#' : '#'}</th><th>${crt ? 'THEORY / EQUATION / PHENOMENON' : 'Theory / Equation / Phenomenon'}</th><th>${crt ? 'STATUS' : 'Status'}</th></tr></thead>
-            <tbody>`;
-        
-        cat.items.forEach((item, index) => {
-            const num = crt ? String(index + 1).padStart(2, '0') : index + 1;
-            const statusClass = item.status === 'Postulated' ? 'style="color:#ffaa00;"' : '';
-            const statusText = crt ? '[' + item.status.toUpperCase() + ']' : (item.status === 'Postulated' ? '📌 ' : '✅ ') + item.status;
-            html += `<tr>
-                <td style="${crt ? 'color:#00cc33;font-size:0.78rem;' : ''}">${num}</td>
-                <td>${item.name}</td>
-                <td class="derivation-status" ${statusClass}>${statusText}</td>
-            </tr>`;
-        });
-        
-        html += `</tbody></table>`;
-    });
-    
-    html += `<h3>${crt ? 'SUMMARY' : 'Summary'}</h3>
-    <table class="data-table">
-        <thead><tr><th style="text-align:left;">${crt ? 'CATEGORY' : 'Category'}</th><th>${crt ? 'COUNT' : 'Count'}</th></tr></thead>
-        <tbody>`;
-    
-    derivationCategories.forEach(cat => {
-        html += `<tr><td style="text-align:left;">${crt ? cat.category.toUpperCase() : cat.category}</td><td>${cat.items.length}</td></tr>`;
-    });
-    
-    html += `<tr style="font-weight:bold;border-top:2px solid ${crt ? '#00ff41' : 'var(--accent-cyan)'};"><td style="text-align:left;">${crt ? 'TOTAL' : 'Total'}</td><td>${totalCount}</td></tr></tbody></table>`;
-    
-    return html;
+
+    return `
+<h2>${crt ? 'RESULTS AND PROOFS' : 'Results and Proofs'}</h2>
+<p>From the primary paper, <a href="#paper"><em>Waves, the Universe and Everything</em></a> (Emergence: 1c15). The paper contains <strong>7 theorems, 21 propositions and 1 lemma</strong>, with 31 figures and 19 tables. What follows is a map of its strongest results, and an honest label on what is proved, computed, fitted or assumed.</p>
+
+<div class="result-grid">
+    <div class="result-card"><div class="result-value">7</div><div class="result-label">Theorems</div></div>
+    <div class="result-card"><div class="result-value">21</div><div class="result-label">Propositions</div></div>
+    <div class="result-card"><div class="result-value">76 / 255</div><div class="result-label">Linked sets of primitives</div></div>
+    <div class="result-card"><div class="result-value">17</div><div class="result-label">Known particles in one table</div></div>
+</div>
+
+<h2>What the paper proves</h2>
+<div class="comparison-scroll">
+<table class="data-table results-table">
+    <thead><tr><th>#</th><th>Result</th><th>Status</th><th>What it says</th></tr></thead>
+    <tbody>
+        ${paperTheorems.map((item, i) => `<tr>
+            <td${crt ? ' style="color:#00cc33;font-size:0.78rem;"' : ''}>${crt ? String(i + 1).padStart(2, '0') : i + 1}</td>
+            <td><strong>${item.name}</strong></td>
+            <td class="${statusClass(item.status)}">${item.status}</td>
+            <td>${item.note}</td>
+        </tr>`).join('')}
+    </tbody>
+</table>
+</div>
+
+<h2>Numbers that follow</h2>
+<p>These are the paper's headline quantitative results. The status column distinguishes what follows with nothing to fit from the few quantities that are fitted or put in.</p>
+<div class="comparison-scroll">
+<table class="data-table results-table">
+    <thead><tr><th>#</th><th>Number</th><th>Value</th><th>Status</th><th>Note</th></tr></thead>
+    <tbody>
+        ${paperNumbers.map((item, i) => `<tr>
+            <td${crt ? ' style="color:#00cc33;font-size:0.78rem;"' : ''}>${crt ? String(i + 1).padStart(2, '0') : i + 1}</td>
+            <td>${item.name}</td>
+            <td class="prediction-highlight">${item.value}</td>
+            <td class="${statusClass(item.status)}">${item.status}</td>
+            <td>${item.note}</td>
+        </tr>`).join('')}
+    </tbody>
+</table>
+</div>
+
+<h2>Tested against nature</h2>
+<div class="comparison-scroll">
+<table class="data-table results-table">
+    <thead><tr><th>#</th><th>Test</th><th>Result here</th><th>Measured / relativity</th><th>How</th></tr></thead>
+    <tbody>
+        ${paperChecks.map((item, i) => `<tr>
+            <td${crt ? ' style="color:#00cc33;font-size:0.78rem;"' : ''}>${crt ? String(i + 1).padStart(2, '0') : i + 1}</td>
+            <td>${item.name}</td>
+            <td class="prediction-highlight">${item.result}</td>
+            <td>${item.target}</td>
+            <td>${item.kind}</td>
+        </tr>`).join('')}
+    </tbody>
+</table>
+</div>
+
+<h2>Reasons, not proofs</h2>
+<div class="paper-columns">
+    <div class="paper-panel">
+        <h3>Where the paper offers a reason</h3>
+        <ul>
+            <li><strong>Why no quark is alone:</strong> coloured light must cross itself; the canvas fills with colour and squeezes tethers into a rope. The paper calls this a reason, not a proof, and says the rope's numerical details are not right yet.</li>
+            <li><strong>Why gravity looks weak:</strong> a proton is light because colour becomes strong only after many powers of ten. The size of the exponent is safe; the exact value is partly luck.</li>
+            <li><strong>Why atoms bind:</strong> the pull of light plus the refusal of two electrons; the rows and bonds are known physics, and the paper says so.</li>
+            <li><strong>Why more matter than antimatter:</strong> the two neutrino waves open a known leptogenesis road; the paper applies it and does not claim it. Right-handed neutrinos are too light for the road, and the excess is left open.</li>
+        </ul>
+    </div>
+    <div class="paper-panel">
+        <h3>Where the paper says it is put in</h3>
+        <ul>
+            <li>Family sizes, the charged-lepton phase 38.20°, and the best volume 0.0557.</li>
+            <li>Three fitted numbers for the four lower quark levels.</li>
+            <li>Force strengths and the top mass in the Higgs relation.</li>
+            <li>The speed of light, ℏ, and the square law for quantum odds.</li>
+            <li>The threshold for voxels, the voxel size and the strength of charge.</li>
+            <li>The quarks' pull on their partners and the wall's steepness.</li>
+        </ul>
+    </div>
+</div>
+
+<div class="callout">
+    <strong>The paper's own summary of its status.</strong> It does not give the mixing of quarks and leptons, the sizes of the masses, the strengths of the forces, the size of dark energy, the excess of matter over antimatter, or the identity of dark matter. It has also not yet given a number that was unknown when written down and was then measured.
+</div>
+
+<div class="paper-cta-row">
+    <a class="paper-cta primary" href="${PRIMARY_PAPER.url}" target="_blank" rel="noopener noreferrer">Read the full proofs in the paper &nearr;</a>
+    <a class="paper-cta" href="#predictions">Predictions &amp; tests</a>
+    <a class="paper-cta" href="#problems">Open problems</a>
+</div>
+`;
 }
 
 window.generateDerivationsPage = generateDerivationsPage;

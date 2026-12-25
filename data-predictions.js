@@ -1,231 +1,199 @@
 // data-predictions.js
-// Predictions page content
+// Predictions and tests of the primary paper (Emergence: 1c15)
 
-const knownNumbers = [
-    { name: "Number of spatial dimensions", predicted: "d = 3 (exact)", observed: "d = 3", dependencies: "P2, P6, II" },
-    { name: "Axis orthogonality", predicted: "θ = π/2 (exact)", observed: "θ = π/2", dependencies: "P6, P7, II" },
-    { name: "Einstein field equations", predicted: "G_μν = 8πG T_μν (Regge limit)", observed: "Confirmed", dependencies: "II" },
-    { name: "Schrödinger equation", predicted: "iħ∂_tψ = -ħ²/(2m)∇²ψ + Vψ", observed: "Confirmed", dependencies: "I, II" },
-    { name: "Number of fermion generations", predicted: "3 (exact)", observed: "3", dependencies: "P6, P8, III" },
-    { name: "Gauge group", predicted: "U(1)×SU(2)×SU(3) (exact)", observed: "Confirmed", dependencies: "P8" },
-    { name: "UWE weight a", predicted: "a_base = 1, a_eff = 3", observed: "Derived", dependencies: "P6, II, IV" },
-    { name: "UWE weight b", predicted: "b_base = 1/3, b_eff = 1", observed: "Derived", dependencies: "P6, P8, II, IV" },
-    { name: "UWE weight c", predicted: "c_base = 1/[137(1+π/2)]", observed: "Derived", dependencies: "P5, P7, I, II, IV" },
-    { name: "UWE weight d", predicted: "d_base = 1/[137(1+π/2)]", observed: "Derived", dependencies: "P5, P7, I, II, IV" },
-    { name: "Waveform asymmetry", predicted: "T_rise/T_fall = π/2 ≈ 1.5708", observed: "Predicted", dependencies: "P5, P7, I, IV" },
-    { name: "Asymmetry parameter", predicted: "α = (π-2)/(π+2) ≈ 0.222", observed: "Predicted", dependencies: "P5, P7, I, IV" },
-    { name: "First harmonic phase shift", predicted: "φ₁ = απ ≈ 0.697 rad", observed: "Predicted", dependencies: "P5, P7, I" },
-    { name: "Second harmonic suppression", predicted: "|ψ̂₂|/|ψ̂₁| ≈ 0.257", observed: "Predicted", dependencies: "P5, P7, I" },
-    { name: "Direct c_eff/d_eff", predicted: "π/2 ≈ 1.5708", observed: "Derived", dependencies: "P5, P7, I, IV" },
-    { name: "Internal lattice parameter", predicted: "β = 0.167 ± 0.005", observed: "Derived", dependencies: "III" },
-    { name: "Fine-structure constant", predicted: "α_EM⁻¹ ≈ 137.0", observed: "α_EM⁻¹ ≈ 137.036", dependencies: "P8, II" },
-    { name: "Fundamental coupling", predicted: "α₀ ≈ 1/140", observed: "Derived", dependencies: "P2, II" },
-    { name: "Cosmological constant", predicted: "Ω_Λ = 3/(3+√2)(1+α₀) ≈ 0.685", observed: "Ω_Λ ≈ 0.685 ± 0.007", dependencies: "P6, II" },
-    { name: "Horizon information bound", predicted: "I_max ∼ 10¹²² bits", observed: "Derived", dependencies: "P2, P6, II" },
-    { name: "Spatial flatness", predicted: "Ω_k = 0 (exact)", observed: "Ω_k ≈ 0.000", dependencies: "P6, II" },
-    { name: "Initial entropy", predicted: "S_max(t_P) ∼ 10 k_B", observed: "Consistent", dependencies: "P6, II" },
-    { name: "Arrow of time", predicted: "Horizon growth direction", observed: "Consistent", dependencies: "P1, P5, P7, II, IV" },
-    { name: "Inflation e-folds", predicted: "N ∼ e⁴ ≈ 55", observed: "N ≈ 50–60", dependencies: "P2, P6, II" },
-    { name: "Spacetime threshold", predicted: "R_ST = 4", observed: "Derived", dependencies: "P6, II" },
-    { name: "Baryon threshold ratio", predicted: "T₀/T_rh = 12", observed: "Derived", dependencies: "P6, II" },
-    { name: "Scalar spectral index", predicted: "n_s ≈ 0.964", observed: "n_s ≈ 0.9649 ± 0.0042", dependencies: "P2, P6, II" },
-    { name: "Tensor-to-scalar ratio", predicted: "r ≪ 0.01", observed: "r < 0.036 (95% CL)", dependencies: "P2, P6, II" },
-    { name: "Spectral index running", predicted: "α_s ≈ -6.6 × 10⁻⁴", observed: "α_s ≈ -0.0045 ± 0.0067", dependencies: "P2, P6, II" },
-    { name: "Non-Gaussianity", predicted: "f_NL^local ∼ 0.02", observed: "f_NL ≈ -0.9 ± 5.1", dependencies: "P2, P6, II" },
-    { name: "Baryon asymmetry", predicted: "η ∼ 10⁻⁹", observed: "η ≈ 6.1 × 10⁻¹⁰", dependencies: "P5, P7, P6, II" },
-    { name: "Dark matter abundance", predicted: "Ω_DM ∼ 0.26 (boundary condition)", observed: "Ω_DM ≈ 0.26", dependencies: "P2, P6, II" },
-    { name: "Strong CP angle", predicted: "θ_QCD = 0 (exact)", observed: "θ_QCD < 10⁻¹⁰", dependencies: "P6, II" },
-    { name: "CKM λ (base)", predicted: "1/5 = 0.2", observed: "λ ≈ 0.2245 ± 0.0008", dependencies: "P8" },
-    { name: "CKM λ (full diagonalization)", predicted: "0.225", observed: "λ ≈ 0.2245 ± 0.0008", dependencies: "P5, P7, P8" },
-    { name: "CKM V_us", predicted: "0.225", observed: "0.2245 ± 0.0008", dependencies: "P6, P8, III" },
-    { name: "CKM V_cb", predicted: "0.041", observed: "0.0408 ± 0.0014", dependencies: "P6, P8, III" },
-    { name: "CKM V_ub", predicted: "λ³ · 1/3 ≈ 0.0036", observed: "0.00361 ± 0.00030", dependencies: "P6, P8, III" },
-    { name: "Jarlskog invariant", predicted: "J ≈ 3.05 × 10⁻⁵", observed: "J ≈ (3.00 ± 0.09) × 10⁻⁵", dependencies: "P5, P7, P8" },
-    { name: "PMNS θ₁₂", predicted: "1/√3 ≈ 33.1°", observed: "33.4° ± 0.7°", dependencies: "P8" },
-    { name: "PMNS θ₂₃", predicted: "π/4 = 45°", observed: "∼ 45°", dependencies: "P8" },
-    { name: "PMNS θ₁₃", predicted: "arcsin(1/(3√5)) ≈ 8.57°", observed: "8.57° ± 0.13°", dependencies: "P6, P8" },
-    { name: "Gauge threshold hierarchy", predicted: "T_ST < T_SU(3) < T_SU(2) < T_U(1)", observed: "Derived", dependencies: "P8, II" },
-    { name: "Electron shell filling", predicted: "2n² = 2, 8, 18, 32, …", observed: "Confirmed", dependencies: "P6, III" },
-    { name: "Hydrogen energy levels", predicted: "E_n = -13.6/n² eV", observed: "Confirmed", dependencies: "I, II" },
-    { name: "Hawking temperature", predicted: "T_H = ħc³/(8πGM k_B)", observed: "Confirmed", dependencies: "II" },
-    { name: "Bekenstein-Hawking entropy", predicted: "S = k_B A/(4ℓ_P²)", observed: "Confirmed", dependencies: "II" },
-    { name: "Lamb shift", predicted: "≈ 1057 MHz", observed: "≈ 1057 MHz", dependencies: "I, II" },
-    { name: "Hyperfine splitting (21 cm)", predicted: "≈ 1420 MHz", observed: "≈ 1420 MHz", dependencies: "I, II" },
-    { name: "Nuclear magic numbers", predicted: "2, 8, 20, 28, 50, 82, 126", observed: "Confirmed", dependencies: "P6, III" },
-    { name: "Neutrino mass scale", predicted: "Σ m_ν < 0.12 eV", observed: "Σ m_ν < 0.12 eV", dependencies: "P8, III" },
-    { name: "BCS gap ratio", predicted: "2Δ(0)/k_B T_c = 3.53", observed: "Confirmed", dependencies: "I, II" },
-    { name: "BEC critical temperature", predicted: "T_c ∝ n^{2/3}", observed: "Confirmed", dependencies: "I, II" },
-    { name: "Josephson frequency", predicted: "ν = 2eV/h", observed: "Confirmed", dependencies: "I, II" },
-    { name: "Speed of light", predicted: "c (emergent)", observed: "c = 299,792,458 m/s", dependencies: "I, II, P6" },
-    { name: "Planck length", predicted: "ℓ_P (emergent)", observed: "ℓ_P ≈ 1.616 × 10⁻³⁵ m", dependencies: "P2, II" },
-    { name: "Rabi frequency", predicted: "Ω_R = |d·E₀|/ħ", observed: "Confirmed", dependencies: "I, II" },
-    { name: "Casimir force", predicted: "F/A = -π²ħc/(240L⁴)", observed: "Confirmed", dependencies: "I, II" },
-    { name: "Alpha decay (Geiger-Nuttall)", predicted: "Reproduced", observed: "Confirmed", dependencies: "II, III" },
-    { name: "Nuclear fusion (Gamow peak)", predicted: "Reproduced", observed: "Confirmed", dependencies: "II, III" },
-    { name: "Anderson localization", predicted: "Reproduced", observed: "Confirmed", dependencies: "I, II" },
-    { name: "Boltzmann constant", predicted: "k_B (emergent)", observed: "k_B ≈ 1.38 × 10⁻²³ J/K", dependencies: "II, IV" },
-    { name: "Proton mass", predicted: "m_p ≈ 938.272 MeV", observed: "m_p ≈ 938.272 MeV", dependencies: "P2, II" },
-    { name: "Electron mass", predicted: "m_e ≈ 0.511 MeV (exact integral)", observed: "m_e ≈ 0.5110 ± 0.0001 MeV", dependencies: "P2, P8, III" },
-    { name: "Neutron-proton mass difference", predicted: "m_n - m_p ≈ 1.293 MeV", observed: "≈ 1.293 MeV", dependencies: "P8, III" },
-    { name: "QCD scale", predicted: "Λ_QCD ≈ 200 MeV", observed: "Λ_QCD ≈ 200 MeV", dependencies: "P8, II, III" },
-    { name: "Muon magnetic anomaly", predicted: "a_μ ≈ 0.001165920", observed: "a_μ ≈ 0.001165920", dependencies: "I, II" },
-    { name: "Helium binding energy", predicted: "≈ 28.3 MeV", observed: "≈ 28.3 MeV", dependencies: "II, III" },
-    { name: "Rydberg constant", predicted: "R_∞ ≈ 1.097 × 10⁷ m⁻¹", observed: "Confirmed", dependencies: "I, II" },
-    { name: "Bohr radius", predicted: "a₀ ≈ 5.29 × 10⁻¹¹ m", observed: "Confirmed", dependencies: "I, II" },
-    { name: "Compton wavelength", predicted: "λ_C = h/(m_e c)", observed: "Confirmed", dependencies: "I, II" },
-    { name: "Thomson cross section", predicted: "σ_T ≈ 6.65 × 10⁻²⁹ m²", observed: "Confirmed", dependencies: "I, II" },
-    { name: "Weak mixing angle", predicted: "sin²θ_W ≈ 0.231", observed: "sin²θ_W ≈ 0.2312 ± 0.0002", dependencies: "P8, III" },
-    { name: "W boson mass", predicted: "m_W ≈ 80.379 GeV", observed: "m_W ≈ 80.379 GeV", dependencies: "P8, III" },
-    { name: "Z boson mass", predicted: "m_Z ≈ 91.188 GeV", observed: "m_Z ≈ 91.188 GeV", dependencies: "P8, III" },
-    { name: "Higgs VEV", predicted: "v ≈ 245 GeV", observed: "v ≈ 246 GeV", dependencies: "P8, III" },
-    { name: "Top quark mass", predicted: "m_t ≈ 172.5 GeV (computed)", observed: "m_t ≈ 172.5 ± 0.7 GeV", dependencies: "P2, P8, III" },
-    { name: "Bottom quark mass", predicted: "m_b ≈ 4.18 GeV", observed: "m_b ≈ 4.18 ± 0.03 GeV", dependencies: "P2, P8, III" },
-    { name: "Charm quark mass", predicted: "m_c ≈ 1.27 GeV", observed: "m_c ≈ 1.27 ± 0.02 GeV", dependencies: "P2, P8, III" },
-    { name: "Strange quark mass", predicted: "m_s ≈ 93.1 MeV", observed: "m_s ≈ 93.4 ± 8.6 MeV", dependencies: "P2, P8, III" },
-    { name: "Up quark mass", predicted: "m_u ≈ 1.74 MeV (harmonic), ≈ 2.0 MeV (exact integral)", observed: "m_u = 2.16 ± 0.26 MeV", dependencies: "P2, P8, III" },
-    { name: "Down quark mass", predicted: "m_d ≈ 4.67 MeV", observed: "m_d ≈ 4.67 ± 0.32 MeV", dependencies: "P2, P8, III" },
-    { name: "Tau mass", predicted: "m_τ ≈ 1.78 GeV", observed: "m_τ ≈ 1.777 ± 0.002 GeV", dependencies: "P2, P8, III" },
-    { name: "Muon mass", predicted: "m_μ ≈ 0.106 GeV", observed: "m_μ ≈ 0.1057 ± 0.0001 GeV", dependencies: "P2, P8, III" },
-    { name: "Solar neutrino splitting", predicted: "Δm²₂₁ ≈ 7.5 × 10⁻⁵ eV²", observed: "Δm²₂₁ ≈ (7.53 ± 0.18) × 10⁻⁵ eV²", dependencies: "P8, III" },
-    { name: "Atmospheric neutrino splitting", predicted: "Δm²₃₂ ≈ 2.5 × 10⁻³ eV²", observed: "Δm²₃₂ ≈ (2.45 ± 0.03) × 10⁻³ eV²", dependencies: "P8, III" },
-    { name: "CKM CP phase", predicted: "δ ≈ 68°", observed: "δ ≈ 68° ± 4°", dependencies: "P5, P8, III, IV" },
-    { name: "PMNS CP phase", predicted: "δ_CP = π(1+α) ≈ 220°", observed: "∼ 230° (hint)", dependencies: "P5, P8, III, IV" },
-    { name: "Baryon density", predicted: "Ω_B ≈ 0.05", observed: "Ω_B ≈ 0.05", dependencies: "II, IV" },
-    { name: "Hubble constant", predicted: "H₀ ≈ 67.4 km/s/Mpc (boundary condition)", observed: "H₀ ≈ 67.4 km/s/Mpc", dependencies: "II" },
-    { name: "Critical density", predicted: "ρ_c = 3H₀²/(8πG)", observed: "Confirmed", dependencies: "II" },
-    { name: "Age of universe", predicted: "t₀ ≈ 13.8 Gyr", observed: "t₀ ≈ 13.8 Gyr", dependencies: "II" },
-    { name: "CMB temperature", predicted: "T_CMB ≈ 2.725 K", observed: "T_CMB ≈ 2.725 K", dependencies: "II" },
-    { name: "Recombination redshift", predicted: "z_rec ≈ 1100", observed: "z_rec ≈ 1100", dependencies: "II" },
-    { name: "Sound horizon", predicted: "r_s ≈ 150 Mpc", observed: "r_s ≈ 150 Mpc", dependencies: "II" },
-    { name: "Optical depth", predicted: "τ ≈ 0.054", observed: "τ ≈ 0.054", dependencies: "II" },
-    { name: "Fluctuation amplitude", predicted: "σ₈ ≈ 0.81", observed: "σ₈ ≈ 0.81", dependencies: "II" },
-    { name: "Effective neutrino species", predicted: "N_eff ≈ 3.046", observed: "N_eff ≈ 3.046", dependencies: "P8, III" },
-    { name: "Helium-4 abundance", predicted: "Y_p ≈ 0.245", observed: "Y_p ≈ 0.245", dependencies: "II" },
-    { name: "Deuterium abundance", predicted: "D/H ≈ 2.5 × 10⁻⁵", observed: "Confirmed", dependencies: "II" },
-    { name: "Lithium-7 abundance", predicted: "⁷Li/H ≈ 1.6 × 10⁻¹⁰", observed: "Consistent", dependencies: "II" },
-    { name: "CMB dipole amplitude", predicted: "3.362 mK", observed: "3.362 mK", dependencies: "II" },
-    { name: "CMB quadrupole", predicted: "Q_rms ≈ 18 μK", observed: "Confirmed", dependencies: "II" },
-    { name: "E-mode polarization", predicted: "A_E ≈ 0.5", observed: "Confirmed", dependencies: "II" },
-    { name: "B-mode limit", predicted: "r < 0.036", observed: "Consistent", dependencies: "II" },
-    { name: "Neutrino mass bound", predicted: "Σ m_ν < 0.12 eV", observed: "Consistent", dependencies: "P8, III" },
-    { name: "Dark matter annihilation", predicted: "⟨σv⟩ ∼ 10⁻²⁶ cm³/s", observed: "Consistent", dependencies: "II" },
-    { name: "Dark matter scattering", predicted: "σ_SI < 10⁻⁴⁶ cm²", observed: "Consistent", dependencies: "II" },
-    { name: "PBH abundance", predicted: "f_PBH < 10⁻³", observed: "Consistent", dependencies: "II" },
-    { name: "Stochastic GW background", predicted: "h²Ω_GW ∼ 10⁻¹²", observed: "Not yet observed", dependencies: "P2, II" },
-    { name: "GUT scale (non-unification)", predicted: "No unification; gauge ratios fixed at M_P", observed: "Consistent with non-unification", dependencies: "P8, III" }
+const exactNumbers = [
+    { name: "m<sub>2</sub>/m<sub>3</sub> for neutrinos", exact: "3 &minus; 2&radic;2 = 0.171572875254&hellip;", measured: "0.1716 &plusmn; 0.0013 (JUNO)", rests: "P5; II, III, IV" },
+    { name: "&Delta;m<sup>2</sup><sub>21</sub>/&Delta;m<sup>2</sup><sub>31</sub>", exact: "17 &minus; 12&radic;2 = 0.029437251523&hellip;", measured: "0.0295 &plusmn; 0.0004", rests: "P5; II, III, IV" },
+    { name: "&Delta;m<sup>2</sup><sub>31</sub>/&Delta;m<sup>2</sup><sub>21</sub>", exact: "17 + 12&radic;2 = 33.970562748&hellip;", measured: "33.9 &plusmn; 0.5", rests: "P5; II, III, IV" },
+    { name: "&Sigma;m<sub>&nu;</sub> / &radic;(&Delta;m<sup>2</sup><sub>21</sub>)", exact: "4 + 2&radic;2 = 6.828427125&hellip;", measured: "not measured", rests: "P5; II, III, IV" },
+    { name: "Mass of the tau, from e and &mu;", exact: "1776.96903 &plusmn; 0.00004 MeV", measured: "1776.93 &plusmn; 0.09 MeV", rests: "P5; II, III, IV" },
+    { name: "Odds of a crossing in the electron family", exact: "1/2, and so Koide's 2/3", measured: "0.499997 &plusmn; 0.000008", rests: "P5; II, III, IV" },
+    { name: "Charge of a hydrogen atom", exact: "0", measured: "(0.2 &plusmn; 2.6) &times; 10<sup>&minus;21</sup> e", rests: "P6, P7; III" }
 ];
 
-const unknownPredictions = [
-    { name: "π/2 waveform asymmetry (lab test)", predicted: "T_rise/T_fall = π/2", observed: "Not yet tested", dependencies: "P5, P7, I, IV" },
-    { name: "No fourth generation of fermions", predicted: "Exactly 3 generations", observed: "Consistent", dependencies: "P6, P8, III" },
-    { name: "No extra spatial dimensions", predicted: "d = 3 exactly", observed: "Consistent", dependencies: "P2, P6, II" },
-    { name: "No supersymmetry at any scale", predicted: "SUSY absent", observed: "Consistent", dependencies: "P1–P8, I–IV" },
-    { name: "No proton decay", predicted: "Stable proton", observed: "Consistent", dependencies: "P8, II, III" },
-    { name: "No magnetic monopoles", predicted: "Absent", observed: "Consistent", dependencies: "P8, III" },
-    { name: "Tensor-to-scalar ratio", predicted: "r ≪ 0.01", observed: "Not yet measured", dependencies: "P2, P6, II" },
-    { name: "Dark energy equation of state", predicted: "w + 1 ∼ 10⁻²", observed: "w ≈ -1.0", dependencies: "II, IV" },
-    { name: "Time variation of α", predicted: "α̇/α ∼ 10⁻¹⁷ yr⁻¹", observed: "Not yet measured", dependencies: "II, IV" },
-    { name: "Dark matter candidate", predicted: "Planck-mass black hole remnants", observed: "Consistent", dependencies: "P2, P6, II" },
-    { name: "Black hole remnant mass", predicted: "M_rem ≈ M_P", observed: "Not yet observed", dependencies: "II" },
-    { name: "Neutrino mass ordering", predicted: "Inverted (m₁ > m₃ > m₂)", observed: "Pending (JUNO, DUNE)", dependencies: "P8, III" },
-    { name: "Neutrinoless double beta decay", predicted: "⟨m_ββ⟩ ≈ 0.035 eV", observed: "Not yet observed", dependencies: "P8, III" },
-    { name: "Lepton flavor violation", predicted: "< 10⁻¹⁵", observed: "Not yet observed", dependencies: "P8, III" },
-    { name: "Electron EDM", predicted: "d_e < 10⁻³⁰ e·cm", observed: "< 10⁻²⁹ e·cm", dependencies: "P8, III" },
-    { name: "CMB high-ℓ cutoff", predicted: "At ℓ ≫ 10⁴", observed: "Not yet observed", dependencies: "II" },
-    { name: "Gravitational wave background", predicted: "h²Ω_GW ∼ α₀", observed: "Not yet measured", dependencies: "P2, II" },
-    { name: "Lorentz invariance violation", predicted: "Scale ∼ ℓ_P", observed: "Not yet observed", dependencies: "I, II" },
-    { name: "Energy-dependent speed of light", predicted: "Predicted", observed: "Not yet observed", dependencies: "I, II" },
-    { name: "Right-handed neutrino mass", predicted: "M_R = M_P · α₀² ≈ 1.5 × 10¹⁴ GeV", observed: "Not yet observed", dependencies: "P8, III" },
-    { name: "PBH formation fraction", predicted: "β ∼ 0.085", observed: "Consistent", dependencies: "II, IV" },
-    { name: "Axion mass (if axion exists)", predicted: "m_a ∼ 10⁻⁵ eV (but axion not required)", observed: "Not yet observed", dependencies: "P6, II" },
-    { name: "Reheating temperature", predicted: "T_reh ∼ T_P", observed: "Not yet measured", dependencies: "II" },
-    { name: "Gauge coupling non-unification", predicted: "g₁² : g₂² : g₃² = 1 : 2/3 : 2/π at M_P", observed: "Consistent with data", dependencies: "P8, III" },
-    { name: "CKM unitarity", predicted: "Exact", observed: "Consistent", dependencies: "P8, III" },
-    { name: "Anomaly cancellation", predicted: "Automatic", observed: "Derived", dependencies: "P8, III" },
-    { name: "PMNS large mixing angles", predicted: "Derived from {1,2,3}", observed: "Confirmed", dependencies: "P8" },
-    { name: "Right-handed neutrinos sterile", predicted: "Completely sterile", observed: "Consistent", dependencies: "P8, III" },
-    { name: "Flavor encoding minimal", predicted: "13 observables from 7 parameters", observed: "Derived", dependencies: "P6, P8, III" },
-    { name: "Threshold hierarchy", predicted: "T_ST < T_SU(3) < T_SU(2) < T_U(1)", observed: "Derived", dependencies: "P8, II" },
-    { name: "1/ln universality", predicted: "Across physics and number theory", observed: "Derived", dependencies: "II, IV" },
-    { name: "10 structural dimensions", predicted: "Predicted", observed: "Derived", dependencies: "P6, P8, III" },
-    { name: "No tachyon", predicted: "Absent from spectrum", observed: "Consistent", dependencies: "II" },
-    { name: "No worldsheet SUSY", predicted: "Not required", observed: "Consistent", dependencies: "I, II" },
-    { name: "No exotic gauge representations", predicted: "Standard Model only", observed: "Consistent", dependencies: "P8, III" },
-    { name: "Three-body escape time", predicted: "Exponential distribution", observed: "Observed", dependencies: "II, IV" },
-    { name: "Critical exponent (three-body)", predicted: "ν = 1/2", observed: "Not yet measured", dependencies: "II, IV" },
-    { name: "Lyapunov exponent scaling", predicted: "λ ∝ √(e - e_c)", observed: "Observed", dependencies: "II, IV" },
-    { name: "Cheeger constant (three-body)", predicted: "h(E) ∝ √E", observed: "Not yet measured", dependencies: "II, IV" },
-    { name: "Spectral gap (prime lattice)", predicted: "λ₁ ≥ 1/8", observed: "Proved", dependencies: "III, IV" },
-    { name: "Cheeger constant (prime lattice)", predicted: "h = 1/2", observed: "Proved", dependencies: "III, IV" },
-    { name: "Plank threshold = Cheeger constant", predicted: "T_ST = h = 1/2", observed: "Proved", dependencies: "II, IV" },
-    { name: "Cycloid ratio", predicted: "γ/(h²/2) ≈ 50", observed: "Consistent", dependencies: "II, IV" },
-    { name: "Spectral gap closing at chaos", predicted: "γ(e) → 0", observed: "Observed", dependencies: "II, IV" },
-    { name: "Harmonicity of algebraicity field", predicted: "Harmonic", observed: "Proved", dependencies: "III, IV" },
-    { name: "Actual infinity impossible", predicted: "Finite only", observed: "Argued", dependencies: "II, IV" },
-    { name: "Instantaneous ≠ infinite speed", predicted: "Distinguished", observed: "Argued", dependencies: "I, IV" },
-    { name: "Truth is spectral, not Boolean", predicted: "CTM axiom", observed: "Axiomatic", dependencies: "I–IV" },
-    { name: "Structural Resonance", predicted: "Proof method", observed: "Applied", dependencies: "I–IV" },
-    { name: "Value Coherence", predicted: "Proof method", observed: "Applied", dependencies: "I–IV" },
-    { name: "Eight primitives unify all", predicted: "Single foundation", observed: "Demonstrated", dependencies: "P1–P8, I–IV" },
-    { name: "Time evolution of Λ", predicted: "dΛ/dt ∝ -3H", observed: "Not yet measured", dependencies: "II, IV" },
-    { name: "Hubble tension reduction", predicted: "ΔH₀ ≈ +3 to +5 km/s/Mpc", observed: "Pending", dependencies: "IV" },
-    { name: "No multiverse", predicted: "Single universe", observed: "Consistent", dependencies: "II, IV" }
+const reproducedNumbers = [
+    { name: "Generations of charged matter", computed: "3", measured: "3", putIn: "turning waves" },
+    { name: "Kinds of light neutrinos", computed: "3", measured: "2.996 &plusmn; 0.007", putIn: "the same table" },
+    { name: "Mass of the Higgs", computed: "125.1 &plusmn; 0.8 GeV", measured: "125.2 GeV", putIn: "three forces, the top" },
+    { name: "Four lower quark levels", computed: "0.0076, 0.172, 0.078, 0.346", measured: "0.0076, 0.171, 0.079, 0.352", putIn: "three fitted numbers" },
+    { name: "Orbit of Mercury, in a century", computed: "42.98&Prime;", measured: "42.98&Prime;", putIn: "the trade, the Sun" },
+    { name: "Light bent at the edge of the Sun", computed: "1.7512&Prime;", measured: "1.7510 &plusmn; 0.0003&Prime;", putIn: "the trade, the Sun" },
+    { name: "A clock at 0.6c, against relativity", computed: "0.998 &plusmn; 0.007", measured: "1 (relativity)", putIn: "one speed" },
+    { name: "The electron as a magnet", computed: "2, with light around it 2.0023", measured: "2.002319", putIn: "strength of light" },
+    { name: "The W as a magnet", computed: "2", measured: "1.97 &plusmn; 0.05", putIn: "coloured waves" },
+    { name: "Magnet of the neutron over that of the proton", computed: "&minus;0.667", measured: "&minus;0.685", putIn: "three quarks" },
+    { name: "Quarks made by light, against muons", computed: "2.17", measured: "2.204 &plusmn; 0.030", putIn: "three colours, thirds" },
+    { name: "Life of the tau", computed: "2.910 &times; 10<sup>&minus;13</sup> s", measured: "2.903(5) &times; 10<sup>&minus;13</sup> s", putIn: "life of the muon, one share" },
+    { name: "Pion: electron against muon", computed: "1.28 &times; 10<sup>&minus;4</sup>", measured: "1.230(4) &times; 10<sup>&minus;4</sup>", putIn: "three masses" },
+    { name: "Kaon: electron against muon", computed: "2.57 &times; 10<sup>&minus;5</sup>", measured: "2.488(10) &times; 10<sup>&minus;5</sup>", putIn: "three masses" },
+    { name: "Strength of colour at 474 GeV", computed: "0.096", measured: "0.094", putIn: "its strength at the Z" },
+    { name: "Rows of the elements", computed: "2, 8, 8, 18", measured: "2, 8, 8, 18", putIn: "pull of light" },
+    { name: "Length of the hydrogen molecule", computed: "0.748 &Aring;", measured: "0.741 &Aring;", putIn: "pull of light" },
+    { name: "Angle of water", computed: "104.0&deg;", measured: "104.5&deg;", putIn: "pull of light" }
 ];
 
-function generateKnownTable() {
-    const crt = document.body.classList.contains('crt-mode');
-    let rows = '';
-    knownNumbers.forEach((item, index) => {
-        const num = crt ? String(index + 1).padStart(3, '0') : index + 1;
-        rows += `<tr>
-            <td style="${crt ? 'color:#00cc33;font-size:0.78rem;' : ''}">${num}</td>
-            <td>${item.name}</td>
-            <td class="prediction-highlight">${item.predicted}</td>
-            <td style="color:${crt ? '#00ff41' : 'var(--text-dim)'};">${item.observed}</td>
-            <td style="font-size:0.78rem;color:${crt ? '#00cc33' : 'var(--text-dim)'};">${item.dependencies}</td>
-        </tr>`;
-    });
-    return rows;
-}
+const openPredictions = [
+    { statement: "Neutrino masses 0, 8.60(5) and 50.1(3) meV; sum 58.7(3) meV", now: "sum below 52&ndash;64 meV in some fits", test: "cosmology", rests: "P5; II, III" },
+    { statement: "Normal mass order", now: "favoured, 3.8&sigma; (nominal)", test: "JUNO, DUNE", rests: "P5; II, III" },
+    { statement: "Ratio of the splittings (exact table)", now: "agrees within 1.4%", test: "JUNO", rests: "P5; II, III, IV" },
+    { statement: "Neutrinos are their own antiparticles", now: "not known", test: "double beta decay", rests: "P5; II" },
+    { statement: "Effective mass 1.4&ndash;3.7 meV in double beta decay (3.7 for shared axes)", now: "below 28&ndash;122 meV", test: "future searches", rests: "P6, P7; III" },
+    { statement: "CP phase 256&deg;&ndash;283&deg; or mirror range, only for shared axes", now: "207&deg;, 194&deg; (fits)", test: "DUNE, Hyper-K", rests: "P6, P7; III" },
+    { statement: "Tau mass (exact table)", now: "agrees within 0.09 MeV", test: "BESIII, Belle II", rests: "P5; II, III, IV" },
+    { statement: "No fourth charged lepton of the same kind", now: "three seen", test: "colliders", rests: "P5; II, III" },
+    { statement: "Dark energy is one constant, w = &minus;1", now: "data lean toward a changing one by 2.7&ndash;4.2&sigma;", test: "DESI, Euclid", rests: "postulates D, I" },
+    { statement: "No extra light species (first door)", now: "below about 0.08 with helium and deuterium", test: "microwave background", rests: "postulate H, two hands" },
+    { statement: "Gravity links two small masses: 0.054 of a full link", now: "no experiment yet", test: "proposed tests", rests: "I; postulate J" },
+    { statement: "Length and time do not tremble on the Planck scale", now: "no trembling seen", test: "QUEST, GQuEST", rests: "postulates A, I" },
+    { statement: "No force wave ends the proton", now: "none seen", test: "Hyper-K", rests: "postulate K" },
+    { statement: "Matter does not glow by itself; no size is too large for being in two places", now: "no glow 1&ndash;140 keV; fringes of clusters of 170,000 au", test: "larger clusters, xenon detectors", rests: "postulate R; odds" },
+    { statement: "The neutron has one life, however it is measured", now: "stored 878.4(5) s; beams 888.0(2.0) and 877.2<sup>+4.4</sup><sub>&minus;4.0</sub> s", test: "new beam tests", rests: "postulate R; ladder" },
+    { statement: "Lasting elementary matter has spin one half only", now: "all known", test: "dark matter searches", rests: "postulate O, only-half proposition" }
+];
 
-function generateUnknownTable() {
-    const crt = document.body.classList.contains('crt-mode');
-    let rows = '';
-    unknownPredictions.forEach((item, index) => {
-        const num = crt ? String(knownNumbers.length + index + 1).padStart(3, '0') : knownNumbers.length + index + 1;
-        rows += `<tr>
-            <td style="${crt ? 'color:#00cc33;font-size:0.78rem;' : ''}">${num}</td>
-            <td>${item.name}</td>
-            <td class="prediction-highlight">${item.predicted}</td>
-            <td style="color:${crt ? '#00ff41' : 'var(--text-dim)'};">${item.observed}</td>
-            <td style="font-size:0.78rem;color:${crt ? '#00cc33' : 'var(--text-dim)'};">${item.dependencies}</td>
-        </tr>`;
-    });
-    return rows;
+const outOfReach = [
+    { statement: "Neutrino weight 8.8(1) meV in tritium decay", putIn: "small splitting, mixing", why: "far below planned limits", rests: "P5; II, III" },
+    { statement: "Old neutrinos of the Big Bang are caught 1.18 times as often as if they were not their own antiparticles", putIn: "small splitting, mixing; known method", why: "no detector yet", rests: "P5; II, III" },
+    { statement: "Right-handed W at 4 &times; 10<sup>10</sup> GeV", putIn: "the three force strengths", why: "energy too high", rests: "postulate H, two hands" },
+    { statement: "Right-handed neutrinos at about 3 &times; 10<sup>6</sup> and 1.7 &times; 10<sup>7</sup> GeV; a third at most about 240 GeV", putIn: "the two Higgs sizes", why: "energy too high", rests: "postulate H, two hands" },
+    { statement: "A black hole ends at 0.2&ndash;0.4 Planck masses", putIn: "a voxel of 1.7 Planck lengths", why: "no hole seen to end", rests: "postulate D" }
+];
+
+const openProblems = [
+    { item: "The phase", status: "A best volume holds it at 38.20&deg;. Why does the volume have this best size? A reason must treat the three members differently, or be of high order.", where: "&sect; hold" },
+    { item: "Mixing", status: "For which state of rest do quarks mix little and leptons much? With scale dependence this is one of the two deepest open points.", where: "&sect; plane" },
+    { item: "Pull between quarks", status: "Why do only families with colour pull on their partners? Why are the up family's own crossings about four times weaker? Why leave out mixed triples?", where: "&sect; quark" },
+    { item: "The wall", status: "Why does the limit on strengths grow so steeply, and why does part of it act on each wave by itself?", where: "&sect; keep" },
+    { item: "The mass scale", status: "The rule gives mass ratios. The size of each family is put in, and both lepton families sit at 45&deg; with sizes differing by ~10<sup>10</sup>.", where: "&sect; open" },
+    { item: "One function", status: "Can the form of W and the strength at which the canvas is filled be derived? Is there one reason for both walls?", where: "&sect; whole" },
+    { item: "No state of rest", status: "The voxel as a cloud removes the danger at the price of a rhythm without chance. What keeps the rhythm so exact?", where: "&sect; four counts" },
+    { item: "The numbers of the rope", status: "The reason for the rope is given; its thickness, the depth of the filling and the heat at which it melts are not right yet.", where: "&sect; rope" },
+    { item: "Dark energy", status: "One constant is left. What sets its size, and why is it near the density of matter today?", where: "&sect; dark" },
+    { item: "Dark matter", status: "The gravity is Einstein's at every distance, so the evidence stands. What dark matter is made of remains open.", where: "&sect; open" },
+    { item: "Lightest neutrino", status: "The two-wave family gives two masses, so the third has none from the rule. Gravity may give it a mass below 10<sup>&minus;6</sup> eV.", where: "&sect; once" },
+    { item: "Once and twice", status: "Why must each hand cross its family? The paper leans on this for 2/3 versus 3/4.", where: "&sect; once" },
+    { item: "Scale dependence", status: "2/3 holds for physical masses and not for masses at one high energy. The paper calls this the most serious condition.", where: "&sect; conditions" },
+    { item: "One outcome only", status: "Why is a wave caught at one place only? The square law is assumed.", where: "&sect; odds" },
+    { item: "Free numbers", status: "The threshold for voxels, the voxel size and the strength of charge are not derived. The Higgs filling and its size remain open.", where: "&sect; open" },
+    { item: "The excess of matter", status: "The right-handed neutrinos are too light for the known leptogenesis road. What made the excess?", where: "&sect; bary" }
+];
+
+function predRow(cells, crt) {
+    return `<tr>${cells.map((cell, i) => `<td${i === 0 ? ` style="${crt ? 'color:#00cc33;font-size:0.78rem;' : ''}"` : ''}>${cell}</td>`).join('')}</tr>`;
 }
 
 function generatePredictionsPage() {
     const crt = document.body.classList.contains('crt-mode');
-    return `<h2>${crt ? 'PREDICTIONS :: CANVAS MODEL' : 'Predictions of the Canvas Model'}</h2>
-    <p>${crt ? 'Every fundamental number in physics emerges from the eight primitives. Dependencies reference the Emergence Series volumes and companion papers.' : 'Every fundamental number in physics emerges from the eight primitives. Dependencies reference the Emergence Series volumes and companion papers.'}</p>
-    
-    <h3 style="margin-top: 2rem;">${crt ? 'KNOWN NUMBERS REPRODUCED' : 'Known Numbers Reproduced'}</h3>
-    <p>${crt ? '111 experimentally measured values that emerge directly from the model.' : '111 experimentally measured values that emerge directly from the model.'}</p>
-    <div class="comparison-scroll">
-    <table class="data-table predictions-table">
-        <thead><tr><th>${crt ? '#' : '#'}</th><th>${crt ? 'PHENOMENON / CONSTANT' : 'Phenomenon / Constant'}</th><th>${crt ? 'PREDICTED' : 'Predicted'}</th><th>${crt ? 'OBSERVED' : 'Observed'}</th><th>${crt ? 'DEPENDENCIES' : 'Dependencies'}</th></tr></thead>
-        <tbody>${generateKnownTable()}</tbody>
-    </table>
-    </div>
 
-    <h3 style="margin-top: 2rem;">${crt ? 'NOVEL PREDICTIONS' : 'Novel Predictions'}</h3>
-    <p>${crt ? '54 novel predictions unique to the Canvas Model.' : '54 novel predictions unique to the Canvas Model.'}</p>
-    <div class="comparison-scroll">
-    <table class="data-table predictions-table">
-        <thead><tr><th>${crt ? '#' : '#'}</th><th>${crt ? 'PREDICTION' : 'Prediction'}</th><th>${crt ? 'PREDICTED VALUE' : 'Predicted Value'}</th><th>${crt ? 'OBSERVED' : 'Observed'}</th><th>${crt ? 'DEPENDENCIES' : 'Dependencies'}</th></tr></thead>
-        <tbody>${generateUnknownTable()}</tbody>
-    </table>
-    </div>`;
+    const exactRows = exactNumbers.map((item, i) => predRow([
+        crt ? String(i + 1).padStart(3, '0') : i + 1,
+        item.name,
+        `<span class="prediction-highlight">${item.exact}</span>`,
+        item.measured,
+        `<span class="mini-note">${item.rests}</span>`
+    ], crt)).join('');
+
+    const reproducedRows = reproducedNumbers.map((item, i) => predRow([
+        crt ? String(i + 1).padStart(3, '0') : i + 1,
+        item.name,
+        `<span class="prediction-highlight">${item.computed}</span>`,
+        item.measured,
+        `<span class="mini-note">${item.putIn}</span>`
+    ], crt)).join('');
+
+    const openRows = openPredictions.map((item, i) => predRow([
+        crt ? String(i + 1).padStart(3, '0') : i + 1,
+        item.statement,
+        item.now,
+        `<span class="prediction-highlight">${item.test}</span>`,
+        `<span class="mini-note">${item.rests}</span>`
+    ], crt)).join('');
+
+    const outRows = outOfReach.map((item, i) => predRow([
+        crt ? String(i + 1).padStart(3, '0') : i + 1,
+        item.statement,
+        item.putIn,
+        item.why,
+        `<span class="mini-note">${item.rests}</span>`
+    ], crt)).join('');
+
+    return `
+<h2>${crt ? 'PREDICTIONS :: CANVAS MODEL' : 'Predictions and Tests'}</h2>
+<p>From <a href="#paper"><em>Waves, the Universe and Everything</em></a> (Emergence: 1c15). The paper sorts what follows by what experiments can do with it: numbers with many digits, statements not yet decided, consequences out of reach, and agreement with what is already known. It names what each rests on and how each could fail.</p>
+
+<div class="callout">
+    <strong>The sharpest test.</strong> The neutrino splitting ratio is <span class="math-inline">&Delta;m<sup>2</sup><sub>21</sub>/&Delta;m<sup>2</sup><sub>31</sub> = 17 &minus; 12&radic;2 = 0.029437251523&hellip;</span>, with nothing to adjust. JUNO now gives 0.0295 &plusmn; 0.0004. After six years it expects about 0.0001 for this ratio; a value outside 0.0291&ndash;0.0298 would refute the rule by three standard deviations.
+</div>
+
+<h3>Numbers with many digits</h3>
+<p>These follow from &ldquo;half alike&rdquo; and have no fitted error of their own. The digits are those of the bare rule. Small corrections from outside, such as gravity, could move the neutrino ratios in the fourth or fifth digit and the tau mass in the second decimal.</p>
+<div class="comparison-scroll">
+<table class="data-table predictions-table">
+    <thead><tr><th>#</th><th>Number</th><th>Exact value</th><th>Measured</th><th>Rests on</th></tr></thead>
+    <tbody>${exactRows}</tbody>
+</table>
+</div>
+
+<h3>Calculated and measured</h3>
+<p>Most of these were known before, and other theories give them too. They show how far one picture reaches. The last column names what was put in.</p>
+<div class="comparison-scroll">
+<table class="data-table predictions-table">
+    <thead><tr><th>#</th><th>Number</th><th>Here</th><th>Measured</th><th>Put in</th></tr></thead>
+    <tbody>${reproducedRows}</tbody>
+</table>
+</div>
+
+<h3>Not yet decided</h3>
+<p>None of these is proved by a measurement so far, and each can fail. The neutrino masses, their order, the ratio, the effective mass, the tritium weight and the count of old neutrinos all hang on one rule: two plain waves that are half alike.</p>
+<div class="comparison-scroll">
+<table class="data-table predictions-table">
+    <thead><tr><th>#</th><th>Statement</th><th>Measured now</th><th>Tested by</th><th>Rests on</th></tr></thead>
+    <tbody>${openRows}</tbody>
+</table>
+</div>
+
+<h3>What would refute it</h3>
+<div class="callout">
+    <ul>
+        <li>An inverted neutrino mass order, or a mass sum clearly above 0.062 eV.</li>
+        <li>A splitting ratio away from 0.02944; JUNO alone gives 0.0295 &plusmn; 0.0004 now.</li>
+        <li>A double beta decay rate needing more than 4 meV, or a proof that neutrinos differ from their antiparticles.</li>
+        <li>A fourth charged lepton of the same kind.</li>
+        <li>A dark energy proved to change: the framework says w = &minus;1 today and at all past times.</li>
+        <li>A force wave that ends the proton.</li>
+    </ul>
+</div>
+<p>If every measurement of the next years hits the ratio, the sum, the tau mass and the Higgs mass, the paper says the rules become about 40 times more likely than numbers left free. That is support and not proof.</p>
+
+<h3>Out of reach</h3>
+<p>A statement can be true although nobody can test it. It then cannot count as support either, so the paper lists these apart.</p>
+<div class="comparison-scroll">
+<table class="data-table predictions-table">
+    <thead><tr><th>#</th><th>Statement</th><th>Put in</th><th>Why out of reach</th><th>Rests on</th></tr></thead>
+    <tbody>${outRows}</tbody>
+</table>
+</div>
+
+<h3>Open problems</h3>
+<p>The paper's own list of what remains open. These are not hidden in a footnote; they are part of the status of the framework.</p>
+<div class="comparison-scroll">
+<table class="data-table">
+    <thead><tr><th>#</th><th>Open question</th><th>What the paper says</th><th>Where</th></tr></thead>
+    <tbody>
+        ${openProblems.map((item, i) => `<tr>
+            <td${crt ? ' style="color:#00cc33;font-size:0.78rem;"' : ''}>${crt ? String(i + 1).padStart(2, '0') : i + 1}</td>
+            <td><strong>${item.item}</strong></td>
+            <td>${item.status}</td>
+            <td><span class="mini-note">${item.where}</span></td>
+        </tr>`).join('')}
+    </tbody>
+</table>
+</div>
+
+<div class="archive-note">
+    Primary source: <a href="${PRIMARY_PAPER.url}" target="_blank" rel="noopener noreferrer">${PRIMARY_PAPER.title}</a>, ${PRIMARY_PAPER.author}, ${PRIMARY_PAPER.date}, ${PRIMARY_PAPER.series}, doi:${PRIMARY_PAPER.doi}. Measurements quoted in the paper are those available at the time of writing, December 2026.
+</div>
+`;
 }
 
 window.generatePredictionsPage = generatePredictionsPage;

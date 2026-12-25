@@ -1,110 +1,156 @@
 // data-framework.js
-// Framework page content
+// Framework / foundations of the primary paper (Emergence: 1c15)
 
 function generateFrameworkPage() {
     const crt = document.body.classList.contains('crt-mode');
-    
-    const sectionStyle = `margin-top: 3.5rem; margin-bottom: 0.75rem;`;
-    const subsectionStyle = `margin-top: 2.5rem; margin-bottom: 0.5rem; font-size: 1.4rem;`;
-    const paraStyle = `margin-bottom: 1.3rem; line-height: 1.85; font-size: 1rem;`;
-    
-    return `<div style="text-align: center; margin: 2rem 0 1rem;"><h2 class="framework-title" style="border-left: none; font-size: 4rem; background: linear-gradient(135deg,#fff,#b8b0ff); -webkit-background-clip:text; background-clip:text; color:transparent;">${crt ? 'EIGHT PRIMITIVES. FOUR PILLARS.<br>ONE FRAMEWORK.' : 'Eight Primitives. Four Pillars.<br>One Framework.'}</h2></div>
+    const sectionStyle = `margin-top: 3rem; margin-bottom: 0.75rem;`;
+    const subsectionStyle = `margin-top: 2rem; margin-bottom: 0.5rem;`;
+    const paraStyle = `margin-bottom: 1.25rem; line-height: 1.85; font-size: 1rem;`;
 
-    <h3 style="${sectionStyle}">${crt ? 'THE FOUR CORE EQUATIONS' : '✦ The Four Core Equations'}</h3>
-    <p style="${paraStyle}">${crt ? 'The Canvas Model reduces all of physics to four equations operating on a pre-geometric canvas. No free parameters. No external inputs.' : 'The Canvas Model reduces all of physics to four equations operating on a pre-geometric canvas. No free parameters. No external inputs.'}</p>
+    const postulates = [
+        ["A", "Order without distance", "Points pulse and send out waves. Before voxels there is order and no distance; distance is a count, and time is a count of voxels."],
+        ["B", "Threshold events", "A crossing past the limit makes a voxel or a particle at a place. The odds follow the squared amplitude."],
+        ["C", "Gravity is a trade", "Near a mass ψ + χ = 2, with lengths scaling as ψ² and clocks at χ/ψ."],
+        ["D", "Fixed density and tension", "Away from energy the density of voxels is fixed, so a ripple only reshapes it. Tension springs back."],
+        ["E", "Smallest wavelength", "Past a smallest wavelength the space–time wave breaks into a space wave and a time wave."],
+        ["F", "A lattice of many grids", "Many space and time waves make many grids laid over one another; the combined pattern has no special direction."],
+        ["G", "Dissolution", "Dissolved matter and space return as canvas wave. Energy is conserved and the wave flows out through the canvas."],
+        ["H", "First crossing", "The Big Bang is the first crossing of the space wave and the time wave, everywhere at once."],
+        ["I", "Creation", "Voxels are created by waves that cross in a rhythm, each helping to create more. A voxel is a small cloud."],
+        ["J", "Mass wave", "Gravity is a third wave crossing the space and time waves; its uniform resting level cannot be seen."],
+        ["K", "Polarity field", "Polarity switches the sign of the space, time and mass waves together. A local flip is an antiparticle."],
+        ["L", "Charge wave", "Charge is a separate wave of fixed size; crossing polarity gives it a sign."],
+        ["M", "Half-twist and spin", "A matter wave turns a half-twist per round. Polarity says which way it turns. A charge wave and a rotation wave sustain light."],
+        ["N", "Direction", "The time wave crosses a handed twist. One polarity flip reverses time and handedness together."],
+        ["O", "Closed and open waves", "Matter waves are closed loops with a half-twist; force carriers are open waves."],
+        ["P", "Curled directions", "Some directions are open and some curled. A curled direction holds no voxels, so a turn along it costs no length and gives whole-number charge."],
+        ["Q", "Scale", "Scale is amplitude set against dimension. A wave thins as it spreads over open directions."],
+        ["R", "Growth and decay", "Growth and decay are one rule: a particle left to itself has a fixed chance per tick of falling below the threshold."]
+    ];
 
-    <h4 style="${subsectionStyle}">${crt ? 'PILLAR I: UNIFIED WAVE EQUATION' : 'Pillar I: Unified Wave Equation'}</h4>
-    <div id="framework-equation" class="equation-fullwidth"></div>
-    <p style="${paraStyle}">${crt ? 'The master wave equation evolves field amplitude Φ across the order parameter v. All four dynamic primitives — Order, Amplitude, Acceleration, and Polarity — contribute through dimensionless weights (a,b,c,d). Under attractor dynamics (Pillar IV), the linear terms vanish and the equation reduces to a nonlinear wave equation whose solutions produce bound states with a universal π/2 waveform asymmetry.' : 'The master wave equation evolves field amplitude Φ across the order parameter v. All four dynamic primitives — Order, Amplitude, Acceleration, and Polarity — contribute through dimensionless weights (a,b,c,d). Under attractor dynamics, the linear terms vanish and the equation reduces to a nonlinear wave equation whose solutions produce bound states with a universal π/2 waveform asymmetry.'}</p>
-
-    <h4 style="${subsectionStyle}">${crt ? 'PILLAR II: THRESHOLD CONDITION' : 'Pillar II: Threshold Condition'}</h4>
-    <div id="threshold-equation" class="core-equation"></div>
-    <p style="${paraStyle}">${crt ? 'Discrete structure — particles, spacetime voxels, and all of matter — emerges when the normalized product of intersecting wave amplitudes exceeds a critical threshold. For spacetime itself, three spatial waves and one temporal wave must intersect with combined intensity above R_ST = 4. For particle production, thresholds are determined by gauge subspace dimensions. This single mechanism creates everything from quarks to galactic superclusters.' : 'Discrete structure — particles, spacetime voxels, and all of matter — emerges when the normalized product of intersecting wave amplitudes exceeds a critical threshold. For spacetime itself, three spatial waves and one temporal wave must intersect with combined intensity above R_ST = 4. This single mechanism creates everything from quarks to galactic superclusters.'}</p>
-
-    <h4 style="${subsectionStyle}">${crt ? 'PILLAR III: EIGENVALUE EQUATION' : 'Pillar III: Eigenvalue Equation'}</h4>
-    <div id="eigenvalue-equation" class="core-equation"></div>
-    <p style="${paraStyle}">${crt ? 'The spectrum of possible particles is organized by a 3×3 threshold tensor on the internal space of the spatial axes. Its three eigenvectors correspond to the three fermion generations. Its eigenvalues determine masses and coupling strengths. The tensor is not assumed — it is derived from the structural field couplings of the gauge symmetry fields U(1), SU(2), and SU(3).' : 'The spectrum of possible particles is organized by a 3×3 threshold tensor on the internal space of the spatial axes. Its three eigenvectors correspond to the three fermion generations. Its eigenvalues determine masses and coupling strengths. The tensor is derived from the structural field couplings of the gauge symmetry fields.'}</p>
-
-    <h4 style="${subsectionStyle}">${crt ? 'PILLAR IV: FEED EQUATION' : 'Pillar IV: Feed Equation'}</h4>
-    <div id="steering-equation" class="core-equation"></div>
-    <p style="${paraStyle}">${crt ? 'Thresholds evolve in meta-time τ according to the gradient of the spectral energy functional. This drives the system toward attractor configurations — including the critical equality c_base = d_base that forces the π/2 waveform asymmetry. The meta-time coupling μ is observationally bounded at |μ| ≲ 10⁻³⁰, meaning parameters appear constant over cosmic history while having relaxed to their attractor values over deep meta-time. This is the mechanism that eliminates free parameters from the framework.' : 'Thresholds evolve in meta-time τ according to the gradient of the spectral energy functional. This drives the system toward attractor configurations — including the critical equality that forces the π/2 waveform asymmetry. Parameters appear constant over cosmic history while having relaxed to their attractor values over deep meta-time.'}</p>
-
-    <h3 style="${sectionStyle}">${crt ? 'THE EIGHT PRIMITIVES (POSTULATES P1–P8)' : '✦ The Eight Primitives (Postulates P1–P8)'}</h3>
-    <p style="${paraStyle}">${crt ? 'All physical law emerges from eight irreducible primitives. Four dynamic primitives govern wave behavior; four property primitives select the structure of our universe. The specific values of the property primitives (d=3, θ=π/2, h=+1) are not arbitrary — they are selected by the attractor dynamics of Pillar IV from the possible values allowed by P8.' : 'All physical law emerges from eight irreducible primitives. Four dynamic primitives govern wave behavior; four property primitives select the structure of our universe.'}</p>
-
-    <table class="data-table">
-        <thead><tr><th>#</th><th>${crt ? 'PRIMITIVE' : 'Primitive'}</th><th>${crt ? 'SYMBOL' : 'Symbol'}</th><th>${crt ? 'TYPE' : 'Type'}</th><th>${crt ? 'ROLE IN THE FRAMEWORK' : 'Role in the Framework'}</th></tr></thead>
-        <tbody>
-            <tr><td>P1</td><td>${crt ? 'ORDER' : 'Order'}</td><td>v</td><td>${crt ? 'DYNAMIC' : 'Dynamic'}</td><td>${crt ? 'Before/after sequence. Becomes time t in physical contexts. The canvas clock.' : 'Before/after sequence. Becomes time t in physical contexts. The canvas clock.'}</td></tr>
-            <tr><td>P2</td><td>${crt ? 'AMPLITUDE' : 'Amplitude'}</td><td>Φ₀</td><td>${crt ? 'DYNAMIC' : 'Dynamic'}</td><td>${crt ? 'Sets the fundamental field magnitude scale. All amplitudes are multiples of Φ₀ ∼ 1/ℓ_P.' : 'Sets the fundamental field magnitude scale. All amplitudes are multiples of Φ₀.'}</td></tr>
-            <tr><td>P3</td><td>${crt ? 'ACCELERATION' : 'Acceleration'}</td><td>∂²Φ/∂v²</td><td>${crt ? 'DYNAMIC' : 'Dynamic'}</td><td>${crt ? 'Change of change. Minimal derivative order enabling oscillatory solutions. Generates mass and inertia.' : 'Change of change. Minimal derivative order enabling oscillatory solutions.'}</td></tr>
-            <tr><td>P4</td><td>${crt ? 'POLARITY' : 'Polarity'}</td><td>sgn(Φ)</td><td>${crt ? 'DYNAMIC' : 'Dynamic'}</td><td>${crt ? 'Sign reversal. The engine of oscillation. Without polarity, waves cannot reverse direction.' : 'Sign reversal. The engine of oscillation. Without polarity, waves cannot reverse direction.'}</td></tr>
-            <tr><td>P5</td><td>${crt ? 'CHIRALITY' : 'Chirality'}</td><td>h = +1</td><td>${crt ? 'PROPERTY' : 'Property'}</td><td>${crt ? 'Primitive handedness. Selects matter over antimatter. Sets the sign of the π/2 asymmetry.' : 'Primitive handedness. Selects matter over antimatter. Sets the sign of the π/2 asymmetry.'}</td></tr>
-            <tr><td>P6</td><td>${crt ? 'DIMENSION' : 'Dimension'}</td><td>n = 3</td><td>${crt ? 'PROPERTY' : 'Property'}</td><td>${crt ? 'Number of spatial axes. Three dimensions are forced by wave intersection consistency and stable orbits.' : 'Number of spatial axes. Three dimensions are forced by wave intersection consistency.'}</td></tr>
-            <tr><td>P7</td><td>${crt ? 'ANGLE' : 'Angle'}</td><td>θ = π/2</td><td>${crt ? 'PROPERTY' : 'Property'}</td><td>${crt ? 'Axis orthogonality. Forced by lattice isotropy. Sets the magnitude of the π/2 asymmetry.' : 'Axis orthogonality. Forced by lattice isotropy. Sets the magnitude of the π/2 asymmetry.'}</td></tr>
-            <tr><td>P8</td><td>${crt ? 'CHARGE' : 'Charge'}</td><td>q_s ∈ {1,2,3}</td><td>${crt ? 'PROPERTY' : 'Property'}</td><td>${crt ? 'Coupling to spatial axes. Generates U(1), SU(2), SU(3). The integers {1,2,3} determine all gauge parameters.' : 'Coupling to spatial axes. Generates U(1), SU(2), SU(3). The integers {1,2,3} determine all gauge parameters.'}</td></tr>
-        </tbody>
-    </table>
-
-    <h3 style="${sectionStyle}">${crt ? 'THE FOUR PILLARS' : '✦ The Four Pillars'}</h3>
-    <p style="${paraStyle}">${crt ? 'The framework is organized into four pillars. Each pillar corresponds to one core equation and the physical domain it governs.' : 'The framework is organized into four pillars. Each pillar corresponds to one core equation and the physical domain it governs.'}</p>
-
-    <table class="data-table">
-        <thead><tr><th>${crt ? 'PILLAR' : 'Pillar'}</th><th>${crt ? 'EQUATION' : 'Equation'}</th><th>${crt ? 'DOMAIN' : 'Domain'}</th><th>${crt ? 'KEY RESULT' : 'Key Result'}</th></tr></thead>
-        <tbody>
-            <tr><td>I</td><td>${crt ? 'UNIFIED WAVE EQUATION' : 'Unified Wave Equation'}</td><td>${crt ? 'WAVE DYNAMICS' : 'Wave Dynamics'}</td><td>${crt ? 'All fields evolve under one equation. Produces the π/2 waveform asymmetry.' : 'All fields evolve under one equation. Produces the π/2 waveform asymmetry.'}</td></tr>
-            <tr><td>II</td><td>${crt ? 'THRESHOLD CONDITION' : 'Threshold Condition'}</td><td>${crt ? 'EMERGENCE & COSMOLOGY' : 'Emergence & Cosmology'}</td><td>${crt ? 'Spacetime and particles emerge from wave intersections. Sets Λ, flatness, inflation, entropy.' : 'Spacetime and particles emerge from wave intersections. Sets Λ, flatness, inflation, entropy.'}</td></tr>
-            <tr><td>III</td><td>${crt ? 'EIGENVALUE EQUATION' : 'Eigenvalue Equation'}</td><td>${crt ? 'PARTICLE PHYSICS' : 'Particle Physics'}</td><td>${crt ? 'Three generations, CKM and PMNS mixing, gauge couplings all follow from the 3×3 threshold tensor.' : 'Three generations, CKM and PMNS mixing, gauge couplings from the 3×3 threshold tensor.'}</td></tr>
-            <tr><td>IV</td><td>${crt ? 'FEED EQUATION' : 'Feed Equation'}</td><td>${crt ? 'META-DYNAMICS' : 'Meta-Dynamics'}</td><td>${crt ? 'Parameters evolve to attractor values. Eliminates free parameters. Drives c_base = d_base.' : 'Parameters evolve to attractor values. Eliminates free parameters.'}</td></tr>
-        </tbody>
-    </table>
-
-    <h3 style="${sectionStyle}">${crt ? 'DEPENDENCIES NOTATION' : '✦ Dependencies Notation'}</h3>
-    <p style="${paraStyle}">${crt ? 'Every result in the framework is tagged with the specific primitives and pillars required for its derivation. This notation makes the logical structure of the framework transparent and auditable.' : 'Every result in the framework is tagged with the specific primitives and pillars required for its derivation.'}</p>
-    <p style="${paraStyle}"><strong>P1–P8</strong> — ${crt ? 'The eight primitives (postulates)' : 'The eight primitives (postulates)'}<br>
-    <strong>I, II, III, IV</strong> — ${crt ? 'The four pillars (core equations)' : 'The four pillars (core equations)'}<br>
-    <strong>${crt ? 'Example: "P5, P7, I, IV" means the result depends on Primitives P5 and P7, and Pillars I and IV.' : 'Example: "P5, P7, I, IV" means depends on Primitives P5 and P7, and Pillars I and IV.'}</strong></p>
-
-    <h3 style="${sectionStyle}">${crt ? 'THE FUNDAMENTAL NUMBERS' : '✦ The Fundamental Numbers'}</h3>
-    <p style="${paraStyle}">${crt ? 'All 25 fundamental parameters of the Standard Model and cosmology are generated by five numbers: α₀ = 1/ln(I_max) ≈ 1/140, the gauge subspace dimensions {1,2,3}, and π. The fine-structure constant, the CKM and PMNS mixing angles, the cosmological constant, the baryon asymmetry — all trace back to α₀, {1,2,3}, and π.' : 'All 25 fundamental parameters of the Standard Model and cosmology are generated by five numbers: α₀ = 1/ln(I_max) ≈ 1/140, the gauge subspace dimensions {1,2,3}, and π. The fine-structure constant, the CKM and PMNS mixing angles, the cosmological constant, the baryon asymmetry — all trace back to α₀, {1,2,3}, and π.'}</p>
-
-    <h3 style="${sectionStyle}">${crt ? 'THE FATAL PREDICTION' : '✦ The Fatal Prediction'}</h3>
-    <p style="${paraStyle}">${crt ? 'The framework makes one sharp, falsifiable prediction: T_rise/T_fall = π/2 ≈ 1.5708. Every bound state formed by wave intersection must exhibit this specific waveform asymmetry. Verified in 3+1D numerical simulation at 1.568 ± 0.012. Awaiting experimental test. If confirmed, it validates the entire framework. If falsified, the framework is abandoned. That is the standard to which we hold it.' : 'The framework makes one sharp, falsifiable prediction: T_rise/T_fall = π/2 ≈ 1.5708. Every bound state formed by wave intersection must exhibit this specific waveform asymmetry. Verified in simulation at 1.568 ± 0.012. If confirmed experimentally, it validates the entire framework. If falsified, the framework is abandoned.'}</p>
-
-    <h3 style="${sectionStyle}">${crt ? 'SCOPE OF THE FRAMEWORK' : '✦ Scope of the Framework'}</h3>
-    <p style="${paraStyle}">${crt ? 'The Canvas Model reproduces 111 known physical constants and phenomena, makes 54 novel testable predictions, and resolves 143 long-standing problems in physics and mathematics. All from eight primitives and four equations. No free parameters. No observational inputs.' : 'The Canvas Model reproduces 111 known physical constants and phenomena, makes 54 novel testable predictions, and resolves 143 long-standing problems in physics and mathematics. All from eight primitives and four equations.'}</p>
-
-    <h2 style="margin-top: 4rem;">${crt ? 'NUMERICAL SIMULATIONS' : 'Numerical Simulations'}</h2>
-    <p style="${paraStyle}">${crt ? 'Three simulation programs verify key predictions of the framework. All code is publicly available on GitHub.' : 'Three simulation programs verify key predictions of the framework. All code is publicly available on GitHub.'}</p>
-    
-    <div class="simulation-grid">
-        <div class="volume-block">
-            <h4 style="margin-top:0;">${crt ? '1. BETA FINDER & 1+1D UWE SIMULATION' : '1. Beta Finder & 1+1D UWE Simulation'}</h4>
-            <p>${crt ? 'Binary search converging to the internal lattice parameter β = 0.167, plus a 1+1D simulation demonstrating bound state formation from colliding wave packets at threshold R = 4.0. The exact overlap integral using the imaginary error function erfi(z) determines β from the strong coupling g₃ = 5π/32 and the Higgs width σ = 1/2.' : 'Binary search converging to the internal lattice parameter β = 0.167, plus a 1+1D simulation demonstrating bound state formation from colliding wave packets at threshold R = 4.0. The exact overlap integral using the imaginary error function determines β from the strong coupling and Higgs width.'}</p>
-            <a href="https://github.com/eolvvin" target="_blank" class="problem-link">${crt ? 'VIEW ON GITHUB →' : 'View on GitHub →'}</a>
-        </div>
-        <div class="volume-block">
-            <h4 style="margin-top:0;">${crt ? '2. THRESHOLD FINDER (1+1D)' : '2. Threshold Finder (1+1D)'}</h4>
-            <p>${crt ? 'Self-adjusting binary search that finds the critical threshold R where bound states form. Verifies the prediction R = d+1 = 4 (N = e⁴ ≈ 55 e-folds of inflation) using locked weights with ratio c_eff/d_eff = π/2.' : 'Self-adjusting binary search that finds the critical threshold R where bound states form. Verifies the prediction R = d+1 = 4 (N = e⁴ ≈ 55 e-folds of inflation) using locked weights with ratio π/2.'}</p>
-            <a href="https://github.com/eolvvin" target="_blank" class="problem-link">${crt ? 'VIEW ON GITHUB →' : 'View on GitHub →'}</a>
-        </div>
-        <div class="volume-block">
-            <h4 style="margin-top:0;">${crt ? '3. THRESHOLD FINDER (3+1D)' : '3. Threshold Finder (3+1D)'}</h4>
-            <p>${crt ? 'GPU-accelerated 3+1D simulation using Taichi. Performs the same verification in three spatial dimensions on a 48³ lattice. Auto-detects Vulkan, CUDA, or Metal.' : 'GPU-accelerated 3+1D simulation using Taichi. Performs the same verification in three spatial dimensions on a 48³ lattice. Auto-detects Vulkan, CUDA, or Metal.'}</p>
-            <a href="https://github.com/eolvvin" target="_blank" class="problem-link">${crt ? 'VIEW ON GITHUB →' : 'View on GitHub →'}</a>
-        </div>
+    return `
+<div class="paper-hero compact">
+    <div class="paper-kicker">${crt ? 'FOUNDATIONS :: EMERGENCE 1C15' : 'Foundations · Emergence: 1c15'}</div>
+    <h1>Four Pillars.<br>Eight Primitives.<br>Eighteen Postulates.</h1>
+    <div class="paper-subtitle">The foundations of <em>Waves, the Universe and Everything</em>, in the paper's own form.</div>
+    <div class="paper-cta-row">
+        <a class="paper-cta primary" href="${PRIMARY_PAPER.url}" target="_blank" rel="noopener noreferrer">Read the primary paper &nearr;</a>
+        <a class="paper-cta" href="#paper">Paper showcase</a>
+        <a class="paper-cta" href="#predictions">Tests &amp; predictions</a>
     </div>
-    
-    <h4 style="margin-top: 1.5rem;">${crt ? 'RESULTS SUMMARY' : 'Results Summary'}</h4>
-    <table class="data-table">
-        <thead><tr><th>${crt ? 'PROGRAM' : 'Program'}</th><th>${crt ? 'DIMENSIONS' : 'Dimensions'}</th><th>${crt ? 'KEY RESULT' : 'Key Result'}</th></tr></thead>
-        <tbody>
-            <tr><td>${crt ? 'BETA FINDER' : 'Beta Finder'}</td><td>—</td><td>β = 0.167 ± 0.005</td></tr>
-            <tr><td>${crt ? 'THRESHOLD FINDER' : 'Threshold Finder'}</td><td>1+1D</td><td>${crt ? 'BOUND STATES AT R = 4.0' : 'Bound states at R = 4.0'}</td></tr>
-            <tr><td>${crt ? 'THRESHOLD FINDER' : 'Threshold Finder'}</td><td>3+1D</td><td>${crt ? 'BOUND STATES AT R = 4.0 (GPU)' : 'Bound states at R = 4.0 (GPU)'}</td></tr>
-        </tbody>
-    </table>
-    <p style="${paraStyle}"><em>${crt ? 'All simulations use weights locked to the predicted ratio c_eff/d_eff = π/2.' : 'All simulations use weights locked to the predicted ratio c_eff/d_eff = π/2.'}</em></p>`;
+</div>
+
+<div class="archive-note">
+    This page is aligned with the current primary paper, <a href="${PRIMARY_PAPER.url}" target="_blank" rel="noopener noreferrer">${PRIMARY_PAPER.title}</a>. Earlier formulations of the wider program are preserved in the Emergence Series archive.
+</div>
+
+<h2>The four pillars</h2>
+<p style="${paraStyle}">The framework rests on four equations. The first says what can happen, the second what does happen, the third how the results are organised, and the fourth where they settle. Together they form a loop: waves propose, the threshold decides, the levels remember, and the feed equation adjusts what has formed.</p>
+
+<h4 style="${subsectionStyle}">Pillar I · Wave equation with back-reaction</h4>
+<div id="framework-equation" class="equation-fullwidth"></div>
+<p style="${paraStyle}">Every field on the canvas is a wave. With the right-hand side zero, the equation describes an open wave; it is linear, so open waves add. The right-hand side is the back-reaction: <em>J<sub>i</sub></em> is the source left by closed waves, and two waves together can drive a third.</p>
+
+<h4 style="${subsectionStyle}">Pillar II · Crossing and threshold</h4>
+<div id="threshold-equation" class="core-equation"></div>
+<p style="${paraStyle}">Structure appears where two waves cross, and a crossing becomes definite when their product passes a limit. Until then the two waves are undecided. For families, the threshold is not a separate rule: it follows from the equation of the whole loop.</p>
+
+<h4 style="${subsectionStyle}">Pillar III · Eigenvalue equation</h4>
+<div id="eigenvalue-equation" class="core-equation"></div>
+<p style="${paraStyle}">What lasts is set by the levels of a table. For a particle family, the entries are the overlaps between its waves. The levels cannot be negative and sum to the number of waves, N. Their shares give the mass ratios.</p>
+
+<h4 style="${subsectionStyle}">Pillar IV · Feed equation</h4>
+<div id="steering-equation" class="core-equation"></div>
+<p style="${paraStyle}">What has formed keeps adjusting toward an attractor. For crossing waves the energy is <em>E</em> = &minus;&sum;<sub>i&lt;j</sub> <em>s<sub>ij</sub></em><sup>2</sup>, so the waves move toward whole crossings. For equal waves the attractor is the closed family.</p>
+
+<h2>The eight primitives</h2>
+<p style="${paraStyle}">Four dynamic primitives describe change; four property primitives describe what a wave carries. The four dynamic primitives form a ring, each paired with one property primitive.</p>
+<div class="paper-table-wrap">
+<table class="data-table">
+    <thead><tr><th>#</th><th>Primitive</th><th>What it is</th><th>Type</th></tr></thead>
+    <tbody>
+        <tr><td>P1</td><td>Order</td><td>What comes before what</td><td>Dynamic</td></tr>
+        <tr><td>P2</td><td>Amplitude</td><td>Strength of a wave</td><td>Dynamic</td></tr>
+        <tr><td>P3</td><td>Acceleration</td><td>Change of that strength</td><td>Dynamic</td></tr>
+        <tr><td>P4</td><td>Polarity</td><td>A two-way sign</td><td>Dynamic</td></tr>
+        <tr><td>P5</td><td>Chirality</td><td>Handedness</td><td>Property</td></tr>
+        <tr><td>P6</td><td>Dimension</td><td>Independent directions</td><td>Property</td></tr>
+        <tr><td>P7</td><td>Angle</td><td>Phase and rotation</td><td>Property</td></tr>
+        <tr><td>P8</td><td>Charge</td><td>Coupling to the charge wave</td><td>Property</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h3>The eight linked pairs</h3>
+<div class="paper-table-wrap">
+<table class="data-table">
+    <thead><tr><th>Pair</th><th>Reading</th><th>Pair</th><th>Reading</th></tr></thead>
+    <tbody>
+        <tr><td>P1P2</td><td>space wave</td><td>P1P5</td><td>direction of time</td></tr>
+        <tr><td>P2P3</td><td>mass; first generation</td><td>P2P6</td><td>scale</td></tr>
+        <tr><td>P3P4</td><td>growth and decay</td><td>P3P7</td><td>rotation</td></tr>
+        <tr><td>P4P1</td><td>time wave</td><td>P4P8</td><td>sign of charge</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h2>255 sets, 76 linked</h2>
+<p style="${paraStyle}">Eight primitives form 2<sup>8</sup> &minus; 1 = 255 sets. A set is <strong>linked</strong> if one can walk between any two of its primitives along the eight links without leaving the set. A single primitive counts as linked.</p>
+
+<div class="theorem-card">
+    <div class="theorem-label">Proposition · The count of linked sets</div>
+    <p>(a) Of the 255 sets, exactly 76 are linked. (b) In a linked set of two or more primitives, no property primitive appears without its dynamic partner.</p>
+    <p class="proof-note">A property primitive has only one link, to its partner, so it can be reached only through that partner. The ring contributes 4 pieces of length 1, 4 of length 2, 4 of length 3 and 1 of length 4; each piece of length k has 2<sup>k</sup> choices of partners. This gives 4&middot;2 + 4&middot;4 + 4&middot;8 + 16 = 72 sets, plus the four single property primitives = 76.</p>
+</div>
+
+<div class="paper-table-wrap">
+<table class="data-table">
+    <thead><tr><th>Primitives in the set</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>Total</th></tr></thead>
+    <tbody>
+        <tr><td>All sets</td><td>8</td><td>28</td><td>56</td><td>70</td><td>56</td><td>28</td><td>8</td><td>1</td><td><strong>255</strong></td></tr>
+        <tr><td>Linked sets</td><td>8</td><td>8</td><td>12</td><td>17</td><td>16</td><td>10</td><td>4</td><td>1</td><td><strong>76</strong></td></tr>
+    </tbody>
+</table>
+</div>
+<p>The paper keeps the links as a guide, not a law. In a control test, 5 of 17 randomly chosen unlinked sets of four had a known phenomenon that needs all four and does not split, against 9 of 17 linked sets: a gap that arises by chance about one time in six. The count of 76 does not depend on that reading.</p>
+
+<h2>The eighteen postulates</h2>
+<div class="paper-table-wrap">
+<table class="data-table">
+    <thead><tr><th>#</th><th>Postulate</th><th>What it says</th></tr></thead>
+    <tbody>
+        ${postulates.map(([letter, name, text]) => `<tr><td>${letter}</td><td><strong>${name}</strong></td><td>${text}</td></tr>`).join('')}
+    </tbody>
+</table>
+</div>
+<p>The paper's "method of crisscrossing intuitions" lists 83 lines to known facts from the 18 postulates, of which 39 are direct. It records clashes and rejected lines as well. The postulates were reached by intuition first and checked afterwards.</p>
+
+<h2>The whole loop in one function</h2>
+<p style="${paraStyle}">The four pillars can be written as one equation, with the strengths <em>A<sub>i</sub></em> (the large) and the properties |i&rang; (the small) driven by one function <em>W</em>:</p>
+<div class="equation-card">
+$$\\mathcal D\\,X=\\nabla_{\\!X}\\mathcal W(X),\\qquad
+W=\\frac g2\\sum_{i<j}A_i^4A_j^4\\left[s_{ij}^2-b(1-s_{ij}^2)\\right]-\\frac12\\sum_i\\omega_i^2A_i^2-S$$
+</div>
+<p style="${paraStyle}">The first term feeds waves through their crossings; a crossing that is not whole has a cost <em>b</em> &gt; 0. The second is the price of existing, and <em>S</em> is a steep but soft wall. Faint waves lose and strong ones win, so the threshold comes out of the equation rather than being put in. The equation is a frame that joins the parts of the paper; it is not a postulate from which everything else is derived.</p>
+
+<h2>What these foundations do not claim</h2>
+<div class="callout">
+    <strong>The paper is explicit about the boundary of the argument.</strong>
+    <ul>
+        <li>Mixing of quarks and leptons is not explained.</li>
+        <li>The sizes of the families and the sizes of the forces are put in.</li>
+        <li>The square law for quantum odds is assumed; the noise of many waves does not supply it.</li>
+        <li>The threshold for voxels, the voxel size and the strength of charge are not derived.</li>
+        <li>Dark energy is one constant, but its size is not predicted. Dark matter's identity remains open.</li>
+    </ul>
+</div>
+
+<div class="paper-cta-row">
+    <a class="paper-cta primary" href="${PRIMARY_PAPER.url}" target="_blank" rel="noopener noreferrer">Read the paper on Zenodo &nearr;</a>
+    <a class="paper-cta" href="#predictions">What can test it</a>
+    <a class="paper-cta" href="#problems">What remains open</a>
+</div>
+`;
 }
 
 window.generateFrameworkPage = generateFrameworkPage;

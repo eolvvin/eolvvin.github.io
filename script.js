@@ -19,6 +19,7 @@ function renderLatexInElement(el, latex, display = true) {
 const pageGenerators = {
     home: generateHome,
     paper: generatePaperPage,
+    particles: generateParticleTablePage,
     millennium: generateMillenniumPage,
     derivations: generateDerivationsPage,
 	problems: generatePhysicsPage,

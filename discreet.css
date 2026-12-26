@@ -92,6 +92,8 @@ body.crt-mode nav a[data-page="home"]:not(.active) { font-size: 0; }
 body.crt-mode nav a[data-page="home"]:not(.active)::before { content: 'HOME'; font-size: 0.80rem; letter-spacing: 0.06em; }
 body.crt-mode nav a[data-page="paper"]:not(.active) { font-size: 0; }
 body.crt-mode nav a[data-page="paper"]:not(.active)::before { content: 'THE PAPER'; font-size: 0.80rem; letter-spacing: 0.06em; }
+body.crt-mode nav a[data-page="particles"]:not(.active) { font-size: 0; }
+body.crt-mode nav a[data-page="particles"]:not(.active)::before { content: 'PARTICLES'; font-size: 0.80rem; letter-spacing: 0.06em; }
 body.crt-mode nav a[data-page="millennium"]:not(.active) { font-size: 0; }
 body.crt-mode nav a[data-page="millennium"]:not(.active)::before { content: 'MILLENNIUM'; font-size: 0.80rem; letter-spacing: 0.06em; }
 body.crt-mode nav a[data-page="derivations"]:not(.active) { font-size: 0; }
@@ -404,6 +406,47 @@ body.crt-mode .ptable-cell-wide .p-symbol { font-size: 1.9rem; }
 body.crt-mode .ptable-cell-wide .p-mass { margin-top: 0; }
 body.crt-mode .ptable-count { font-family: 'Share Tech Mono', monospace; font-size: 0.74rem; color: #00cc33; }
 body.crt-mode .ptable-count strong { color: #ffaa00; font-weight: 400; }
+
+/* Table of Particles page (CRT) */
+body.crt-mode .tp-page {
+    --tp-teal: #00ff41; --tp-cyan: #00ff41; --tp-amber: #ffaa00; --tp-violet: #00cc33;
+    --tp-rose: #ffaa00; --tp-line: rgba(0,255,65,0.2); --tp-line2: rgba(0,255,65,0.4);
+}
+body.crt-mode .tp-section { border-top: 1px solid #003310; }
+body.crt-mode .tp-kicker { border: 1px solid #00cc33; border-radius: 0; background: #030803; color: #00ff41; font-family: 'Share Tech Mono', monospace; }
+body.crt-mode .tp-section-head p, body.crt-mode .tp-note, body.crt-mode .tp-list,
+body.crt-mode .tp-cube-legend, body.crt-mode .tp-family-sub, body.crt-mode .tp-name,
+body.crt-mode .tp-ename, body.crt-mode .tp-force-role, body.crt-mode .tp-count span,
+body.crt-mode .tp-callout { font-family: 'Share Tech Mono', monospace; color: #00cc33; }
+body.crt-mode .tp-panel, body.crt-mode .tp-particle, body.crt-mode .tp-count,
+body.crt-mode .tp-callout, body.crt-mode .tp-entry-table td, body.crt-mode .tp-gen-chip,
+body.crt-mode .tp-force { background: #030803; border: 1px solid #003310; border-radius: 0; box-shadow: none; }
+body.crt-mode .tp-particle { border-top: 3px solid var(--tp-accent); }
+body.crt-mode .tp-pred { border-style: dashed; }
+body.crt-mode .tp-particle:hover { border-color: #00ff41; background: rgba(0,255,65,0.06); transform: none; }
+body.crt-mode .tp-family { border-left: 2px solid var(--tp-accent); border-radius: 0; background: #030803; font-family: 'Share Tech Mono', monospace; }
+body.crt-mode .tp-family-name { font-family: 'Share Tech Mono', monospace; color: #ffaa00; font-weight: 400; }
+body.crt-mode .tp-sym, body.crt-mode .tp-force-sym, body.crt-mode .tp-esym { font-family: 'VT323', monospace; color: #00ff41; text-shadow: 0 0 10px rgba(0,255,65,0.5); }
+body.crt-mode .tp-badge { font-family: 'Share Tech Mono', monospace; color: #00cc33; border-color: #003310; background: #030803; }
+body.crt-mode .tp-badge-q, body.crt-mode .tp-badge-pred, body.crt-mode .tp-eq { color: #ffaa00; }
+body.crt-mode .tp-badge-c { color: #00ff41; }
+body.crt-mode .tp-count strong { font-family: 'VT323', monospace; color: #00ff41; font-weight: 400; }
+body.crt-mode .tp-callout { border-left: 3px solid #ffaa00; }
+body.crt-mode .tp-callout strong { color: #ffaa00; font-family: 'Share Tech Mono', monospace; }
+body.crt-mode .tp-entry-table th { font-family: 'Share Tech Mono', monospace; color: #ffaa00; }
+body.crt-mode .tp-rowtag { font-family: 'Share Tech Mono', monospace; color: #00cc33; }
+body.crt-mode .tp-cube-edge { stroke: rgba(0,255,65,0.3); }
+body.crt-mode .tp-vlabel { fill: #00ff41; }
+body.crt-mode .tp-spiral-center { fill: #030803; stroke: #00cc33; }
+body.crt-mode .tp-spiral-center-text { fill: #00ff41; }
+body.crt-mode .tp-spiral-center-sub { fill: #00cc33; }
+body.crt-mode .tp-gen-chip { font-family: 'Share Tech Mono', monospace; font-size: 0.68rem; color: #00cc33; }
+body.crt-mode .tp-gen-chip strong { font-family: 'Share Tech Mono', monospace; color: #ffaa00; font-weight: 400; }
+body.crt-mode .tp-force-name { font-family: 'Share Tech Mono', monospace; color: #ffaa00; font-weight: 400; }
+body.crt-mode .tp-status { font-family: 'Share Tech Mono', monospace; border-radius: 0; }
+body.crt-mode .tp-status-obs { color: #00ff41; border-color: #00cc33; background: #030803; }
+body.crt-mode .tp-status-pred { color: #ffaa00; border-color: #ffaa00; background: #030803; }
+body.crt-mode .tp-status-bound { color: #ffaa00; border-color: #ffaa00; background: #030803; }
 
 @media (max-width: 780px) {
     body.crt-mode .result-grid, body.crt-mode .feature-grid, body.crt-mode .paper-columns { grid-template-columns: 1fr; }
